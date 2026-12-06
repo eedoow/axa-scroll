@@ -64,9 +64,15 @@ const FRAGMENT_SHADER = /* glsl */ `
     return coverUv;
   }
 
+  vec3 srgbToLinear(vec3 c) {
+    vec3 low = c / 12.92;
+    vec3 high = pow((c + 0.055) / 1.055, vec3(2.4));
+    return mix(high, low, lessThanEqual(c, vec3(0.04045)));
+  }
+
   void main() {
-    vec3 darkLinear = pow(vec3(30.0, 27.0, 28.0) / 255.0, vec3(2.2));
-    vec3 whiteLinear = vec3(1.0);
+    vec3 darkLinear = srgbToLinear(vec3(30.0, 27.0, 28.0) / 255.0);
+    vec3 altLinear = srgbToLinear(vec3(250.0, 248.0, 248.0) / 255.0);
 
     if (uHasTexture < 0.5) {
       gl_FragColor = vec4(darkLinear, 1.0);
@@ -93,8 +99,13 @@ const FRAGMENT_SHADER = /* glsl */ `
     );
 
     vec3 scrimmed = mix(frameRgb, darkLinear, darkAmount);
-    float dissolveMask = smoothstep(0.72, 1.0, vUv.y) * clamp(uBottomDissolve, 0.0, 1.0);
-    vec3 finalRgb = mix(scrimmed, whiteLinear, dissolveMask);
+    float dissolve = clamp(uBottomDissolve, 0.0, 1.0);
+    // Strictly confined to the bottom 40% (vUv.y >= 0.60) with zero wash-out above
+    float fadeStart = mix(0.82, 0.60, dissolve);
+    float verticalFeather = smoothstep(fadeStart, 0.985, vUv.y);
+    verticalFeather = verticalFeather * verticalFeather * (3.0 - 2.0 * verticalFeather);
+    float dissolveMask = verticalFeather * dissolve;
+    vec3 finalRgb = mix(scrimmed, altLinear, dissolveMask);
 
     gl_FragColor = vec4(finalRgb, 1.0);
     #include <colorspace_fragment>
@@ -137,7 +148,7 @@ function configureFrameTexture(tex) {
   return tex;
 }
 
-function loadImageElement(url, signal) {
+function loadImageElement(url, signal, { fetchPriority } = {}) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(new DOMException('Aborted', 'AbortError'));
@@ -146,6 +157,9 @@ function loadImageElement(url, signal) {
 
     const img = new Image();
     img.decoding = 'async';
+    if (fetchPriority && 'fetchPriority' in img) {
+      img.fetchPriority = fetchPriority;
+    }
 
     let settled = false;
     const cleanup = () => {
@@ -190,19 +204,12 @@ function loadImageElement(url, signal) {
   });
 }
 
-async function loadFrameWithStatus(url, signal) {
-  const response = await fetch(url, { signal, cache: 'default' });
-  if (!response.ok) {
-    const err = new Error(`HTTP ${response.status}`);
-    err.status = response.status;
-    throw err;
-  }
-  const blob = await response.blob();
-  const objectUrl = URL.createObjectURL(blob);
+async function probeHttpStatus(url, signal) {
   try {
-    return await loadImageElement(objectUrl, signal);
-  } finally {
-    URL.revokeObjectURL(objectUrl);
+    const response = await fetch(url, { method: 'HEAD', signal, cache: 'default' });
+    return response.status;
+  } catch {
+    return null;
   }
 }
 
@@ -293,6 +300,9 @@ export function initWebGLSequence({
   let contextLost = false;
   let resizeTimer = 0;
   let abortController = new AbortController();
+  let sequenceGen = 0;
+  let idleKind = null;
+  let idleHandle = 0;
 
   let smoothedProgress = 0;
   const targetPointer = new THREE.Vector2(0, 0);
@@ -363,15 +373,40 @@ export function initWebGLSequence({
     topZoneDark = isTopZoneDark(img, `${activeSourceKey}:${idx}`);
   };
 
+  const getTargetFrameIndex = (total = activeConfig.totalFrames) => {
+    const safeTotal = Math.max(1, total);
+    const exactFrame = Math.min(Math.max(smoothedProgress, 0), 1) * (safeTotal - 1);
+    return Math.min(safeTotal - 1, Math.max(0, Math.round(exactFrame)));
+  };
+
+  const findNearestDecodedIndex = (frameList, targetIndex) => {
+    const len = frameList.length;
+    for (let offset = 0; offset < len; offset += 1) {
+      const lower = targetIndex - offset;
+      if (lower >= 0 && frameList[lower]) return lower;
+      const upper = targetIndex + offset;
+      if (offset > 0 && upper < len && frameList[upper]) return upper;
+    }
+    return -1;
+  };
+
   const syncFrameTexture = () => {
     if (!hasTexture) return false;
 
     const total = Math.max(1, activeConfig.totalFrames);
-    const exactFrame = Math.min(Math.max(smoothedProgress, 0), 1) * (total - 1);
-    const targetIndex = Math.min(total - 1, Math.max(0, Math.round(exactFrame)));
+    const targetIndex = getTargetFrameIndex(total);
 
-    if (targetIndex !== currentIdxA && frames[targetIndex]) {
-      bindFrameImage(frames[targetIndex], targetIndex);
+    if (frames[targetIndex]) {
+      if (targetIndex !== currentIdxA) {
+        bindFrameImage(frames[targetIndex], targetIndex);
+        return true;
+      }
+      return false;
+    }
+
+    const nearestIndex = findNearestDecodedIndex(frames, targetIndex);
+    if (nearestIndex !== -1 && nearestIndex !== currentIdxA) {
+      bindFrameImage(frames[nearestIndex], nearestIndex);
       return true;
     }
     return false;
@@ -382,9 +417,9 @@ export function initWebGLSequence({
 
     // Beat 1: 0.00-0.22 (exit 0.18-0.24)
     // Beat 2: 0.28-0.56 (all dark scrims 0.0)
-    // Beat 3: 0.64-0.95 (bottom dissolve 0.92-0.98)
+    // Beat 3: 0.64-0.95 (bottom dissolve 0.86-1.00 into #FAF8F8)
     const beat1Weight = 1.0 - smoothStep(0.18, 0.26, p);
-    const beat3Weight = smoothStep(0.58, 0.66, p) * (1.0 - smoothStep(0.92, 0.98, p));
+    const beat3Weight = smoothStep(0.58, 0.66, p) * (1.0 - smoothStep(0.88, 0.95, p));
 
     uniforms.uScrim.value = 0.0;
     uniforms.uScrimTop.value = 0.0;
@@ -403,7 +438,7 @@ export function initWebGLSequence({
       uniforms.uScrimBottomSpan.value = 0.42;
     }
 
-    uniforms.uBottomDissolve.value = smoothStep(0.92, 0.98, p);
+    uniforms.uBottomDissolve.value = smoothStep(0.88, 0.99, p);
   };
 
   const update = (targetProgress, dt) => {
@@ -455,30 +490,49 @@ export function initWebGLSequence({
     }
   };
 
-  const decodeBatch = async (sourceCfg, targetFrames, indices, signal, concurrency = 4) => {
-    let cursor = 0;
-    const worker = async () => {
-      while (!disposed && !signal.aborted && cursor < indices.length) {
-        const idx = indices[cursor];
-        cursor += 1;
-        if (targetFrames[idx]) continue;
-        const url = formatFrameUrl(sourceCfg, idx);
-        try {
-          const img = await loadImageElement(url, signal);
-          if (!disposed && !signal.aborted) {
-            targetFrames[idx] = img;
-            dirty = true;
-          }
-        } catch {
-          // Silently skip failed/aborted intermediate frames
-        }
-      }
-    };
-    const workers = Array.from({ length: Math.min(concurrency, indices.length) }, worker);
-    await Promise.all(workers);
+  const cancelIdleYield = () => {
+    if (!idleHandle) return;
+    if (idleKind === 'ric' && typeof window.cancelIdleCallback === 'function') {
+      window.cancelIdleCallback(idleHandle);
+    } else {
+      window.clearTimeout(idleHandle);
+    }
+    idleKind = null;
+    idleHandle = 0;
   };
 
+  const waitForIdle = (gen, signal) =>
+    new Promise((resolve) => {
+      if (disposed || signal.aborted || gen !== sequenceGen) {
+        resolve(false);
+        return;
+      }
+
+      let settled = false;
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        signal.removeEventListener('abort', onAbort);
+        cancelIdleYield();
+        resolve(ok && !disposed && !signal.aborted && gen === sequenceGen);
+      };
+
+      const onAbort = () => finish(false);
+      signal.addEventListener('abort', onAbort, { once: true });
+
+      if (typeof window.requestIdleCallback === 'function') {
+        idleKind = 'ric';
+        idleHandle = window.requestIdleCallback(() => finish(true), { timeout: 300 });
+      } else {
+        idleKind = 'timeout';
+        idleHandle = window.setTimeout(() => finish(true), 150);
+      }
+    });
+
   const loadSequence = async (sourceKey, { keepExistingUntilReady = false } = {}) => {
+    sequenceGen += 1;
+    const gen = sequenceGen;
+    cancelIdleYield();
     abortController.abort();
     abortController = new AbortController();
     const { signal } = abortController;
@@ -490,9 +544,9 @@ export function initWebGLSequence({
     const firstUrl = formatFrameUrl(cfg, 0);
     let firstImg;
     try {
-      firstImg = await loadFrameWithStatus(firstUrl, signal);
+      firstImg = await loadImageElement(firstUrl, signal, { fetchPriority: 'high' });
     } catch (error) {
-      if (error?.name === 'AbortError' || disposed) return;
+      if (error?.name === 'AbortError' || disposed || gen !== sequenceGen) return;
 
       if (sourceKey === 'mobile') {
         mobileAvailable = false;
@@ -502,64 +556,74 @@ export function initWebGLSequence({
         return;
       }
 
-      const statusText = error?.status ? `HTTP ${error.status}` : 'network/decode error';
+      const status = await probeHttpStatus(firstUrl, signal);
+      const statusText = status ? `HTTP ${status}` : 'network/decode error';
       console.error(`[WebGLSequence] Failed to load frame 1 (${firstUrl}): ${statusText}`);
       return;
     }
 
-    if (disposed || signal.aborted || !firstImg) return;
+    if (disposed || signal.aborted || gen !== sequenceGen || !firstImg) return;
 
     nextFrames[0] = firstImg;
-
-    // If swapping orientation mid-scroll, decode the active progress frame before switching buffers
-    const targetIdx = Math.min(
-      total - 1,
-      Math.max(0, Math.round(Math.min(Math.max(smoothedProgress, 0), 1) * (total - 1)))
-    );
-
-    if (targetIdx > 0 && !reducedMotion) {
-      try {
-        const activeImg = await loadImageElement(formatFrameUrl(cfg, targetIdx), signal);
-        if (!disposed && !signal.aborted) {
-          nextFrames[targetIdx] = activeImg;
-        }
-      } catch {
-        // Fallback to firstImg if current target frame fails
-      }
-    }
-
-    if (disposed || signal.aborted) return;
-
     activeSourceKey = sourceKey;
     activeConfig = cfg;
     frames = nextFrames;
     currentIdxA = -1;
 
-    const initialImg = frames[targetIdx] || firstImg;
-    const initialIdx = frames[targetIdx] ? targetIdx : 0;
-    bindFrameImage(initialImg, initialIdx);
+    bindFrameImage(firstImg, 0);
     updateScrimUniforms(smoothedProgress);
     renderNow();
 
-    if (reducedMotion || total <= 1) {
+    const saveData = Boolean(navigator.connection?.saveData);
+    if (reducedMotion || saveData || total <= 1) {
       return;
     }
 
-    const wave2 = [];
-    const wave3 = [];
-    const lastIdx = total - 1;
-    for (let i = 1; i < total; i += 1) {
-      if (i === targetIdx) continue;
-      if (i % 4 === 0 || i === lastIdx) {
-        wave2.push(i);
-      } else {
-        wave3.push(i);
-      }
+    const canContinue = await waitForIdle(gen, signal);
+    if (!canContinue || disposed || signal.aborted || gen !== sequenceGen) {
+      return;
     }
 
-    await decodeBatch(cfg, frames, wave2, signal, 4);
-    if (disposed || signal.aborted) return;
-    await decodeBatch(cfg, frames, wave3, signal, 4);
+    const attempted = new Uint8Array(total);
+    attempted[0] = 1;
+    let seqCursor = 1;
+
+    while (!disposed && !signal.aborted && gen === sequenceGen) {
+      const desiredIdx = getTargetFrameIndex(total);
+      let nextIdx = -1;
+
+      if (desiredIdx > 0 && desiredIdx < total && !attempted[desiredIdx]) {
+        nextIdx = desiredIdx;
+      } else {
+        while (seqCursor < total && attempted[seqCursor]) {
+          seqCursor += 1;
+        }
+        if (seqCursor < total) {
+          nextIdx = seqCursor;
+        }
+      }
+
+      if (nextIdx === -1) break;
+
+      attempted[nextIdx] = 1;
+      const url = formatFrameUrl(cfg, nextIdx);
+      try {
+        const img = await loadImageElement(url, signal);
+        if (disposed || signal.aborted || gen !== sequenceGen) return;
+        nextFrames[nextIdx] = img;
+        if (nextIdx === seqCursor) {
+          seqCursor += 1;
+        }
+        dirty = true;
+      } catch (error) {
+        if (error?.name === 'AbortError' || disposed || signal.aborted || gen !== sequenceGen) {
+          return;
+        }
+        if (nextIdx === seqCursor) {
+          seqCursor += 1;
+        }
+      }
+    }
   };
 
   const onPointerMove = (event) => {
@@ -628,6 +692,8 @@ export function initWebGLSequence({
     dispose() {
       if (disposed) return;
       disposed = true;
+      sequenceGen += 1;
+      cancelIdleYield();
       abortController.abort();
       window.clearTimeout(resizeTimer);
       resizeObserver?.disconnect();

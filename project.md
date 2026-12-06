@@ -7,15 +7,19 @@ Bilingual (Italian root `/`, English `/en/`) scroll-driven website for **AXA Tra
 1. **Dual 9:16 / 16:9 WebGL Sequence Engine (`src/js/main.js`, `src/js/webgl-sequence.js`)**
    - `380vh` sticky WebGL stage driven by Lenis + exponential damping in one unified `requestAnimationFrame` loop.
    - Dual disk-verified `FRAME_CONFIG` (`desktop`: `149` 16:9 `.webp` frames in `public/frames/desktop/`; `mobile`: `149` 9:16 `.jpg` frames in `public/frames/mobile/` with automatic fallback to `desktop` if unavailable).
-   - 3-wave async decoding, crisp single-texture `Math.round(exactFrame)` sampling, and clean portrait/landscape swap on resize/orientation change.
+   - Media-queried Frame 1 preload + idle-yielded sequential (`concurrency = 1`) loading with Data Saver / reduced-motion guards, dynamic scrub priority, crisp `Math.round(exactFrame)` sampling, and clean portrait/landscape swap on resize/orientation change.
 2. **Mobile-First 3-Beat Choreography (`src/js/animations.js`)**
    - Beat 1 (`0.00–0.22`): Upper-middle facade mobile (`top-[35%]` above bay doorway, `0.0` dark scrims, `#6B1426`/`#1E1B1C` polarity) / left concrete wall desktop over `uScrimLeft` (`0.75`), plus `1px` hairline `#scroll-cue` (`SCORRI` / `SCROLL`) fading out at `progress > 0.02`.
    - Beat 2 (`0.28–0.56`): White cargo wall editorial canvas (`0.0` dark scrims, `#6B1426` H2 + `#1E1B1C` spec line).
    - Beat 3 (`0.64–0.95`, dissolve `0.92–0.98`): Lower-third/lower-left foreground over `uScrimBottom` (`0.80` mobile / `0.78` desktop), keeping the cruising truck profile clear above the copy.
-3. **Gated Desktop CTA, Post-Hero Mobile Navbar & Gapless Drawer (`src/js/navigation.js`)**
+3. **Scroll-Driven Transit Rail (`#tempi` / `#transit`, `src/js/transit-rail.js`)**
+   - Placed between `#story-track` and `#faq` on `#FAF8F8` (`bg-axa-alt`) with `1px` hairlines (`rgba(30, 27, 28, 0.12)`), covering the four operational tiers (`A/A`, `12–24H`, `48H`, `350 MQ`) and `[data-bridge="fleet"]` bridge link to `#contatti` / `#contacts`.
+   - Mobile (`< 1024px`): Non-sticky vertical flow with GPU `scaleY` Bordeaux gutter hairline activating four `6px` square nodes.
+   - Desktop (`>= 1024px`): `260vh` top-aligned (`items-start`) sticky 12-column stage synchronized to the unified Lenis + rAF loop with enlarged masked tier readout (`clamp(4.25rem, 6.5vw, 5.75rem)`), interactive `10×10px` `scaleX` rail nodes (`<button>` with `aria-current="step"` and `A/A`, `24H`, `48H`, `350` monospace micro-labels), and static 2×2 reduced-motion fallback.
+4. **Gated Desktop CTA, Post-Hero Mobile Navbar & Gapless Drawer (`src/js/navigation.js`)**
    - Removed bottom-right floating CTA; desktop `#nav-desktop-cta` reveals smoothly after `#story-track` without nav shift.
    - Transparent adaptive mobile header inside `#story-track` (defaulting to `#6B1426` Bordeaux on Beat 1/2/3 bright zones, switching to `#FFFFFF` only over dark top video frames via `isTopZoneDark()`) transitioning to solid `#FFFFFF` auto-hide/reveal past `#story-track`, plus gapless `100dvh` drawer with hard scroll lock.
-4. **FAQ, Quote Form & Footer**
+5. **FAQ, Quote Form & Footer**
    - Single-column `<details>` FAQ (`#faq`), two-tone Bordeaux/White quote form (`#contatti` / `#contacts`) with zero-shift Advanced Details overlay and success-only toast, and `#6B1426` footer.
 
 ## Placeholder Data Audit

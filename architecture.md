@@ -28,9 +28,10 @@
 │   ├── css/
 │   │   └── main.css            # Fixed/transparent header contrast, scroll cue, desktop CTA, scroll lock, 2-line morph
 │   └── js/
-│       ├── main.js             # Unified Lenis + WebGL + chapter + nav rAF orchestrator
-│       ├── webgl-sequence.js   # Dual mobile/desktop sequence engine, uScrimBottom, ResizeObserver & 3-wave decoder
+│       ├── main.js             # Unified Lenis + WebGL + chapter + transit rail + nav rAF orchestrator
+│       ├── webgl-sequence.js   # Dual mobile/desktop sequence engine, Frame 1 preload & sequential decoder
 │       ├── animations.js       # 3-beat scroll-synced chapter timeline & #scroll-cue dismissal
+│       ├── transit-rail.js     # Scroll-Driven Transit Rail (#tempi / #transit) with cached layout reads
 │       ├── navigation.js       # Post-Hero desktop CTA gating, adaptive mobile header, hard scroll lock, 2-line drawer
 │       └── form.js             # Quote validation, zero-shift advanced overlay, success toast
 ├── docs/
@@ -44,8 +45,12 @@
 - **Dual Per-Source `FRAME_CONFIG`:**
   - `desktop`: `frames/desktop/`, `frame_001.webp`–`frame_149.webp` (`padLength: 3`, `totalFrames: 149`, `?v=20261206-d1`).
   - `mobile`: `frames/mobile/`, `frame_001.jpg`–`frame_149.jpg` (`padLength: 3`, `totalFrames: 149`, `?v=20261206-m1`), selected when `window.innerWidth < 768 || window.innerHeight > window.innerWidth` with safe automatic fallback to `desktop` if frame 1 fails.
-  - Orientation/resize changes crossing portrait/landscape swap active source buffers cleanly, decode the active progress frame first, update `uImageResolution` from `naturalWidth`/`naturalHeight`, and render without flicker.
-- **3-Wave Asynchronous Decoding:** Frame 1 eager decode -> strided every-4th-frame pass (concurrency `4`) -> background backfill (concurrency `4`); fast scrubbing holds the last decoded frame on `texA`.
+  - Orientation/resize changes crossing portrait/landscape cancel pending requests cleanly via a generation counter + `AbortController`, paint Frame 1 of the new source first, then resume strictly sequential loading starting from the active scroll frame.
+- **Frame 1 Priority & Strictly Sequential Loader:**
+  - Media-queried `<link rel="preload" as="image" fetchpriority="high">` in `index.html` and `en/index.html` preloads only Frame 1 for the active viewport (`mobile/frame_001.jpg?v=20261206-m1` or `desktop/frame_001.webp?v=20261206-d1`).
+  - Frame 1 decodes via `fetchPriority: 'high'` and renders immediately to `texA`; `requestIdleCallback` (`150ms` `setTimeout` fallback) yields before entering a single-in-flight (`concurrency = 1`) sequential loop across Frames 2–149.
+  - Stops cleanly after Frame 1 on `prefers-reduced-motion: reduce` or `navigator.connection?.saveData === true`.
+  - Fast scrolling prioritizes the current `targetIndex` in the single sequential slot while holding the nearest cached frame to avoid blank flashes.
 - **Mobile-First Stage & Directional Scrims:**
   - `#story-track` (`380vh`) houses the sticky stage (`top-0 h-[100dvh]` mobile; `lg:top-[var(--header-height)] lg:h-[calc(100dvh-var(--header-height))]` desktop).
   - Beat 1 (`0.00–0.22`, exit `0.18–0.24`):
@@ -53,16 +58,30 @@
     - Desktop (`>= 1024px`): Lower-middle left concrete column (`lg:left-12 lg:max-w-[390px] xl:max-w-md`) over `uScrimLeft` (`~0.75` left `~48%`) with white H1/subtitle and `#F7E396`/`#1E1B1C` CTA.
   - Industrial Scroll Cue (`#scroll-cue`): `36px` `1px` vertical track + sliding `#F7E396` segment (`1.8s cubic-bezier(0.16, 1, 0.3, 1)`) + `SCORRI`/`SCROLL`; bottom-center on mobile, bottom-right on desktop; fades permanently when `progress > 0.02`.
   - Beat 2 (`0.28–0.56`): Centered left-aligned inside white cargo wall; all dark scrims (`uScrim`, `uScrimLeft`, `uScrimTop`, `uScrimBottom`) animated to `0.0`; `#6B1426` H2 + `#1E1B1C` spec line.
-  - Beat 3 (`0.64–0.95`): Lower-third/lower-left foreground (`bottom-10`) over `uScrimBottom` (`~0.80` lower `~42%` mobile; `~0.78` lower `~36%` desktop), keeping the truck silhouette unobstructed; bottom dissolve into `#FFFFFF` `#faq` (`0.92–0.98`).
+  - Beat 3 (`0.64–0.95`): Lower-third/lower-left foreground (`bottom-10`) over `uScrimBottom` (`~0.80` lower `~42%` mobile; `~0.78` lower `~36%` desktop), keeping the truck silhouette unobstructed; soft S-curved bottom dissolve (`0.88–0.99`) confined to the lower `40%` (`vUv.y >= 0.60`) into `#FAF8F8` (`#tempi` / `#transit`) with exact sRGB-to-linear matching and no top seam border.
 - **Reduced Motion:** Collapses `#story-track` to `100dvh`, disables Lenis and `#scroll-cue`, freezes frame 1 with Beat 1 scrim, and displays Beat 1 statically.
 
-## 4. Header, Gated Desktop CTA & Hard-Locked Mobile Drawer (`src/js/navigation.js`)
+## 4. Scroll-Driven Transit Rail (`#tempi` / `#transit` & `src/js/transit-rail.js`)
+- **Placement & Surface:** Inserted immediately after `#story-track` and before `#faq` on `#FAF8F8` (`bg-axa-alt`) with `1px` structural hairlines (`rgba(30, 27, 28, 0.12)`) between rows and no top seam border.
+- **Mobile (`< 1024px`):** Natural vertical flow without sticky scroll-trapping; continuous `1px` vertical gutter hairline with GPU `scaleY` `#6B1426` fill activating four sharp `6px` square nodes as scroll passes each tier.
+- **Desktop (`>= 1024px`):** `260vh` container with a `calc(100dvh - var(--header-height))` sticky 12-column top-aligned grid (`lg:items-start`; 5 cols left aligned to row 1 top padding: H2, descriptor, oversized `Montserrat ExtraBold` masked tier readout `clamp(4.25rem, 6.5vw, 5.75rem)` / `leading-[0.98]` with `cubic-bezier(0.16, 1, 0.3, 1)` vertical slide, and horizontal `scaleX` rail with four interactive `10×10px` sharp square `<button>` nodes inside `>= 48×48px` targets with uppercase monospace micro-labels `A/A`, `24H`, `48H`, `350`; 7 cols right: four hairline-separated operational rows locking `#6B1426` title, `#1E1B1C` body, and `2px` `#6B1426` left border when active, `40%` opacity when inactive and `100%` on hover/focus-visible).
+- **Bottom Bridge & Reduced Motion:** Includes `[data-bridge="fleet"]` anchor to `#contatti` / `#contacts`. Under `prefers-reduced-motion: reduce`, collapses desktop height to `auto`, disables pinning/scrubbing, and renders all four tiers statically at `100%` opacity in a 2×2 desktop grid / 1-column mobile stack.
+
+## 5. Header, Gated Desktop CTA & Hard-Locked Mobile Drawer (`src/js/navigation.js`)
 - **Floating CTA Removed:** Permanently removed `#floating-cta` and its `inView` observer.
 - **Post-Hero Desktop Navbar CTA (`>= 1024px`):** `#nav-desktop-cta` stays in flex flow (`opacity-0 pointer-events-none translate-y-1.5`) inside `#story-track` and reveals with `240ms cubic-bezier(0.16, 1, 0.3, 1)` once scrolled past `#story-track`, producing zero nav link shift.
 - **Mobile Navbar & Drawer (`< 1024px`):** Transparent overlay inside `#story-track` defaulting to Bordeaux `#6B1426` (`data-header-tone="light"`) on Beat 1, Beat 2, Beat 3 bright sky, `#faq`, `#contatti`, and open drawer, switching to `#FFFFFF` (`dark`) only when the sampled top video luminance is genuinely dark (`isTopZoneDark()`). Past `#story-track`, restores solid `#FFFFFF` bar with scroll-down hide / scroll-up reveal; gapless `100dvh` `#mobile-drawer` with `44×44px` `#FFFFFF` square 2-line-to-X toggle and hard DOM + Lenis + keyboard scroll lock.
 
-## 5. Changelog
+## 6. Permanent Engineering Baseline (Mandatory for All Future Features)
+1. **Performance & FCP:** Zero unapproved third-party dependencies, zero render-blocking scripts/stylesheets, zero duplicate scroll listeners; all scroll-driven updates run inside the unified Lenis + `requestAnimationFrame` loop (`src/js/main.js`), animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`), batch DOM reads before writes, and cache layout measurements on debounced resize / `ResizeObserver`.
+2. **Accessibility (WCAG 2.1 AA):** Semantic landmarks (`<section>`, `aria-labelledby`), native `<button type="button">` controls with `aria-current="step"` where applicable and visible `:focus-visible` outlines, >= 4.5:1 text contrast, non-trapped keyboard focus, and complete `prefers-reduced-motion` static fallbacks.
+3. **Security:** Zero `innerHTML`/`outerHTML` with dynamic values (use `textContent`, `classList`, `dataset` only), zero inline event handlers (`onclick`), strict CSP-compatible scripts (no `eval` or `Function`), and regex-validated internal anchor navigation (`^#[A-Za-z][A-Za-z0-9_-]*$`).
+4. **Brand & Copy Guardrails:** Zero B2B/B2C terminology, zero invented metrics/claims, zero numeric prefixes (`01/02/03`), zero cards, zero glassmorphism/blur/drop-shadow glows.
+
+## 7. Changelog
 - **Initial Scaffold through Hero Reconstruction:** Established multi-page Vite + Three.js + Lenis + Motion One site, single-frame nearest sampling, fixed transparent mobile navbar, hard drawer scroll lock, and minimalist 3-beat Hero.
 - **Floating CTA Removal, Dual 9:16/16:9 Pipeline & Lower-Third Scrims:** Removed `#floating-cta`, gated `#nav-desktop-cta` past `#story-track` with zero nav shift, added `#scroll-cue`, wired dual `desktop` (`.webp`) / `mobile` (`.jpg`) sources in `FRAME_CONFIG`, and shifted Beat 3 to lower-third/foreground zones with `uScrimBottom`.
 - **Mobile Beat 1 Upper-Facade Placement & Bordeaux Default Navbar:** Decoupled mobile Beat 1 (`top-[35%]` upper-middle facade, `0.0` dark scrims, `#6B1426`/`#1E1B1C` polarity) from desktop Beat 1, set mobile Beat 1 navbar default to Bordeaux `#6B1426`, and synced adaptive navbar polarity via `isTopZoneDark()` luminance sampling.
 - **Repository `.gitignore`:** Added `.gitignore` excluding `node_modules/`, `dist/`, `.vite/`, raw `.mp4` source video (`axa_desktop_full.mp4`), local `.agents/` skill bundles, `.taste-skill/`, env files, logs, and OS/editor artifacts.
+- **Frame 1 Priority & Sequential Loader:** Added media-queried Frame 1 preload tags in `index.html` and `en/index.html` and replaced parallel 4-worker decoding in `src/js/webgl-sequence.js` with idle-yielded strictly sequential (`concurrency = 1`) loading, Data Saver guard, and dynamic scrub prioritization to maximize FCP/LCP.
+- **Scroll-Driven Transit Rail (`#tempi` / `#transit`):** Added bilingual `#tempi` / `#transit` section (`src/js/transit-rail.js`, `src/css/main.css`) driven by cached layout measurements in the unified `main.js` rAF loop, top-aligned (`items-start`) desktop sticky grid with oversized `4.25rem–5.75rem` masked tier readout, `10×10px` square `<button>` rail nodes with `A/A` / `24H` / `48H` / `350` micro-labels, mobile `scaleY` gutter rail, `[data-bridge="fleet"]` bridge, static reduced-motion 2×2 fallback, and formalized permanent FCP/a11y/security baseline.

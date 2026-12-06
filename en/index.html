@@ -32,6 +32,20 @@
     />
 
     <link rel="icon" type="image/webp" href="/assets/favicon-gc-bg-b.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="/frames/mobile/frame_001.jpg?v=20261206-m1"
+      media="(max-width: 767px), (orientation: portrait)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/frames/desktop/frame_001.webp?v=20261206-d1"
+      media="(min-width: 768px) and (orientation: landscape)"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -329,6 +343,316 @@
                 <span class="scroll-cue-segment absolute inset-x-0 top-0 h-3 w-px bg-axa-cream"></span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scroll-Driven Transit Rail -->
+      <section
+        id="transit"
+        aria-labelledby="transit-heading"
+        class="transit-section relative bg-axa-alt lg:h-[260vh]"
+      >
+        <div
+          class="transit-sticky mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:sticky lg:top-[var(--header-height)] lg:flex lg:h-[calc(100dvh-var(--header-height))] lg:flex-col lg:justify-center lg:px-12 lg:py-10 xl:py-12"
+        >
+          <div class="transit-grid lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
+            <!-- Left Sticky Column (5 cols) -->
+            <div class="transit-left-col lg:col-span-5 lg:pt-4 xl:pt-5">
+              <h2 id="transit-heading" class="font-display text-3xl font-extrabold text-axa-bordeaux sm:text-4xl">
+                Transit Times
+              </h2>
+              <p class="mt-2.5 max-w-md text-base text-axa-ink/85">
+                Transport and staging solutions from direct dispatch to scheduled deliveries.
+              </p>
+
+              <!-- Desktop Giant Masked Readout + Horizontal Rail -->
+              <div class="transit-desktop-rail mt-7 hidden lg:block xl:mt-8">
+                <div
+                  class="relative overflow-hidden py-2 font-display text-[clamp(4.25rem,6.5vw,5.75rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-axa-bordeaux tabular-nums"
+                  aria-hidden="true"
+                >
+                  <span class="invisible block select-none whitespace-nowrap">350 MQ</span>
+                  <span
+                    data-rail-code="0"
+                    aria-hidden="false"
+                    class="transit-code-item absolute inset-0 flex items-center whitespace-nowrap py-2"
+                    style="transform: translate3d(0, 0%, 0); opacity: 1"
+                  >
+                    A/A
+                  </span>
+                  <span
+                    data-rail-code="1"
+                    aria-hidden="true"
+                    class="transit-code-item absolute inset-0 flex items-center whitespace-nowrap py-2"
+                    style="transform: translate3d(0, 105%, 0); opacity: 0"
+                  >
+                    12–24H
+                  </span>
+                  <span
+                    data-rail-code="2"
+                    aria-hidden="true"
+                    class="transit-code-item absolute inset-0 flex items-center whitespace-nowrap py-2"
+                    style="transform: translate3d(0, 105%, 0); opacity: 0"
+                  >
+                    48H
+                  </span>
+                  <span
+                    data-rail-code="3"
+                    aria-hidden="true"
+                    class="transit-code-item absolute inset-0 flex items-center whitespace-nowrap py-2"
+                    style="transform: translate3d(0, 105%, 0); opacity: 0"
+                  >
+                    350 MQ
+                  </span>
+                </div>
+
+                <div class="relative mt-5 h-[52px] w-full max-w-sm">
+                  <div
+                    class="pointer-events-none absolute left-[5px] right-[5px] top-[22px] h-px bg-axa-ink/[0.12]"
+                    aria-hidden="true"
+                  ></div>
+                  <div
+                    data-rail-fill-desktop
+                    class="pointer-events-none absolute left-[5px] right-[5px] top-[22px] -mt-[0.5px] h-[2px] origin-left bg-axa-bordeaux"
+                    style="transform: scaleX(0)"
+                    aria-hidden="true"
+                  ></div>
+
+                  <div class="absolute inset-y-0 left-[5px] right-[5px]">
+                    <button
+                      type="button"
+                      data-rail-node="0"
+                      data-active="true"
+                      data-passed="true"
+                      aria-current="step"
+                      aria-label="A/A: Same-day pickup and delivery"
+                      style="left: 0%"
+                      class="transit-desktop-node absolute top-0 flex min-h-[48px] min-w-[48px] -translate-x-1/2 cursor-pointer flex-col items-center rounded-control pb-1.5 pt-[17px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux"
+                    >
+                      <span class="transit-node-square block h-[10px] w-[10px]" aria-hidden="true"></span>
+                      <span
+                        class="transit-node-label mt-2 font-mono text-[10px] uppercase leading-none tracking-[0.1em]"
+                        aria-hidden="true"
+                      >
+                        A/A
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      data-rail-node="1"
+                      data-active="false"
+                      data-passed="false"
+                      aria-label="12–24H: Next-morning delivery"
+                      style="left: 33.3333%"
+                      class="transit-desktop-node absolute top-0 flex min-h-[48px] min-w-[48px] -translate-x-1/2 cursor-pointer flex-col items-center rounded-control pb-1.5 pt-[17px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux"
+                    >
+                      <span class="transit-node-square block h-[10px] w-[10px]" aria-hidden="true"></span>
+                      <span
+                        class="transit-node-label mt-2 font-mono text-[10px] uppercase leading-none tracking-[0.1em]"
+                        aria-hidden="true"
+                      >
+                        24H
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      data-rail-node="2"
+                      data-active="false"
+                      data-passed="false"
+                      aria-label="48H: Italy and Europe network"
+                      style="left: 66.6667%"
+                      class="transit-desktop-node absolute top-0 flex min-h-[48px] min-w-[48px] -translate-x-1/2 cursor-pointer flex-col items-center rounded-control pb-1.5 pt-[17px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux"
+                    >
+                      <span class="transit-node-square block h-[10px] w-[10px]" aria-hidden="true"></span>
+                      <span
+                        class="transit-node-label mt-2 font-mono text-[10px] uppercase leading-none tracking-[0.1em]"
+                        aria-hidden="true"
+                      >
+                        48H
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      data-rail-node="3"
+                      data-active="false"
+                      data-passed="false"
+                      aria-label="350 MQ: Scheduled staging in Formigine"
+                      style="left: 100%"
+                      class="transit-desktop-node absolute top-0 flex min-h-[48px] min-w-[48px] -translate-x-1/2 cursor-pointer flex-col items-center rounded-control pb-1.5 pt-[17px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux"
+                    >
+                      <span class="transit-node-square block h-[10px] w-[10px]" aria-hidden="true"></span>
+                      <span
+                        class="transit-node-label mt-2 font-mono text-[10px] uppercase leading-none tracking-[0.1em]"
+                        aria-hidden="true"
+                      >
+                        350
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column (7 cols) / Mobile Vertical Track -->
+            <div class="mt-10 lg:col-span-7 lg:mt-0">
+              <div class="relative">
+                <div
+                  data-rail-mobile-track
+                  aria-hidden="true"
+                  class="transit-mobile-rail pointer-events-none absolute bottom-6 left-[3px] top-[36px] w-px bg-axa-ink/[0.12] lg:hidden"
+                >
+                  <div
+                    data-rail-fill-mobile
+                    class="absolute inset-x-0 top-0 -ml-[0.5px] h-full w-[2px] origin-top bg-axa-bordeaux"
+                    style="transform: scaleY(0)"
+                  ></div>
+                </div>
+
+                <ol class="transit-list pl-7 sm:pl-9 lg:pl-0">
+                  <li
+                    data-rail-row="0"
+                    data-active="true"
+                    class="transit-row relative border-t border-axa-ink/[0.12] py-6 lg:border-l-2 lg:border-l-transparent lg:py-4 lg:pl-6 xl:py-5"
+                  >
+                    <span
+                      data-rail-mobile-node="0"
+                      data-active="false"
+                      aria-hidden="true"
+                      class="transit-mobile-rail pointer-events-none absolute -left-7 top-[33px] ml-[0.5px] flex h-[6px] w-[6px] items-center justify-center sm:-left-9 lg:hidden"
+                    >
+                      <span class="transit-node-square block h-[6px] w-[6px]"></span>
+                    </span>
+                    <button
+                      type="button"
+                      data-rail-row-btn="0"
+                      class="absolute inset-0 z-10 hidden h-full w-full cursor-pointer rounded-control bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-purple lg:block"
+                      aria-label="A/A — Same-day pickup and delivery"
+                    ></button>
+                    <p class="transit-tier-code mb-1.5 font-display text-base font-extrabold leading-6 tracking-[0.03em] text-axa-bordeaux lg:hidden">
+                      A/A
+                    </p>
+                    <h3 class="transit-row-title font-display text-lg font-bold text-axa-ink transition-colors duration-200 xl:text-xl">
+                      Same-day pickup and delivery
+                    </h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-axa-ink sm:text-base">
+                      Direct dispatch with zero intermediate stops on compatible routes. Dedicated vehicle from loading to unloading.
+                    </p>
+                  </li>
+
+                  <li
+                    data-rail-row="1"
+                    data-active="false"
+                    class="transit-row relative border-t border-axa-ink/[0.12] py-6 lg:border-l-2 lg:border-l-transparent lg:py-4 lg:pl-6 xl:py-5"
+                  >
+                    <span
+                      data-rail-mobile-node="1"
+                      data-active="false"
+                      aria-hidden="true"
+                      class="transit-mobile-rail pointer-events-none absolute -left-7 top-[33px] ml-[0.5px] flex h-[6px] w-[6px] items-center justify-center sm:-left-9 lg:hidden"
+                    >
+                      <span class="transit-node-square block h-[6px] w-[6px]"></span>
+                    </span>
+                    <button
+                      type="button"
+                      data-rail-row-btn="1"
+                      class="absolute inset-0 z-10 hidden h-full w-full cursor-pointer rounded-control bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-purple lg:block"
+                      aria-label="12–24H — Next-morning delivery"
+                    ></button>
+                    <p class="transit-tier-code mb-1.5 font-display text-base font-extrabold leading-6 tracking-[0.03em] text-axa-bordeaux lg:hidden">
+                      12–24H
+                    </p>
+                    <h3 class="transit-row-title font-display text-lg font-bold text-axa-ink transition-colors duration-200 xl:text-xl">
+                      Next-morning delivery
+                    </h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-axa-ink sm:text-base">
+                      National A-to-B transit: collected today, delivered tomorrow morning even on long-distance corridors (e.g., Modena–Lecce).
+                    </p>
+                  </li>
+
+                  <li
+                    data-rail-row="2"
+                    data-active="false"
+                    class="transit-row relative border-t border-axa-ink/[0.12] py-6 lg:border-l-2 lg:border-l-transparent lg:py-4 lg:pl-6 xl:py-5"
+                  >
+                    <span
+                      data-rail-mobile-node="2"
+                      data-active="false"
+                      aria-hidden="true"
+                      class="transit-mobile-rail pointer-events-none absolute -left-7 top-[33px] ml-[0.5px] flex h-[6px] w-[6px] items-center justify-center sm:-left-9 lg:hidden"
+                    >
+                      <span class="transit-node-square block h-[6px] w-[6px]"></span>
+                    </span>
+                    <button
+                      type="button"
+                      data-rail-row-btn="2"
+                      class="absolute inset-0 z-10 hidden h-full w-full cursor-pointer rounded-control bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-purple lg:block"
+                      aria-label="48H — Italy and Europe network"
+                    ></button>
+                    <p class="transit-tier-code mb-1.5 font-display text-base font-extrabold leading-6 tracking-[0.03em] text-axa-bordeaux lg:hidden">
+                      48H
+                    </p>
+                    <h3 class="transit-row-title font-display text-lg font-bold text-axa-ink transition-colors duration-200 xl:text-xl">
+                      Italy and Europe network
+                    </h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-axa-ink sm:text-base">
+                      Scheduled freight, full loads, part loads, and groupage across national and European corridors.
+                    </p>
+                  </li>
+
+                  <li
+                    data-rail-row="3"
+                    data-active="false"
+                    class="transit-row relative border-y border-axa-ink/[0.12] py-6 lg:border-l-2 lg:border-l-transparent lg:py-4 lg:pl-6 xl:py-5"
+                  >
+                    <span
+                      data-rail-mobile-node="3"
+                      data-active="false"
+                      aria-hidden="true"
+                      class="transit-mobile-rail pointer-events-none absolute -left-7 top-[33px] ml-[0.5px] flex h-[6px] w-[6px] items-center justify-center sm:-left-9 lg:hidden"
+                    >
+                      <span class="transit-node-square block h-[6px] w-[6px]"></span>
+                    </span>
+                    <button
+                      type="button"
+                      data-rail-row-btn="3"
+                      class="absolute inset-0 z-10 hidden h-full w-full cursor-pointer rounded-control bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-purple lg:block"
+                      aria-label="350 MQ — Scheduled staging in Formigine"
+                    ></button>
+                    <p class="transit-tier-code mb-1.5 font-display text-base font-extrabold leading-6 tracking-[0.03em] text-axa-bordeaux lg:hidden">
+                      350 MQ
+                    </p>
+                    <h3 class="transit-row-title font-display text-lg font-bold text-axa-ink transition-colors duration-200 xl:text-xl">
+                      Scheduled staging in Formigine
+                    </h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-axa-ink sm:text-base">
+                      Immediate collection and temporary storage in our warehouse for deliveries scheduled days or weeks ahead on request.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 border-t border-axa-ink/[0.12] pt-6 lg:mt-6 lg:pt-5">
+            <a
+              href="#contacts"
+              data-bridge="fleet"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-control font-display text-sm font-bold text-axa-bordeaux underline decoration-axa-bordeaux/40 underline-offset-4 transition-colors hover:text-axa-purple hover:decoration-axa-purple"
+            >
+              <span>Match your load to the right vehicle</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </a>
           </div>
         </div>
       </section>
