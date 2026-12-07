@@ -13,13 +13,15 @@ Bilingual (Italian root `/`, English `/en/`) scroll-driven website for **AXA Tra
    - Beat 2 (`0.28–0.56`): White cargo wall editorial canvas (`0.0` dark scrims, `#6B1426` H2 + `#1E1B1C` spec line).
    - Beat 3 (`0.64–0.95`, dissolve `0.92–0.98`): Lower-third/lower-left foreground over `uScrimBottom` (`0.80` mobile / `0.78` desktop), keeping the cruising truck profile clear above the copy.
 3. **Scroll-Driven Transit Rail (`#tempi` / `#transit`, `src/js/transit-rail.js`)**
-   - Placed between `#story-track` and `#faq` on `#FAF8F8` (`bg-axa-alt`) with `1px` hairlines (`rgba(30, 27, 28, 0.12)`), covering the four operational tiers (`A/A`, `12–24H`, `48H`, `350 MQ`) and `[data-bridge="fleet"]` bridge link to `#contatti` / `#contacts`.
+   - Placed between `#story-track` and `#flotta` / `#fleet` on `#FAF8F8` (`bg-axa-alt`) with `1px` hairlines (`rgba(30, 27, 28, 0.12)`), covering the four operational tiers (`A/A`, `12–24H`, `48H`, `350 MQ`) and `[data-bridge="fleet"]` bridge link scrolling via Lenis to `#flotta` / `#fleet`.
    - Mobile (`< 1024px`): Non-sticky vertical flow with GPU `scaleY` Bordeaux gutter hairline activating four `6px` square nodes.
    - Desktop (`>= 1024px`): `260vh` top-aligned (`items-start`) sticky 12-column stage synchronized to the unified Lenis + rAF loop with enlarged masked tier readout (`clamp(4.25rem, 6.5vw, 5.75rem)`), interactive `10×10px` `scaleX` rail nodes (`<button>` with `aria-current="step"` and `A/A`, `24H`, `48H`, `350` monospace micro-labels), and static 2×2 reduced-motion fallback.
-4. **Gated Desktop CTA, Post-Hero Mobile Navbar & Gapless Drawer (`src/js/navigation.js`)**
+4. **Fleet & Payload Selector (`#flotta` / `#fleet`, `src/js/fleet.js` — 2D Only)**
+   - Placed between `#tempi` / `#transit` and `#faq` on `#FFFFFF` with a `1px` top hairline. Pairs a unified 4-vehicle selector (`standard`, `refrigerato`, `centinato`, `motrice`) with non-mutating global `100–3500 kg` slider state, thumb-only `:focus-visible` styling, a fixed-height `#FAF8F8` architectural dispatch readout block (`3px` Bordeaux left bar, `20px/24px` Montserrat ExtraBold estimate with change-only `200ms` GPU micro-transition), double-buffered transparent `16:9` WebPs (`public/assets/fleet/*.webp` via Vite `BASE_URL`) grounded on a `1px` tire hairline, a single `#F7E396`/`#6B1426` dot synced to a `3.8s` cycling spec strip with 3 clickable progress bars, and the `#contatti` / `#contacts` quote-form bridge.
+5. **Gated Desktop CTA, Post-Hero Mobile Navbar & Gapless Drawer (`src/js/navigation.js`)**
    - Removed bottom-right floating CTA; desktop `#nav-desktop-cta` reveals smoothly after `#story-track` without nav shift.
    - Transparent adaptive mobile header inside `#story-track` (defaulting to `#6B1426` Bordeaux on Beat 1/2/3 bright zones, switching to `#FFFFFF` only over dark top video frames via `isTopZoneDark()`) transitioning to solid `#FFFFFF` auto-hide/reveal past `#story-track`, plus gapless `100dvh` drawer with hard scroll lock.
-5. **FAQ, Quote Form & Footer**
+6. **FAQ, Quote Form & Footer**
    - Single-column `<details>` FAQ (`#faq`), two-tone Bordeaux/White quote form (`#contatti` / `#contacts`) with zero-shift Advanced Details overlay and success-only toast, and `#6B1426` footer.
 
 ## Placeholder Data Audit

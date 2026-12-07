@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import { initWebGLSequence } from './webgl-sequence.js';
 import { initChapters } from './animations.js';
 import { initTransitRail } from './transit-rail.js';
+import { initFleet } from './fleet.js';
 import { initNavigation } from './navigation.js';
 import { initQuoteForm } from './form.js';
 
@@ -29,6 +30,7 @@ function bootstrap() {
 
   const chapters = initChapters({ reducedMotion });
   const transitRail = initTransitRail({ reducedMotion, lenis });
+  const fleet = initFleet({ reducedMotion, lenis });
   const nav = initNavigation({ reducedMotion, lenis });
   initQuoteForm({ reducedMotion });
 
@@ -114,6 +116,7 @@ function bootstrap() {
       lenis?.destroy();
       chapters.dispose();
       transitRail.dispose();
+      fleet.dispose();
       nav.dispose();
       webgl.dispose();
     },

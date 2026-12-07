@@ -636,7 +636,7 @@
 
           <div class="mt-8 border-t border-axa-ink/[0.12] pt-6 lg:mt-6 lg:pt-5">
             <a
-              href="#contacts"
+              href="#fleet"
               data-bridge="fleet"
               class="inline-flex min-h-[44px] items-center gap-2 rounded-control font-display text-sm font-bold text-axa-bordeaux underline decoration-axa-bordeaux/40 underline-offset-4 transition-colors hover:text-axa-purple hover:decoration-axa-purple"
             >
@@ -653,6 +653,235 @@
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fleet & Payload Selector (2D Only) -->
+      <section
+        id="fleet"
+        aria-labelledby="fleet-heading"
+        class="border-t border-axa-ink/[0.12] bg-axa-white py-10 sm:py-12 lg:py-16"
+      >
+        <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <div class="grid grid-cols-1 gap-y-5 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:gap-y-6">
+            <!-- Header -->
+            <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
+              <h2
+                id="fleet-heading"
+                class="font-display text-3xl font-extrabold text-axa-bordeaux sm:text-4xl"
+              >
+                Fleet &amp; Payload
+              </h2>
+            </div>
+
+            <!-- Right Column: Frameless 2D Stage + Synced Dot + Ground Hairline + Cycling Spec Strip -->
+            <div
+              data-fleet-stage-group
+              class="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center"
+            >
+              <div
+                data-fleet-stage
+                class="relative aspect-video w-full overflow-hidden border-b border-axa-ink/[0.12] bg-axa-white"
+              >
+                <div data-fleet-stage-canvas class="absolute inset-0 translate-y-[9%]">
+                  <img
+                    data-fleet-layer="a"
+                    src="/assets/fleet/standard.webp"
+                    alt="AXA standard closed box van up to 3.5 tonnes"
+                    width="2752"
+                    height="1536"
+                    loading="lazy"
+                    decoding="async"
+                    class="pointer-events-none absolute inset-0 block h-full w-full object-contain"
+                  />
+                  <img
+                    data-fleet-layer="b"
+                    src="/assets/fleet/standard.webp"
+                    alt=""
+                    width="2752"
+                    height="1536"
+                    loading="lazy"
+                    decoding="async"
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 block h-full w-full object-contain opacity-0"
+                  />
+
+                  <!-- Single Synced Indicator Dot -->
+                  <span
+                    data-fleet-dot
+                    aria-hidden="true"
+                    class="fleet-indicator-dot pointer-events-none absolute left-0 top-0 z-10 block h-[14px] w-[14px]"
+                  >
+                    <span
+                      data-fleet-dot-inner
+                      class="block h-full w-full rounded-full border-[2.5px] border-axa-bordeaux bg-axa-cream"
+                    ></span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Auto-Cycling & Interactive Spec Strip -->
+              <div class="pt-3">
+                <div class="flex min-h-[2.75rem] items-center lg:min-h-[1.75rem]">
+                  <p data-fleet-spec-text aria-live="off" class="text-xs font-medium leading-snug text-axa-ink sm:text-sm">
+                    GPS &amp; ZTL — Live satellite tracking across 8 direct vehicles and enabled ZTL access.
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2" role="group" aria-label="Vehicle highlights">
+                  <button
+                    type="button"
+                    data-fleet-step="0"
+                    data-active="true"
+                    data-paused="false"
+                    data-static="false"
+                    aria-current="step"
+                    aria-label="Show cab specification: GPS and ZTL"
+                    class="fleet-step-btn flex min-h-[44px] cursor-pointer items-center py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux"
+                  >
+                    <span class="relative block h-px w-full overflow-hidden bg-axa-ink/[0.15]" aria-hidden="true">
+                      <span class="fleet-step-fill absolute inset-y-0 left-0 w-full bg-axa-bordeaux"></span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    data-fleet-step="1"
+                    data-active="false"
+                    data-paused="false"
+                    data-static="false"
+                    aria-label="Show cargo body specification"
+                    class="fleet-step-btn flex min-h-[44px] cursor-pointer items-center py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux"
+                  >
+                    <span class="relative block h-px w-full overflow-hidden bg-axa-ink/[0.15]" aria-hidden="true">
+                      <span class="fleet-step-fill absolute inset-y-0 left-0 w-full bg-axa-bordeaux"></span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    data-fleet-step="2"
+                    data-active="false"
+                    data-paused="false"
+                    data-static="false"
+                    aria-label="Show payload specification"
+                    class="fleet-step-btn flex min-h-[44px] cursor-pointer items-center py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux"
+                  >
+                    <span class="relative block h-px w-full overflow-hidden bg-axa-ink/[0.15]" aria-hidden="true">
+                      <span class="fleet-step-fill absolute inset-y-0 left-0 w-full bg-axa-bordeaux"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Column: Unified 4-Vehicle Selector, Global Weight Slider, Dispatch Badge & CTA -->
+            <div class="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
+              <div
+                role="group"
+                aria-label="Vehicle selection"
+                class="grid grid-cols-2 overflow-hidden rounded-control border border-axa-ink/20 bg-axa-white lg:grid-cols-4"
+              >
+                <button
+                  type="button"
+                  data-fleet-vehicle="standard"
+                  data-active="true"
+                  aria-pressed="true"
+                  class="fleet-seg-btn min-h-[44px] truncate border-b border-r border-axa-ink/20 bg-axa-bordeaux px-2 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.03em] text-axa-cream focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-bordeaux lg:border-b-0"
+                >
+                  Standard
+                </button>
+                <button
+                  type="button"
+                  data-fleet-vehicle="refrigerato"
+                  data-active="false"
+                  aria-pressed="false"
+                  class="fleet-seg-btn min-h-[44px] truncate border-b border-axa-ink/20 bg-axa-white px-2 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.03em] text-axa-ink hover:bg-axa-alt focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-bordeaux lg:border-b-0 lg:border-r"
+                >
+                  Refrigerated
+                </button>
+                <button
+                  type="button"
+                  data-fleet-vehicle="centinato"
+                  data-active="false"
+                  aria-pressed="false"
+                  class="fleet-seg-btn min-h-[44px] truncate border-r border-axa-ink/20 bg-axa-white px-2 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.03em] text-axa-ink hover:bg-axa-alt focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-bordeaux"
+                >
+                  Curtainsider
+                </button>
+                <button
+                  type="button"
+                  data-fleet-vehicle="motrice"
+                  data-active="false"
+                  aria-pressed="false"
+                  class="fleet-seg-btn min-h-[44px] truncate bg-axa-white px-2 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.03em] text-axa-ink hover:bg-axa-alt focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-axa-bordeaux"
+                >
+                  Heavy Truck
+                </button>
+              </div>
+
+              <!-- Global Weight Range Slider -->
+              <div class="mt-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <label
+                    for="fleet-weight-slider"
+                    class="font-display text-xs font-bold uppercase tracking-[0.06em] text-axa-ink/80"
+                  >
+                    Load weight
+                  </label>
+                  <span
+                    data-fleet-weight-readout
+                    class="font-display text-2xl font-extrabold text-axa-ink tabular-nums sm:text-3xl"
+                  >
+                    1,000 kg
+                  </span>
+                </div>
+                <input
+                  id="fleet-weight-slider"
+                  data-fleet-slider
+                  type="range"
+                  min="100"
+                  max="3500"
+                  step="100"
+                  value="1000"
+                  aria-valuetext="1,000 kg"
+                  class="fleet-range"
+                />
+                <div class="flex items-center justify-between text-xs font-medium text-axa-ink/70 tabular-nums">
+                  <span>100 kg</span>
+                  <span>3,500+ kg</span>
+                </div>
+              </div>
+
+              <!-- Architectural Dispatch Estimate Block -->
+              <div
+                aria-live="polite"
+                aria-atomic="true"
+                class="mt-4 w-full rounded-r-control border-y border-l-[3px] border-y-axa-ink/[0.12] border-l-axa-bordeaux bg-axa-alt px-4 py-3.5 sm:px-5 sm:py-4"
+              >
+                <p class="font-sans text-[11px] font-semibold uppercase leading-none tracking-[0.12em] text-axa-purple">
+                  ESTIMATED DISPATCH
+                </p>
+                <div class="mt-2 flex min-h-[2.95rem] items-center lg:min-h-[3.5rem]">
+                  <p
+                    data-fleet-dispatch-badge
+                    class="font-display text-xl font-extrabold uppercase leading-[1.15] tracking-[0.02em] text-axa-bordeaux lg:text-2xl"
+                  >
+                    1× STANDARD VAN
+                  </p>
+                </div>
+              </div>
+
+              <!-- Primary Bridge CTA -->
+              <div class="mt-4 lg:mt-5">
+                <button
+                  type="button"
+                  data-fleet-bridge
+                  class="axa-btn inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-axa-bordeaux px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux lg:w-auto"
+                >
+                  Use in quote form
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -928,6 +1157,7 @@
                           <option value="ftl">Full Truckload (FTL)</option>
                           <option value="ltl">Groupage / Part Load (LTL)</option>
                           <option value="dedicated">Dedicated Transport</option>
+                          <option value="refrigerated">Refrigerated transport</option>
                           <option value="logistics">Warehousing &amp; Logistics</option>
                         </select>
                         <p id="field-service-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>

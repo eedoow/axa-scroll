@@ -20,7 +20,7 @@
 ├── tailwind.config.js          # Brand color, font, and sharp radius tokens
 ├── postcss.config.js
 ├── public/
-│   ├── assets/                 # Copied brand logos/favicon from /docs/assets
+│   ├── assets/                 # Copied brand logos/favicon from /docs/assets and fleet renders (assets/fleet/*.webp)
 │   └── frames/
 │       ├── desktop/            # 149 16:9 WebP frames (frame_001.webp .. frame_149.webp)
 │       └── mobile/             # 149 9:16 JPEG frames (frame_001.jpg .. frame_149.jpg)
@@ -32,8 +32,11 @@
 │       ├── webgl-sequence.js   # Dual mobile/desktop sequence engine, Frame 1 preload & sequential decoder
 │       ├── animations.js       # 3-beat scroll-synced chapter timeline & #scroll-cue dismissal
 │       ├── transit-rail.js     # Scroll-Driven Transit Rail (#tempi / #transit) with cached layout reads
+│       ├── fleet.js            # Interactive Fleet & Payload selector (#flotta / #fleet) & quote-form bridge
 │       ├── navigation.js       # Post-Hero desktop CTA gating, adaptive mobile header, hard scroll lock, 2-line drawer
-│       └── form.js             # Quote validation, zero-shift advanced overlay, success toast
+│       ├── form.js             # Quote validation, zero-shift advanced overlay, success toast
+│       ├── van-3d-model.js     # Dev-only procedural 3.5t box van model + disposeGroup()
+│       └── preview-van.js      # Dev-only OrbitControls sandbox viewer for preview-van.html
 ├── docs/
 │   ├── brand-book.md           # Authoritative brand & token specification
 │   └── assets/                 # Untouched original brand assets
@@ -65,23 +68,33 @@
 - **Placement & Surface:** Inserted immediately after `#story-track` and before `#faq` on `#FAF8F8` (`bg-axa-alt`) with `1px` structural hairlines (`rgba(30, 27, 28, 0.12)`) between rows and no top seam border.
 - **Mobile (`< 1024px`):** Natural vertical flow without sticky scroll-trapping; continuous `1px` vertical gutter hairline with GPU `scaleY` `#6B1426` fill activating four sharp `6px` square nodes as scroll passes each tier.
 - **Desktop (`>= 1024px`):** `260vh` container with a `calc(100dvh - var(--header-height))` sticky 12-column top-aligned grid (`lg:items-start`; 5 cols left aligned to row 1 top padding: H2, descriptor, oversized `Montserrat ExtraBold` masked tier readout `clamp(4.25rem, 6.5vw, 5.75rem)` / `leading-[0.98]` with `cubic-bezier(0.16, 1, 0.3, 1)` vertical slide, and horizontal `scaleX` rail with four interactive `10×10px` sharp square `<button>` nodes inside `>= 48×48px` targets with uppercase monospace micro-labels `A/A`, `24H`, `48H`, `350`; 7 cols right: four hairline-separated operational rows locking `#6B1426` title, `#1E1B1C` body, and `2px` `#6B1426` left border when active, `40%` opacity when inactive and `100%` on hover/focus-visible).
-- **Bottom Bridge & Reduced Motion:** Includes `[data-bridge="fleet"]` anchor to `#contatti` / `#contacts`. Under `prefers-reduced-motion: reduce`, collapses desktop height to `auto`, disables pinning/scrubbing, and renders all four tiers statically at `100%` opacity in a 2×2 desktop grid / 1-column mobile stack.
+- **Bottom Bridge & Reduced Motion:** Includes `[data-bridge="fleet"]` anchor scrolling via Lenis to `#flotta` / `#fleet`. Under `prefers-reduced-motion: reduce`, collapses desktop height to `auto`, disables pinning/scrubbing, and renders all four tiers statically at `100%` opacity in a 2×2 desktop grid / 1-column mobile stack.
 
-## 5. Header, Gated Desktop CTA & Hard-Locked Mobile Drawer (`src/js/navigation.js`)
+## 5. Fleet & Payload Selector (`#flotta` / `#fleet` & `src/js/fleet.js` — 2D Only)
+- **Placement & Surface:** Inserted between `#tempi` / `#transit` and `#faq` on Pure White (`#FFFFFF`) with a `1px` top hairline (`rgba(30, 27, 28, 0.12)`). Permanently 2D WebP only (`public/assets/fleet/standard.webp`, `refrigerato.webp`, `centinato.webp`, `motrice.webp` via `import.meta.env.BASE_URL`); Three.js remains strictly scoped to Hero `#story-track`.
+- **Global Non-Mutating Weight State & Architectural Dispatch Readout:** Single global weight (`100–3500 kg`, step `100 kg`, default `1.000 kg` / `1,000 kg`, thumb-only `2px` `#6B1426` `:focus-visible` ring). Vehicle selection (`standard`, `refrigerato`, `centinato`, `motrice`) never alters slider weight, and slider changes never override the selected vehicle tab—instead updating a fixed-height `#FAF8F8` architectural readout strip (`1px` top/bottom hairlines, `3px` Bordeaux left bar, `#9E3B50` `11px` micro-label, `20px/24px` Montserrat ExtraBold `#6B1426` estimate) with an `aria-live="polite" aria-atomic="true"` wrapper and a GPU `200ms` micro-transition (`translateY 6px -> 0`, `opacity 0.4 -> 1`) firing only when the estimate string changes.
+- **Double-Buffered Stage & Synced Cycling Spec Strip:** Two stacked lazy-loaded `16:9` `<img>` layers inside a frameless `1px` ground-hairline stage decode before cross-gliding (`-28px` / `340ms` out, `+32px -> 0` / `380ms` in, `cubic-bezier(0.16, 1, 0.3, 1)`). A single `14px` `#F7E396`/`#6B1426` indicator dot glides via GPU `transform` across per-vehicle `(x%, y%)` coordinates (`cab`, `body`, `axle`) in sync with an auto-cycling (`3.8s`) fixed-height spec strip and 3 clickable `1px` progress buttons (`>= 44px` tap target, paused on hover/focus/out-of-view and static on phrase 1 under `prefers-reduced-motion`).
+- **Quote Form Bridge:** `[data-fleet-bridge]` scrolls via Lenis to `#contatti` / `#contacts`, pre-selects `#field-service`, populates `#adv-weight` (no upper block) while updating `#advanced-count`, and applies a transient `1px` `.quote-bridge-cue` inset border.
+
+## 6. Header, Gated Desktop CTA & Hard-Locked Mobile Drawer (`src/js/navigation.js`)
 - **Floating CTA Removed:** Permanently removed `#floating-cta` and its `inView` observer.
 - **Post-Hero Desktop Navbar CTA (`>= 1024px`):** `#nav-desktop-cta` stays in flex flow (`opacity-0 pointer-events-none translate-y-1.5`) inside `#story-track` and reveals with `240ms cubic-bezier(0.16, 1, 0.3, 1)` once scrolled past `#story-track`, producing zero nav link shift.
 - **Mobile Navbar & Drawer (`< 1024px`):** Transparent overlay inside `#story-track` defaulting to Bordeaux `#6B1426` (`data-header-tone="light"`) on Beat 1, Beat 2, Beat 3 bright sky, `#faq`, `#contatti`, and open drawer, switching to `#FFFFFF` (`dark`) only when the sampled top video luminance is genuinely dark (`isTopZoneDark()`). Past `#story-track`, restores solid `#FFFFFF` bar with scroll-down hide / scroll-up reveal; gapless `100dvh` `#mobile-drawer` with `44×44px` `#FFFFFF` square 2-line-to-X toggle and hard DOM + Lenis + keyboard scroll lock.
 
-## 6. Permanent Engineering Baseline (Mandatory for All Future Features)
+## 7. Permanent Engineering Baseline (Mandatory for All Future Features)
 1. **Performance & FCP:** Zero unapproved third-party dependencies, zero render-blocking scripts/stylesheets, zero duplicate scroll listeners; all scroll-driven updates run inside the unified Lenis + `requestAnimationFrame` loop (`src/js/main.js`), animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`), batch DOM reads before writes, and cache layout measurements on debounced resize / `ResizeObserver`.
 2. **Accessibility (WCAG 2.1 AA):** Semantic landmarks (`<section>`, `aria-labelledby`), native `<button type="button">` controls with `aria-current="step"` where applicable and visible `:focus-visible` outlines, >= 4.5:1 text contrast, non-trapped keyboard focus, and complete `prefers-reduced-motion` static fallbacks.
 3. **Security:** Zero `innerHTML`/`outerHTML` with dynamic values (use `textContent`, `classList`, `dataset` only), zero inline event handlers (`onclick`), strict CSP-compatible scripts (no `eval` or `Function`), and regex-validated internal anchor navigation (`^#[A-Za-z][A-Za-z0-9_-]*$`).
 4. **Brand & Copy Guardrails:** Zero B2B/B2C terminology, zero invented metrics/claims, zero numeric prefixes (`01/02/03`), zero cards, zero glassmorphism/blur/drop-shadow glows.
 
-## 7. Changelog
+## 8. Changelog
 - **Initial Scaffold through Hero Reconstruction:** Established multi-page Vite + Three.js + Lenis + Motion One site, single-frame nearest sampling, fixed transparent mobile navbar, hard drawer scroll lock, and minimalist 3-beat Hero.
 - **Floating CTA Removal, Dual 9:16/16:9 Pipeline & Lower-Third Scrims:** Removed `#floating-cta`, gated `#nav-desktop-cta` past `#story-track` with zero nav shift, added `#scroll-cue`, wired dual `desktop` (`.webp`) / `mobile` (`.jpg`) sources in `FRAME_CONFIG`, and shifted Beat 3 to lower-third/foreground zones with `uScrimBottom`.
 - **Mobile Beat 1 Upper-Facade Placement & Bordeaux Default Navbar:** Decoupled mobile Beat 1 (`top-[35%]` upper-middle facade, `0.0` dark scrims, `#6B1426`/`#1E1B1C` polarity) from desktop Beat 1, set mobile Beat 1 navbar default to Bordeaux `#6B1426`, and synced adaptive navbar polarity via `isTopZoneDark()` luminance sampling.
 - **Repository `.gitignore`:** Added `.gitignore` excluding `node_modules/`, `dist/`, `.vite/`, raw `.mp4` source video (`axa_desktop_full.mp4`), local `.agents/` skill bundles, `.taste-skill/`, env files, logs, and OS/editor artifacts.
 - **Frame 1 Priority & Sequential Loader:** Added media-queried Frame 1 preload tags in `index.html` and `en/index.html` and replaced parallel 4-worker decoding in `src/js/webgl-sequence.js` with idle-yielded strictly sequential (`concurrency = 1`) loading, Data Saver guard, and dynamic scrub prioritization to maximize FCP/LCP.
 - **Scroll-Driven Transit Rail (`#tempi` / `#transit`):** Added bilingual `#tempi` / `#transit` section (`src/js/transit-rail.js`, `src/css/main.css`) driven by cached layout measurements in the unified `main.js` rAF loop, top-aligned (`items-start`) desktop sticky grid with oversized `4.25rem–5.75rem` masked tier readout, `10×10px` square `<button>` rail nodes with `A/A` / `24H` / `48H` / `350` micro-labels, mobile `scaleY` gutter rail, `[data-bridge="fleet"]` bridge, static reduced-motion 2×2 fallback, and formalized permanent FCP/a11y/security baseline.
+- **Dev-Only 3.5t Van Sandbox (`preview-van.html`, `src/js/van-3d-model.js`, `src/js/preview-van.js`):** Added unbundled OrbitControls inspection sandbox with brand materials, zero-gap cab/cargo alignment, `Y = 0` ground contact, keyboard presets (`1`/`2`/`3`/`R`), and `disposeGroup()` teardown without altering `vite.config.js` or `dist/`.
+- **Interactive Fleet & Payload Selector (`#flotta` / `#fleet`, `src/js/fleet.js`):** Moved Fleet to permanent 2D-only architecture (removed all 3D fleet hooks), added non-mutating global weight state with honest `(vehicle, weight)` dispatch badges, double-buffered WebP cross-glide on a `1px` ground hairline, and a `3.8s` auto-cycling/interactive spec strip synced to a single `#F7E396`/`#6B1426` indicator dot.
+- **Refrigerated Van Asset Fix (`public/assets/fleet/refrigerato.webp`, `src/js/fleet.js`):** Replaced the mis-exported truck graphic in `public/assets/fleet/refrigerato.webp` with the refrigerated 3.5t van render (matching `refrigerato.jfif` on a pure `#FFFFFF` ground) and aligned `VEHICLE_ANCHORS.refrigerato` so the indicator dot lands accurately on cab, insulated box, and rear axle.
+- **Architectural Dispatch Readout Block (`#flotta` / `#fleet`, `src/js/fleet.js`):** Elevated the small Bordeaux dispatch pill into a fixed-height `#FAF8F8` readout strip (`1px` hairlines, `3px` Bordeaux left accent, `#9E3B50` label, `20px/24px` `#6B1426` ExtraBold result) with a `200ms` change-only GPU micro-transition so the estimator output reads as the primary calculated result with zero layout shift.
