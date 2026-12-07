@@ -421,7 +421,35 @@
         >
           <div class="transit-grid lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
             <!-- Left Sticky Column (5 cols) -->
-            <div class="transit-left-col lg:col-span-5 lg:pt-4 xl:pt-5">
+            <div class="transit-left-col lg:relative lg:col-span-5 lg:pt-4 xl:pt-5">
+              <!-- Desktop-Only Vertical Scroll Cue Left of Heading -->
+              <div
+                class="transit-scroll-cue pointer-events-none hidden select-none lg:absolute lg:-left-8 lg:top-5 lg:flex lg:flex-col lg:items-center lg:gap-2.5 xl:-left-11 xl:top-6"
+                aria-hidden="true"
+              >
+                <span class="transit-scroll-label font-mono text-[10px] font-medium uppercase leading-none tracking-[0.14em] text-axa-ink/[0.62]">
+                  CONTINUA A SCORRERE
+                </span>
+                <div class="flex flex-col items-center">
+                  <span class="relative block h-10 w-px overflow-hidden bg-axa-ink/[0.16]">
+                    <span class="scroll-cue-segment absolute inset-x-0 top-0 h-3 w-px bg-axa-bordeaux"></span>
+                  </span>
+                  <svg
+                    class="transit-scroll-chevron -mt-px text-axa-bordeaux"
+                    width="10"
+                    height="6"
+                    viewBox="0 0 10 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"
+                  >
+                    <polyline points="1 1 5 5 9 1" />
+                  </svg>
+                </div>
+              </div>
+
               <h2 id="tempi-heading" class="font-display text-3xl font-extrabold text-axa-bordeaux sm:text-4xl">
                 Tempi di consegna
               </h2>
@@ -553,22 +581,6 @@
                       </span>
                     </button>
                   </div>
-                </div>
-
-                <div class="mt-4 flex max-w-sm items-center gap-3" aria-hidden="true">
-                  <span
-                    data-rail-step-label
-                    class="shrink-0 font-mono text-[11px] uppercase leading-none tracking-[0.12em] text-axa-ink/[0.62] tabular-nums"
-                  >
-                    SCORRI · 1 / 4
-                  </span>
-                  <span class="relative block h-px flex-1 overflow-hidden bg-axa-ink/[0.14]">
-                    <span
-                      data-rail-step-progress
-                      class="block h-full w-full origin-left bg-axa-bordeaux"
-                      style="transform: scaleX(0)"
-                    ></span>
-                  </span>
                 </div>
               </div>
             </div>
@@ -1236,22 +1248,6 @@
                       </p>
                     </div>
                   </div>
-                </div>
-
-                <div class="mt-4 flex max-w-sm items-center gap-3" aria-hidden="true">
-                  <span
-                    data-rail-step-label
-                    class="shrink-0 font-mono text-[11px] uppercase leading-none tracking-[0.12em] text-axa-ink/[0.62] tabular-nums"
-                  >
-                    SCORRI · 1 / 4
-                  </span>
-                  <span class="relative block h-px flex-1 overflow-hidden bg-axa-ink/[0.14]">
-                    <span
-                      data-rail-step-progress
-                      class="block h-full w-full origin-left bg-axa-bordeaux"
-                      style="transform: scaleX(0)"
-                    ></span>
-                  </span>
                 </div>
               </div>
             </div>

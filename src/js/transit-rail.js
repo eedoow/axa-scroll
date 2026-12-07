@@ -21,10 +21,7 @@ export function initTransitRail({ reducedMotion = false, lenis = null } = {}) {
   }
 
   const header = document.getElementById('site-header');
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'it';
   const desktopFill = section.querySelector('[data-rail-fill-desktop]');
-  const stepLabel = section.querySelector('[data-rail-step-label]');
-  const stepProgressFill = section.querySelector('[data-rail-step-progress]');
   const mobileTrack = section.querySelector('[data-rail-mobile-track]');
   const mobileFill = section.querySelector('[data-rail-fill-mobile]');
   const desktopNodes = Array.from(section.querySelectorAll('[data-rail-node]'));
@@ -121,15 +118,6 @@ export function initTransitRail({ reducedMotion = false, lenis = null } = {}) {
         node.removeAttribute('aria-current');
       }
     });
-
-    if (stepLabel) {
-      const stepNum = activeIdx + 1;
-      if (lang === 'en') {
-        stepLabel.textContent = stepNum === 1 ? 'SCROLL · 1 / 4' : `STEP · ${stepNum} / 4`;
-      } else {
-        stepLabel.textContent = stepNum === 1 ? 'SCORRI · 1 / 4' : `FASE · ${stepNum} / 4`;
-      }
-    }
   };
 
   const scrollToTier = (idx) => {
@@ -163,12 +151,8 @@ export function initTransitRail({ reducedMotion = false, lenis = null } = {}) {
 
       if (Math.abs(railProgress - lastDesktopFill) >= 0.0005) {
         lastDesktopFill = railProgress;
-        const scaleValue = `scaleX(${railProgress.toFixed(4)})`;
         if (desktopFill) {
-          desktopFill.style.transform = scaleValue;
-        }
-        if (stepProgressFill) {
-          stepProgressFill.style.transform = scaleValue;
+          desktopFill.style.transform = `scaleX(${railProgress.toFixed(4)})`;
         }
       }
 

@@ -142,6 +142,27 @@
   transition: opacity 220ms var(--ease-out);
 }
 
+@keyframes transitChevronNudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  55% {
+    transform: translate3d(0, 3px, 0);
+    opacity: 1;
+  }
+}
+
+.transit-scroll-chevron {
+  animation: transitChevronNudge 1.8s var(--ease-drawer) infinite;
+}
+
+.transit-scroll-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
 /* Header & Mobile Drawer: :focus-visible-only #6B1426 rings (zero sticky click/tap borders) */
 #site-header a:focus,
 #site-header button:focus,
@@ -631,7 +652,8 @@
     display: none !important;
   }
 
-  .scroll-cue-segment {
+  .scroll-cue-segment,
+  .transit-scroll-chevron {
     animation: none !important;
   }
 
@@ -645,6 +667,7 @@
   }
 
   .transit-desktop-rail,
+  .transit-scroll-cue,
   .transit-mobile-rail,
   [data-rail-row-btn] {
     display: none !important;
