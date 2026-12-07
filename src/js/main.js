@@ -6,10 +6,9 @@ import { initTransitRail } from './transit-rail.js';
 import { initFleet } from './fleet.js';
 import { initCompany } from './company.js';
 import { initFaq } from './faq.js';
-import { initNavigation } from './navigation.js';
+import { initGallery } from './gallery.js';
+import { initNavigation } from './nav.js';
 import { initContact } from './contact.js';
-
-const INTERNAL_HASH_RE = /^#[A-Za-z][A-Za-z0-9_-]*$/;
 
 function bootstrap() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,27 +34,9 @@ function bootstrap() {
   const fleet = initFleet({ reducedMotion, lenis });
   const company = initCompany({ reducedMotion });
   const faq = initFaq();
+  const gallery = initGallery({ reducedMotion, lenis });
   const nav = initNavigation({ reducedMotion, lenis });
   const contact = initContact({ reducedMotion });
-
-  const onAnchorClick = (event) => {
-    if (!lenis) return;
-    const anchor = event.target.closest('a[href^="#"]');
-    if (!anchor) return;
-    const hash = anchor.getAttribute('href');
-    if (!hash || !INTERNAL_HASH_RE.test(hash)) return;
-    const targetEl = document.getElementById(hash.slice(1));
-    if (!targetEl) return;
-
-    event.preventDefault();
-    nav.closeDrawer();
-    const isDesktop = window.innerWidth >= 1024;
-    lenis.scrollTo(targetEl, {
-      offset: isDesktop && hash !== '#story-track' ? -64 : 0,
-    });
-  };
-
-  document.addEventListener('click', onAnchorClick);
 
   let rafId = 0;
   let lastTime = performance.now();
@@ -63,8 +44,7 @@ function bootstrap() {
   const computeStoryProgress = (scrollY) => {
     if (!storyTrack) return 0;
     const rect = storyTrack.getBoundingClientRect();
-    const isDesktop = window.innerWidth >= 1024;
-    const headerOffset = isDesktop ? siteHeader?.offsetHeight || 64 : 0;
+    const headerOffset = siteHeader?.offsetHeight || 64;
     const stageHeight = window.innerHeight - headerOffset;
     const scrollable = storyTrack.offsetHeight - stageHeight;
     if (scrollable <= 1) {
@@ -73,16 +53,11 @@ function bootstrap() {
     return Math.min(Math.max((headerOffset - rect.top) / scrollable, 0), 1);
   };
 
-  const computePageProgress = (scrollY) => {
-    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    return Math.min(Math.max(scrollY / scrollable, 0), 1);
-  };
-
   const tick = (now) => {
     const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.1);
     lastTime = now;
 
-    if (!nav.isDrawerOpen()) {
+    if (!nav.isDrawerOpen() && !gallery.isLightboxOpen()) {
       if (lenis) {
         lenis.raf(now);
       }
@@ -90,7 +65,6 @@ function bootstrap() {
       // Batch DOM reads before DOM writes
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const rawStoryProgress = computeStoryProgress(scrollY);
-      const pageProgress = computePageProgress(scrollY);
 
       webgl.update(rawStoryProgress, dt);
       const syncedProgress = reducedMotion ? 0 : webgl.getProgress();
@@ -99,11 +73,7 @@ function bootstrap() {
       transitRail.update(scrollY);
       company.update(scrollY);
       contact.update(scrollY);
-      nav.updateScroll({
-        pageProgress,
-        storyProgress: reducedMotion ? rawStoryProgress : syncedProgress,
-        isVideoTopDark: webgl.isTopZoneDark ? webgl.isTopZoneDark() : false,
-      });
+      nav.updateScroll({ scrollY });
     }
 
     rafId = window.requestAnimationFrame(tick);
@@ -118,13 +88,13 @@ function bootstrap() {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      document.removeEventListener('click', onAnchorClick);
       lenis?.destroy();
       chapters.dispose();
       transitRail.dispose();
       fleet.dispose();
       company.dispose();
       faq.dispose();
+      gallery.dispose();
       contact.dispose();
       nav.dispose();
       webgl.dispose();
