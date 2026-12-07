@@ -4,8 +4,10 @@ import { initWebGLSequence } from './webgl-sequence.js';
 import { initChapters } from './animations.js';
 import { initTransitRail } from './transit-rail.js';
 import { initFleet } from './fleet.js';
+import { initCompany } from './company.js';
+import { initFaq } from './faq.js';
 import { initNavigation } from './navigation.js';
-import { initQuoteForm } from './form.js';
+import { initContact } from './contact.js';
 
 const INTERNAL_HASH_RE = /^#[A-Za-z][A-Za-z0-9_-]*$/;
 
@@ -31,8 +33,10 @@ function bootstrap() {
   const chapters = initChapters({ reducedMotion });
   const transitRail = initTransitRail({ reducedMotion, lenis });
   const fleet = initFleet({ reducedMotion, lenis });
+  const company = initCompany({ reducedMotion });
+  const faq = initFaq();
   const nav = initNavigation({ reducedMotion, lenis });
-  initQuoteForm({ reducedMotion });
+  const contact = initContact({ reducedMotion });
 
   const onAnchorClick = (event) => {
     if (!lenis) return;
@@ -93,6 +97,8 @@ function bootstrap() {
 
       chapters.update(syncedProgress);
       transitRail.update(scrollY);
+      company.update(scrollY);
+      contact.update(scrollY);
       nav.updateScroll({
         pageProgress,
         storyProgress: reducedMotion ? rawStoryProgress : syncedProgress,
@@ -117,6 +123,9 @@ function bootstrap() {
       chapters.dispose();
       transitRail.dispose();
       fleet.dispose();
+      company.dispose();
+      faq.dispose();
+      contact.dispose();
       nav.dispose();
       webgl.dispose();
     },

@@ -132,15 +132,15 @@ export function resolveDispatch(activeVehicle, rawWeight, lang = 'it') {
 
   if (vehicle === 'motrice') {
     badge = locale.badges.motrice;
-    serviceValue = 'ftl';
+    serviceValue = 'heavy';
   } else if (vehicle === 'centinato') {
     const tier = weight <= 1000 ? 0 : weight <= 2000 ? 1 : 2;
     badge = locale.badges.centinato[tier];
-    serviceValue = tier === 2 ? 'ftl' : 'dedicated';
+    serviceValue = 'curtainsider';
   } else {
     const tier = weight <= 1300 ? 0 : weight <= 2600 ? 1 : 2;
     badge = locale.badges[vehicle][tier];
-    serviceValue = vehicle === 'refrigerato' ? 'refrigerated' : tier === 2 ? 'ftl' : 'dedicated';
+    serviceValue = vehicle === 'refrigerato' ? 'refrigerated' : 'standard';
   }
 
   return {
@@ -439,9 +439,9 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
   const onBridgeClick = () => {
     const match = resolveDispatch(state.vehicle, state.weight, lang);
     const contactsSection = document.getElementById('contatti') || document.getElementById('contacts');
+    const quoteForm = document.getElementById('quote-form');
     const serviceSelect = document.getElementById('field-service');
     const weightInput = document.getElementById('adv-weight');
-    const formBody = document.getElementById('quote-form-body');
 
     if (serviceSelect instanceof HTMLSelectElement) {
       serviceSelect.value = match.serviceValue;
@@ -454,21 +454,27 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
       weightInput.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
-    if (contactsSection) {
-      const isDesktop = window.innerWidth >= DESKTOP_BREAKPOINT;
+    if (quoteForm) {
+      quoteForm.dispatchEvent(new CustomEvent('axa:open-advanced', { detail: { focus: false } }));
+    }
+
+    const isDesktop = window.innerWidth >= DESKTOP_BREAKPOINT;
+    const scrollTarget = isDesktop ? contactsSection || quoteForm : quoteForm || contactsSection;
+    if (scrollTarget) {
       if (lenis) {
-        lenis.scrollTo(contactsSection, { offset: isDesktop ? -64 : 0 });
+        lenis.scrollTo(scrollTarget, { offset: isDesktop ? -64 : -16 });
       } else {
-        contactsSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+        scrollTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
     }
 
-    if (formBody) {
+    const cueTargets = [serviceSelect, weightInput].filter((el) => el instanceof HTMLElement);
+    if (cueTargets.length > 0) {
       window.clearTimeout(cueTimer);
-      formBody.classList.add('quote-bridge-cue');
+      cueTargets.forEach((el) => el.classList.add('quote-bridge-cue'));
       cueTimer = window.setTimeout(() => {
-        formBody.classList.remove('quote-bridge-cue');
-      }, 1400);
+        cueTargets.forEach((el) => el.classList.remove('quote-bridge-cue'));
+      }, 1600);
     }
 
     if (serviceSelect instanceof HTMLElement) {

@@ -49,7 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -66,7 +66,8 @@
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer service",
-              "email": "info@axatrasporti.example",
+              "telephone": "+39-366-2576625",
+              "email": "axatrasporti@gmail.com",
               "availableLanguage": ["Italian", "English"]
             }
           },
@@ -75,34 +76,34 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Quale copertura assicurativa è inclusa nel trasporto?",
+                "name": "Quanti chili potete trasportare e come gestite i carichi oltre i 1.300 kg?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Ogni spedizione include la responsabilità vettoriale prevista dalla normativa vigente per il trasporto nazionale e internazionale CMR. Su richiesta è attivabile una polizza integrativa All-Risks commisurata al valore dichiarato della merce."
+                  "text": "I furgoni standard e refrigerati fino a 3,5t hanno una portata utile compresa tra 1.200 e 1.300 kg, mentre i furgoni centinati arrivano fino a 1.000 kg. Per merci superiori a 1.300 kg o particolarmente voluminose non ci sono limiti bloccanti: organizziamo direttamente più furgoni simultanei oppure motrici e bilici dedicati."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Come devono essere preparati i bancali prima del ritiro?",
+                "name": "Quali sono la lunghezza e le dimensioni utili del vano di carico?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "La merce pallettizzata deve essere stabile su bancale integro (EPAL/EUR o equivalente), avvolta con film estensibile o reggiata senza sporgenze rispetto al perimetro della pedana, e provvista di etichetta leggibile con mittente, destinatario e numero colli."
+                  "text": "I nostri furgoni fino a 3,5t dispongono di vani dimensionati per bancali standard e colli lunghi o fuori sagoma, con caricamento posteriore oppure laterale e dall'alto sui mezzi centinati. Per spedizioni con lunghezze particolari o merce non sovrapponibile è sufficiente indicare le misure nei dettagli avanzati del preventivo per assegnare il mezzo idoneo."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Effettuate consegne in ZTL o con sponda idraulica?",
+                "name": "Come funziona la copertura assicurativa della merce?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sì. Segnalando nei dettagli avanzati l'accesso in ZTL, la necessità di sponda idraulica o transpallet a bordo, pianifichiamo il mezzo idoneo al punto di carico e scarico."
+                  "text": "Ogni spedizione viaggia con la copertura vettoriale di legge inclusa. Per merci ad alto valore è possibile richiedere prima del ritiro una copertura integrativa sul valore dichiarato, predisposta su misura in base alla tipologia e al valore documentato del carico."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Come vengono gestiti il tracciamento e la prova di consegna (POD)?",
+                "name": "Offrite un servizio di deposito o consegna differita?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "I mezzi della flotta sono dotati di tracciamento satellitare per monitorare l'avanzamento del viaggio. Al completamento dello scarico viene resa disponibile la prova di consegna (POD) con data, firma e riserve eventuali."
+                  "text": "Sì. Presso la nostra sede di Formigine (MO) disponiamo di un magazzino dedicato di 350 mq: possiamo ritirare subito la merce, stoccarla temporaneamente e programmare la consegna a giorni o settimane di distanza secondo le esigenze del destinatario."
                 }
               }
             ]
@@ -318,7 +319,7 @@
                 Dalla banchina a destinazione.
               </h2>
               <p class="mt-2 max-w-xl text-sm font-medium text-axa-white/90 sm:text-base">
-                350 mq di magazzino, accessi ZTL e copertura All Risk su richiesta.
+                350 mq di magazzino, accessi ZTL e copertura integrativa sul valore dichiarato su richiesta.
               </p>
               <div class="mt-4">
                 <a
@@ -886,479 +887,748 @@
         </div>
       </section>
 
-      <!-- Minimalist FAQ -->
-      <section id="faq" class="bg-axa-white py-20 sm:py-28">
-        <div class="mx-auto max-w-3xl px-6">
-          <h2 class="font-display text-3xl font-extrabold text-axa-bordeaux sm:text-4xl">
-            Domande frequenti
-          </h2>
+      <!-- Operational Manifesto (#azienda) -->
+      <section
+        id="azienda"
+        aria-labelledby="azienda-heading"
+        class="company-manifesto relative overflow-hidden py-24 md:py-36"
+      >
+        <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <div class="relative mx-auto max-w-6xl lg:pl-10">
+            <!-- Desktop Vertical Coordinates Anchored to Outer Left Edge of Text Container -->
+            <p
+              aria-hidden="true"
+              class="company-margin-meta pointer-events-none absolute left-0 top-14 hidden select-none font-mono text-[10px] uppercase tracking-[0.2em] text-axa-ink/[0.38] lg:block"
+            >
+              44.573° N · 10.848° E — FORMIGINE, MO
+            </p>
 
-          <div class="mt-10 border-b border-axa-ink/15">
-            <details class="group border-t border-axa-ink/15">
-              <summary class="faq-summary flex min-h-[56px] cursor-pointer items-center justify-between gap-4 py-5 font-display text-base font-bold text-axa-ink sm:text-lg">
-                <span>Quale copertura assicurativa è inclusa nel trasporto?</span>
-                <svg
-                  class="faq-chevron h-5 w-5 shrink-0 text-axa-bordeaux"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
+            <!-- Editorial Header Bar: Eyebrow + 1px Horizontal Rule + Flush 6x6 Bordeaux Square -->
+            <div class="mb-8 md:mb-12">
+              <div class="flex items-center gap-4 sm:gap-6">
+                <h2
+                  id="azienda-heading"
+                  class="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-axa-ink/[0.62]"
                 >
-                  <path d="M5 7.5L10 12.5L15 7.5" />
-                </svg>
-              </summary>
-              <p class="pb-6 text-base text-axa-ink/85">
-                Ogni spedizione include la responsabilità vettoriale prevista dalla normativa vigente per il
-                trasporto nazionale e internazionale CMR. Su richiesta è attivabile una polizza integrativa
-                All-Risks commisurata al valore dichiarato della merce.
+                  STRUTTURA OPERATIVA
+                </h2>
+                <div class="flex flex-1 items-center" aria-hidden="true">
+                  <span
+                    data-company-rule
+                    class="block h-px w-full origin-left bg-axa-ink/[0.16]"
+                    style="transform: scaleX(0)"
+                  ></span>
+                  <span
+                    data-company-anchor
+                    class="block h-[6px] w-[6px] shrink-0 bg-axa-bordeaux opacity-0"
+                  ></span>
+                </div>
+              </div>
+              <p
+                aria-hidden="true"
+                class="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-axa-ink/[0.42] lg:hidden"
+              >
+                44.573° N · 10.848° E — FORMIGINE, MO
               </p>
-            </details>
+            </div>
 
-            <details class="group border-t border-axa-ink/15">
-              <summary class="faq-summary flex min-h-[56px] cursor-pointer items-center justify-between gap-4 py-5 font-display text-base font-bold text-axa-ink sm:text-lg">
-                <span>Come devono essere preparati i bancali prima del ritiro?</span>
-                <svg
-                  class="faq-chevron h-5 w-5 shrink-0 text-axa-bordeaux"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <path d="M5 7.5L10 12.5L15 7.5" />
-                </svg>
-              </summary>
-              <p class="pb-6 text-base text-axa-ink/85">
-                La merce pallettizzata deve essere stabile su bancale integro (EPAL/EUR o equivalente), avvolta
-                con film estensibile o reggiata senza sporgenze rispetto al perimetro della pedana, e provvista di
-                etichetta leggibile con mittente, destinatario e numero colli.
-              </p>
-            </details>
+            <!-- Strict 2-Font Pure-Black Editorial Manifesto -->
+            <p
+              data-company-body
+              class="font-sans text-[16px] font-normal leading-[2.05] text-axa-ink/[0.68] md:text-[22px] md:leading-[2.15]"
+              style="opacity: 0.45"
+            >
+              Nata nel
+              <span data-company-token class="typo-token typo-serif-2025">2025</span>
+              a
+              <span data-company-token class="typo-token typo-serif-place">Formigine (MO)</span>,
+              AXA gestisce direttamente ogni spedizione su strada in Italia ed Europa, fondando ogni incarico su
+              <span data-company-token class="typo-token typo-serif-pillar">serietà</span>
+              e
+              <span data-company-token class="typo-token typo-serif-pillar">puntualità</span>
+              rigorose. Operiamo con una flotta diretta fino a 3,5t, un magazzino dedicato di
+              <span data-company-token class="typo-token typo-mono-area">350&#8201;<span class="typo-unit">mq</span></span>
+              per stoccaggi e consegne programmate, controllo satellitare
+              <span data-company-token class="typo-token typo-mono-tag">GPS</span>
+              in tempo reale e conferma di scarico
+              <span data-company-token class="typo-token typo-mono-tag">POD</span>.
+              Ogni carico viaggia con copertura vettoriale di legge e possibilità di
+              <span data-company-token class="typo-token typo-serif-coverage">copertura integrativa sul valore dichiarato</span>
+              su richiesta. Affianchiamo al trasporto merci servizi completi di
+              <span data-company-token class="typo-token typo-serif-place">trasloco</span>
+              e
+              <span data-company-token class="typo-token typo-serif-place">sgombero</span>
+              per abitazioni, uffici e magazzini.
+            </p>
 
-            <details class="group border-t border-axa-ink/15">
-              <summary class="faq-summary flex min-h-[56px] cursor-pointer items-center justify-between gap-4 py-5 font-display text-base font-bold text-axa-ink sm:text-lg">
-                <span>Effettuate consegne in ZTL o con sponda idraulica?</span>
-                <svg
-                  class="faq-chevron h-5 w-5 shrink-0 text-axa-bordeaux"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
+            <!-- Refined Live Operational Footer Strip -->
+            <div class="mt-12 flex flex-col items-start gap-2.5 border-t border-axa-ink/[0.10] pt-6 sm:mt-16 sm:pt-7 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              <div
+                data-company-status
+                data-open="true"
+                class="flex items-start gap-2.5"
+              >
+                <span class="company-status-marker" aria-hidden="true"></span>
+                <span
+                  data-company-status-text
+                  class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-axa-ink sm:text-xs"
                 >
-                  <path d="M5 7.5L10 12.5L15 7.5" />
-                </svg>
-              </summary>
-              <p class="pb-6 text-base text-axa-ink/85">
-                Sì. Segnalando nei dettagli avanzati l'accesso in ZTL, la necessità di sponda idraulica o
-                transpallet a bordo, pianifichiamo il mezzo idoneo al punto di carico e scarico.
+                  OPERATIVI ORA · LUN–VEN 08:00–20:00 · SAB 08:00–12:00
+                </span>
+              </div>
+              <p class="font-mono text-[12px] tracking-[0.03em] text-axa-ink/75 sm:text-[13px]">
+                Via Domenico Vandelli 46, 41043 Formigine (MO)
               </p>
-            </details>
-
-            <details class="group border-t border-axa-ink/15">
-              <summary class="faq-summary flex min-h-[56px] cursor-pointer items-center justify-between gap-4 py-5 font-display text-base font-bold text-axa-ink sm:text-lg">
-                <span>Come vengono gestiti il tracciamento e la prova di consegna (POD)?</span>
-                <svg
-                  class="faq-chevron h-5 w-5 shrink-0 text-axa-bordeaux"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <path d="M5 7.5L10 12.5L15 7.5" />
-                </svg>
-              </summary>
-              <p class="pb-6 text-base text-axa-ink/85">
-                I mezzi della flotta sono dotati di tracciamento satellitare per monitorare l'avanzamento del
-                viaggio. Al completamento dello scarico viene resa disponibile la prova di consegna (POD) con
-                data, firma e riserve eventuali.
-              </p>
-            </details>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Contacts & Quote Form -->
-      <section id="contatti" data-contacts-section class="bg-axa-alt py-20 sm:py-28">
-        <div class="mx-auto max-w-7xl px-6">
-          <div class="grid overflow-hidden rounded-card border border-axa-bordeaux bg-axa-white lg:grid-cols-12">
-            <!-- Left Panel: Bordeaux Contacts -->
-            <div class="flex flex-col justify-between bg-axa-bordeaux p-8 text-axa-white sm:p-10 lg:col-span-5">
-              <div>
-                <h2 class="font-display text-3xl font-extrabold text-axa-white sm:text-4xl">
-                  Contatti e Preventivo
-                </h2>
-                <p class="mt-4 text-base text-axa-white/85">
-                  Indica tratta, tipologia di servizio ed eventuali dotazioni del mezzo per ricevere una
-                  quotazione operativa.
-                </p>
+      <!-- Editorial FAQ (#faq) -->
+      <section
+        id="faq"
+        data-faq-state="idle"
+        aria-labelledby="faq-heading"
+        class="relative bg-axa-white py-20 md:py-32"
+      >
+        <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+            <!-- Left Sticky Editorial Header + State-Synced "?" / "!" Pair -->
+            <div class="faq-header-col lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+              <h2
+                id="faq-heading"
+                class="faq-title font-display text-3xl font-extrabold leading-[1.1] text-axa-bordeaux sm:text-4xl lg:text-[2.5rem]"
+              >
+                Domande frequenti
+              </h2>
+              <p class="faq-subtitle max-w-xs font-sans text-[15px] leading-[1.6] text-axa-ink/[0.65] lg:mt-4">
+                Portate, dimensioni, coperture e deposito: risposte dirette prima del preventivo.
+              </p>
+              <div class="faq-glyph-pair pointer-events-none select-none" aria-hidden="true">
+                <div class="faq-glyph-slot faq-glyph-q">
+                  <svg class="faq-glyph-layer faq-layer-active" viewBox="0 0 88 136" fill="none">
+                    <path d="M16 42C14 26 28 8 52 8C70 8 79 19 77 35C75 52 58 63 47 73C42 78 40 84 40 94H33C33 81 36 73 42 66C50 57 62 47 63 34C64 22 57 15 48 15C36 15 29 22 27 29C31 31 33 36 31 41C29 47 18 48 16 42Z" fill="#6B1426"/>
+                    <circle cx="37" cy="117" r="9" fill="#F7E396" stroke="#6B1426" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <svg class="faq-glyph-layer faq-layer-recessed" viewBox="0 0 88 136" fill="none">
+                    <path d="M16 42C14 26 28 8 52 8C70 8 79 19 77 35C75 52 58 63 47 73C42 78 40 84 40 94H33C33 81 36 73 42 66C50 57 62 47 63 34C64 22 57 15 48 15C36 15 29 22 27 29C31 31 33 36 31 41C29 47 18 48 16 42Z" stroke="#1E1B1C" stroke-opacity="0.26" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                    <circle cx="37" cy="117" r="9" stroke="#1E1B1C" stroke-opacity="0.26" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                </div>
+                <div class="faq-glyph-slot faq-glyph-ex">
+                  <svg class="faq-glyph-layer faq-layer-active" viewBox="0 0 42 136" fill="none">
+                    <path d="M10 10H32L29 94H13Z" fill="#6B1426"/>
+                    <rect x="11" y="107" width="20" height="20" fill="#F7E396" stroke="#6B1426" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <svg class="faq-glyph-layer faq-layer-recessed" viewBox="0 0 42 136" fill="none">
+                    <path d="M10 10H32L29 94H13Z" stroke="#1E1B1C" stroke-opacity="0.26" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                    <rect x="11" y="107" width="20" height="20" stroke="#1E1B1C" stroke-opacity="0.26" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
 
-                <!-- TODO: DATA_PENDING -->
-                <dl class="mt-10 space-y-6 border-t border-axa-white/20 pt-8">
+            <!-- Right 4-Item Hairline Accordion (8 cols desktop) -->
+            <div class="lg:col-span-8">
+              <div class="border-b border-axa-ink/[0.14]" data-faq-list>
+                <div class="faq-item border-t border-axa-ink/[0.14]" data-faq-item data-open="false">
+                  <h3 class="m-0">
+                    <button
+                      type="button"
+                      id="faq-trigger-1"
+                      class="faq-trigger flex min-h-[48px] w-full items-center justify-between gap-6 py-6 text-left md:py-7"
+                      aria-expanded="false"
+                      aria-controls="faq-panel-1"
+                      data-faq-trigger
+                    >
+                      <span class="faq-question font-display text-[17px] font-bold leading-[1.35] text-axa-ink sm:text-[18px] lg:text-[20px]">
+                        Quanti chili potete trasportare e come gestite i carichi oltre i 1.300 kg?
+                      </span>
+                      <span class="faq-icon" aria-hidden="true">
+                        <span class="faq-icon-bar faq-icon-h"></span>
+                        <span class="faq-icon-bar faq-icon-v"></span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id="faq-panel-1"
+                    role="region"
+                    aria-labelledby="faq-trigger-1"
+                    class="faq-panel"
+                    data-faq-panel
+                    aria-hidden="true"
+                  >
+                    <div class="faq-panel-inner">
+                      <p class="faq-answer max-w-2xl pt-1 pb-7 font-sans text-[15px] leading-[1.7] text-axa-ink/[0.82] md:pt-2 md:pb-8 md:text-[16px]">
+                        I furgoni standard e refrigerati fino a 3,5t hanno una portata utile compresa tra 1.200 e
+                        1.300 kg, mentre i furgoni centinati arrivano fino a 1.000 kg. Per merci superiori a 1.300 kg
+                        o particolarmente voluminose non ci sono limiti bloccanti: organizziamo direttamente più
+                        furgoni simultanei oppure motrici e bilici dedicati.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="faq-item border-t border-axa-ink/[0.14]" data-faq-item data-open="false">
+                  <h3 class="m-0">
+                    <button
+                      type="button"
+                      id="faq-trigger-2"
+                      class="faq-trigger flex min-h-[48px] w-full items-center justify-between gap-6 py-6 text-left md:py-7"
+                      aria-expanded="false"
+                      aria-controls="faq-panel-2"
+                      data-faq-trigger
+                    >
+                      <span class="faq-question font-display text-[17px] font-bold leading-[1.35] text-axa-ink sm:text-[18px] lg:text-[20px]">
+                        Quali sono la lunghezza e le dimensioni utili del vano di carico?
+                      </span>
+                      <span class="faq-icon" aria-hidden="true">
+                        <span class="faq-icon-bar faq-icon-h"></span>
+                        <span class="faq-icon-bar faq-icon-v"></span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id="faq-panel-2"
+                    role="region"
+                    aria-labelledby="faq-trigger-2"
+                    class="faq-panel"
+                    data-faq-panel
+                    aria-hidden="true"
+                  >
+                    <div class="faq-panel-inner">
+                      <p class="faq-answer max-w-2xl pt-1 pb-7 font-sans text-[15px] leading-[1.7] text-axa-ink/[0.82] md:pt-2 md:pb-8 md:text-[16px]">
+                        I nostri furgoni fino a 3,5t dispongono di vani dimensionati per bancali standard e colli
+                        lunghi o fuori sagoma, con caricamento posteriore oppure laterale e dall'alto sui mezzi
+                        centinati. Per spedizioni con lunghezze particolari o merce non sovrapponibile è sufficiente
+                        indicare le misure nei dettagli avanzati del preventivo per assegnare il mezzo idoneo.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="faq-item border-t border-axa-ink/[0.14]" data-faq-item data-open="false">
+                  <h3 class="m-0">
+                    <button
+                      type="button"
+                      id="faq-trigger-3"
+                      class="faq-trigger flex min-h-[48px] w-full items-center justify-between gap-6 py-6 text-left md:py-7"
+                      aria-expanded="false"
+                      aria-controls="faq-panel-3"
+                      data-faq-trigger
+                    >
+                      <span class="faq-question font-display text-[17px] font-bold leading-[1.35] text-axa-ink sm:text-[18px] lg:text-[20px]">
+                        Come funziona la copertura assicurativa della merce?
+                      </span>
+                      <span class="faq-icon" aria-hidden="true">
+                        <span class="faq-icon-bar faq-icon-h"></span>
+                        <span class="faq-icon-bar faq-icon-v"></span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id="faq-panel-3"
+                    role="region"
+                    aria-labelledby="faq-trigger-3"
+                    class="faq-panel"
+                    data-faq-panel
+                    aria-hidden="true"
+                  >
+                    <div class="faq-panel-inner">
+                      <p class="faq-answer max-w-2xl pt-1 pb-7 font-sans text-[15px] leading-[1.7] text-axa-ink/[0.82] md:pt-2 md:pb-8 md:text-[16px]">
+                        Ogni spedizione viaggia con la copertura vettoriale di legge inclusa. Per merci ad alto valore
+                        è possibile richiedere prima del ritiro una copertura integrativa sul valore dichiarato,
+                        predisposta su misura in base alla tipologia e al valore documentato del carico.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="faq-item border-t border-axa-ink/[0.14]" data-faq-item data-open="false">
+                  <h3 class="m-0">
+                    <button
+                      type="button"
+                      id="faq-trigger-4"
+                      class="faq-trigger flex min-h-[48px] w-full items-center justify-between gap-6 py-6 text-left md:py-7"
+                      aria-expanded="false"
+                      aria-controls="faq-panel-4"
+                      data-faq-trigger
+                    >
+                      <span class="faq-question font-display text-[17px] font-bold leading-[1.35] text-axa-ink sm:text-[18px] lg:text-[20px]">
+                        Offrite un servizio di deposito o consegna differita?
+                      </span>
+                      <span class="faq-icon" aria-hidden="true">
+                        <span class="faq-icon-bar faq-icon-h"></span>
+                        <span class="faq-icon-bar faq-icon-v"></span>
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id="faq-panel-4"
+                    role="region"
+                    aria-labelledby="faq-trigger-4"
+                    class="faq-panel"
+                    data-faq-panel
+                    aria-hidden="true"
+                  >
+                    <div class="faq-panel-inner">
+                      <p class="faq-answer max-w-2xl pt-1 pb-7 font-sans text-[15px] leading-[1.7] text-axa-ink/[0.82] md:pt-2 md:pb-8 md:text-[16px]">
+                        Sì. Presso la nostra sede di Formigine (MO) disponiamo di un magazzino dedicato di 350 mq:
+                        possiamo ritirare subito la merce, stoccarla temporaneamente e programmare la consegna a
+                        giorni o settimane di distanza secondo le esigenze del destinatario.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solid Bordeaux Contacts & Quote Form (#contatti) -->
+      <section
+        id="contatti"
+        data-contacts-section
+        aria-labelledby="contatti-heading"
+        class="relative bg-axa-white pt-4 lg:pt-6"
+      >
+        <div
+          data-contacts-sheet
+          class="contacts-sheet relative rounded-t-[16px] text-axa-white md:rounded-t-[24px]"
+        >
+          <div class="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
+            <div class="grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-16 lg:gap-y-8">
+              <!-- 1. Direct Contacts (Mobile: 1st | Desktop: Left Top 5 cols) -->
+              <div class="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+                <h2
+                  id="contatti-heading"
+                  class="font-display text-3xl font-extrabold uppercase text-axa-white sm:text-4xl lg:text-[2.5rem]"
+                >
+                  CONTATTI
+                </h2>
+
+                <div class="mt-8 grid grid-cols-1 gap-4 border-t border-white/[0.18] pt-6 sm:grid-cols-2">
                   <div>
-                    <dt class="font-display text-xs font-bold uppercase tracking-[0.08em] text-axa-cream">
-                      Telefono
-                    </dt>
-                    <dd class="mt-1 text-base font-medium text-axa-white" data-placeholder="true">
-                      +39 000 000 0000
-                    </dd>
+                    <p class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">Telefono</p>
+                    <a
+                      href="tel:+393662576625"
+                      class="mt-1 inline-flex min-h-[48px] items-center font-display text-[22px] font-bold tracking-[0.02em] text-axa-white transition-colors hover:text-axa-cream sm:text-2xl"
+                    >
+                      366 2576625
+                    </a>
                   </div>
                   <div>
-                    <dt class="font-display text-xs font-bold uppercase tracking-[0.08em] text-axa-cream">
-                      Email
-                    </dt>
-                    <dd class="mt-1 text-base font-medium text-axa-white" data-placeholder="true">
-                      info@axatrasporti.example
+                    <p class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">Telefono</p>
+                    <a
+                      href="tel:+393334722220"
+                      class="mt-1 inline-flex min-h-[48px] items-center font-display text-[22px] font-bold tracking-[0.02em] text-axa-white transition-colors hover:text-axa-cream sm:text-2xl"
+                    >
+                      333 4722220
+                    </a>
+                  </div>
+                </div>
+
+                <dl class="mt-2 border-b border-white/[0.18] text-[15px]">
+                  <div class="flex flex-col gap-1 border-t border-white/[0.18] py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <dt class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">WhatsApp</dt>
+                    <dd>
+                      <a
+                        href="https://wa.me/393331154035"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-[44px] items-center text-axa-white underline decoration-white/45 underline-offset-4 transition-colors hover:text-axa-cream hover:decoration-axa-cream sm:min-h-0"
+                      >
+                        +39 333 1154035
+                      </a>
                     </dd>
                   </div>
-                  <div>
-                    <dt class="font-display text-xs font-bold uppercase tracking-[0.08em] text-axa-cream">
-                      Orari Ufficio
-                    </dt>
-                    <dd class="mt-1 text-base font-medium text-axa-white" data-placeholder="true">
-                      Lun – Ven, 08:30 – 18:00
+                  <div class="flex flex-col gap-1 border-t border-white/[0.18] py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <dt class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">Email</dt>
+                    <dd>
+                      <a
+                        href="mailto:axatrasporti@gmail.com"
+                        class="text-axa-white transition-colors hover:text-axa-cream"
+                      >
+                        axatrasporti@gmail.com
+                      </a>
                     </dd>
                   </div>
-                  <div>
-                    <dt class="font-display text-xs font-bold uppercase tracking-[0.08em] text-axa-cream">
-                      Sede Operativa
-                    </dt>
-                    <dd class="mt-1 text-base font-medium text-axa-white" data-placeholder="true">
-                      Area Industriale, Milano
-                    </dd>
+                  <div class="flex flex-col gap-1 border-t border-white/[0.18] py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <dt class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">PEC</dt>
+                    <dd class="text-axa-white">axatrasportisrl@pec.it</dd>
+                  </div>
+                  <div class="flex flex-col gap-1 border-t border-white/[0.18] py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <dt class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">Sede</dt>
+                    <dd class="text-axa-white sm:text-right">Via Domenico Vandelli 46, 41043 Formigine (MO)</dd>
+                  </div>
+                  <div class="flex flex-col gap-1 border-t border-white/[0.18] py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <dt class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">Orari</dt>
+                    <dd class="text-axa-white sm:text-right">Lun–Ven 08:00–20:00 · Sab 08:00–12:00</dd>
                   </div>
                 </dl>
               </div>
 
-              <p class="mt-10 border-t border-axa-white/20 pt-6 font-display text-xs font-bold uppercase tracking-[0.06em] text-axa-cream">
-                Logistica in movimento
-              </p>
-            </div>
+              <!-- 2. Unboxed Quote Form (Mobile: 2nd | Desktop: Right 7 cols) -->
+              <form
+                id="quote-form"
+                novalidate
+                class="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"
+              >
+                <h3 class="mb-8 font-display text-3xl font-extrabold text-axa-white sm:text-4xl lg:text-[2.5rem]">
+                  Richiedi un preventivo
+                </h3>
+                <!-- Hidden Anti-Spam Honeypot -->
+                <div class="sr-only" aria-hidden="true">
+                  <label for="field-website">Website</label>
+                  <input
+                    id="field-website"
+                    name="website"
+                    type="text"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
 
-            <!-- Right Panel: White Quote Form -->
-            <div class="bg-axa-white lg:col-span-7">
-              <form id="quote-form" novalidate class="h-full">
-                <div id="quote-form-body" class="relative p-8 sm:p-10">
-                  <!-- Hidden Honeypot -->
-                  <div class="sr-only" aria-hidden="true">
-                    <label for="field-website">Website</label>
+                <!-- Base Quote Fields -->
+                <div class="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
+                  <div class="editorial-field">
+                    <label for="field-name" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Nome / Ragione sociale <span class="text-axa-cream">*</span>
+                    </label>
                     <input
-                      id="field-website"
-                      name="website"
+                      id="field-name"
+                      name="name"
                       type="text"
-                      tabindex="-1"
-                      autocomplete="off"
+                      required
+                      maxlength="120"
+                      autocomplete="organization"
+                      placeholder="Es. Rossi Logistica S.r.l."
+                      aria-describedby="field-name-error"
+                      class="editorial-input mt-1 text-base"
+                    />
+                    <p id="field-name-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                  </div>
+
+                  <div class="editorial-field">
+                    <label for="field-email" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Email <span class="text-axa-cream">*</span>
+                    </label>
+                    <input
+                      id="field-email"
+                      name="email"
+                      type="email"
+                      required
+                      maxlength="160"
+                      autocomplete="email"
+                      placeholder="nome@azienda.it"
+                      aria-describedby="field-email-error"
+                      class="editorial-input mt-1 text-base"
+                    />
+                    <p id="field-email-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                  </div>
+
+                  <div class="editorial-field">
+                    <label for="field-phone" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Telefono <span class="text-axa-cream">*</span>
+                    </label>
+                    <input
+                      id="field-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      maxlength="32"
+                      autocomplete="tel"
+                      placeholder="+39 333 0000000"
+                      aria-describedby="field-phone-error"
+                      class="editorial-input mt-1 text-base"
+                    />
+                    <p id="field-phone-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                  </div>
+
+                  <div class="editorial-field">
+                    <label for="field-service" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Tipologia trasporto <span class="text-axa-cream">*</span>
+                    </label>
+                    <div class="relative mt-1">
+                      <select
+                        id="field-service"
+                        name="service"
+                        required
+                        aria-describedby="field-service-error"
+                        class="editorial-input editorial-select appearance-none text-base"
+                      >
+                        <option value="">Seleziona tipologia</option>
+                        <option value="standard">Standard 3,5t</option>
+                        <option value="refrigerated">Trasporto refrigerato</option>
+                        <option value="curtainsider">Furgone centinato</option>
+                        <option value="heavy">Motrice o Bilico &gt; 1.300 kg</option>
+                        <option value="warehouse">Stoccaggio 350 mq</option>
+                      </select>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        aria-hidden="true"
+                        class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-axa-white"
+                      >
+                        <path d="M4 6l4 4 4-4" />
+                      </svg>
+                    </div>
+                    <p id="field-service-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                  </div>
+
+                  <div class="editorial-field">
+                    <label for="field-pickup" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Località di ritiro <span class="text-axa-cream">*</span>
+                    </label>
+                    <input
+                      id="field-pickup"
+                      name="pickup"
+                      type="text"
+                      required
+                      maxlength="120"
+                      placeholder="Es. Formigine (MO)"
+                      aria-describedby="field-pickup-error"
+                      class="editorial-input mt-1 text-base"
+                    />
+                    <p id="field-pickup-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                  </div>
+
+                  <div class="editorial-field">
+                    <label for="field-delivery" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Località di consegna <span class="text-axa-cream">*</span>
+                    </label>
+                    <input
+                      id="field-delivery"
+                      name="delivery"
+                      type="text"
+                      required
+                      maxlength="120"
+                      placeholder="Es. Milano / Monaco di Baviera"
+                      aria-describedby="field-delivery-error"
+                      class="editorial-input mt-1 text-base"
+                    />
+                    <p id="field-delivery-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                  </div>
+
+                  <div class="editorial-field">
+                    <label for="field-date" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Data indicativa
+                    </label>
+                    <input
+                      id="field-date"
+                      name="date"
+                      type="date"
+                      class="editorial-input mt-1 text-base"
                     />
                   </div>
 
-                  <div class="space-y-5">
-                    <div>
-                      <label for="field-name" class="block text-sm font-semibold text-axa-ink">
-                        Nome e Cognome / Ragione Sociale <span class="text-axa-bordeaux">*</span>
-                      </label>
-                      <input
-                        id="field-name"
-                        name="name"
-                        type="text"
-                        required
-                        autocomplete="organization"
-                        aria-describedby="field-name-error"
-                        class="axa-input mt-1.5 text-base sm:text-sm"
-                      />
-                      <p id="field-name-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label for="field-email" class="block text-sm font-semibold text-axa-ink">
-                          Email <span class="text-axa-bordeaux">*</span>
-                        </label>
-                        <input
-                          id="field-email"
-                          name="email"
-                          type="email"
-                          required
-                          autocomplete="email"
-                          aria-describedby="field-email-error"
-                          class="axa-input mt-1.5 text-base sm:text-sm"
-                        />
-                        <p id="field-email-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>
-                      </div>
-                      <div>
-                        <label for="field-phone" class="block text-sm font-semibold text-axa-ink">
-                          Telefono <span class="text-axa-bordeaux">*</span>
-                        </label>
-                        <input
-                          id="field-phone"
-                          name="phone"
-                          type="tel"
-                          required
-                          autocomplete="tel"
-                          aria-describedby="field-phone-error"
-                          class="axa-input mt-1.5 text-base sm:text-sm"
-                        />
-                        <p id="field-phone-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>
-                      </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label for="field-pickup" class="block text-sm font-semibold text-axa-ink">
-                          Località / CAP Ritiro <span class="text-axa-bordeaux">*</span>
-                        </label>
-                        <input
-                          id="field-pickup"
-                          name="pickup"
-                          type="text"
-                          required
-                          aria-describedby="field-pickup-error"
-                          class="axa-input mt-1.5 text-base sm:text-sm"
-                        />
-                        <p id="field-pickup-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>
-                      </div>
-                      <div>
-                        <label for="field-delivery" class="block text-sm font-semibold text-axa-ink">
-                          Località / CAP Consegna <span class="text-axa-bordeaux">*</span>
-                        </label>
-                        <input
-                          id="field-delivery"
-                          name="delivery"
-                          type="text"
-                          required
-                          aria-describedby="field-delivery-error"
-                          class="axa-input mt-1.5 text-base sm:text-sm"
-                        />
-                        <p id="field-delivery-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>
-                      </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label for="field-service" class="block text-sm font-semibold text-axa-ink">
-                          Tipologia Trasporto <span class="text-axa-bordeaux">*</span>
-                        </label>
-                        <select
-                          id="field-service"
-                          name="service"
-                          required
-                          aria-describedby="field-service-error"
-                          class="axa-input mt-1.5 text-base sm:text-sm"
-                        >
-                          <option value="">Seleziona tipologia</option>
-                          <option value="ftl">Carico Completo (FTL)</option>
-                          <option value="ltl">Groupage / Parziale (LTL)</option>
-                          <option value="dedicated">Trasporto Dedicato</option>
-                          <option value="refrigerated">Trasporto refrigerato</option>
-                          <option value="logistics">Logistica e Deposito</option>
-                        </select>
-                        <p id="field-service-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>
-                      </div>
-                      <div>
-                        <label for="field-date" class="block text-sm font-semibold text-axa-ink">
-                          Data indicativa
-                        </label>
-                        <input
-                          id="field-date"
-                          name="date"
-                          type="date"
-                          class="axa-input mt-1.5 text-base sm:text-sm"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label for="field-notes" class="block text-sm font-semibold text-axa-ink">
-                        Note
-                      </label>
-                      <textarea
-                        id="field-notes"
-                        name="notes"
-                        rows="3"
-                        class="axa-textarea mt-1.5 text-base sm:text-sm"
-                      ></textarea>
-                    </div>
-
-                    <div>
-                      <label for="field-gdpr" class="flex cursor-pointer items-start gap-3 py-1">
-                        <input
-                          id="field-gdpr"
-                          name="gdpr"
-                          type="checkbox"
-                          required
-                          aria-describedby="field-gdpr-error"
-                          class="mt-1 h-5 w-5 shrink-0 rounded-control border-axa-ink/30 text-axa-bordeaux focus:ring-axa-purple"
-                        />
-                        <span class="text-sm text-axa-ink/85">
-                          Acconsento al trattamento dei dati per la gestione della richiesta di preventivo.
-                          <span class="text-axa-bordeaux">*</span>
-                        </span>
-                      </label>
-                      <p id="field-gdpr-error" class="mt-1 min-h-[1rem] text-xs font-medium text-axa-bordeaux"></p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-axa-ink/10 pt-5">
-                      <button
-                        id="advanced-toggle"
-                        type="button"
-                        aria-expanded="false"
-                        aria-controls="advanced-overlay"
-                        class="axa-btn inline-flex min-h-[44px] items-center rounded-control border border-axa-bordeaux/35 bg-axa-white px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.04em] text-axa-bordeaux hover:border-axa-bordeaux hover:bg-axa-alt"
-                      >
-                        <span>Dettagli Avanzati</span>
-                        <span id="advanced-count" class="ml-1.5 hidden font-extrabold text-axa-bordeaux"></span>
-                      </button>
-
-                      <button
-                        id="quote-submit"
-                        type="submit"
-                        class="axa-btn inline-flex min-h-[48px] items-center justify-center rounded-control bg-axa-cream px-7 py-3 font-display text-sm font-bold uppercase tracking-[0.04em] text-axa-bordeaux hover:bg-axa-bordeaux hover:text-axa-cream"
-                      >
-                        Invia Richiesta
-                      </button>
-                    </div>
+                  <div class="editorial-field">
+                    <label for="field-notes" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Note brevi
+                    </label>
+                    <textarea
+                      id="field-notes"
+                      name="notes"
+                      rows="2"
+                      maxlength="1000"
+                      placeholder="Orari di carico, riferimenti o urgenze"
+                      class="editorial-textarea mt-1 text-base"
+                    ></textarea>
                   </div>
+                </div>
 
-                  <!-- Zero-Shift Advanced Details Overlay -->
-                  <div
-                    id="advanced-overlay"
-                    class="absolute inset-0 z-20 hidden overflow-y-auto bg-axa-white p-8 sm:p-10"
-                    role="region"
-                    aria-label="Dettagli avanzati spedizione"
-                    aria-hidden="true"
+                <!-- Inline ON/OFF Switch for Advanced Load Details (ALWAYS Above Submit) -->
+                <div class="mt-8 border-t border-white/15 pt-6">
+                  <button
+                    id="advanced-toggle"
+                    type="button"
+                    role="switch"
+                    aria-checked="false"
+                    aria-controls="advanced-details-panel"
+                    class="flex min-h-[48px] w-full items-center justify-between gap-4 text-left"
                   >
-                    <div class="flex h-full flex-col justify-between gap-6">
-                      <div>
-                        <div class="border-b border-axa-ink/15 pb-4">
-                          <h3 class="font-display text-xl font-extrabold text-axa-bordeaux">
-                            Dettagli Avanzati Carico
-                          </h3>
-                          <p class="mt-1 text-sm text-axa-ink/75">
-                            Specifiche opzionali per dimensionare il veicolo e gli allestimenti.
-                          </p>
-                        </div>
+                    <span>
+                      <span class="flex flex-wrap items-center gap-2.5">
+                        <span class="text-[15px] font-semibold text-axa-white">Dettagli avanzati carico</span>
+                        <span
+                          id="advanced-count"
+                          class="hidden rounded-control bg-axa-cream px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.04em] text-axa-ink"
+                        ></span>
+                      </span>
+                      <span class="mt-0.5 block text-xs text-white/75">
+                        Opzionali: peso, colli, sponda, ZTL
+                      </span>
+                    </span>
+                    <span class="editorial-switch-track" aria-hidden="true">
+                      <span class="editorial-switch-thumb"></span>
+                    </span>
+                  </button>
 
-                        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <div>
-                            <label for="adv-pallets" class="block text-sm font-semibold text-axa-ink">
-                              Numero Colli / Pallet
-                            </label>
-                            <input
-                              id="adv-pallets"
-                              name="pallets"
-                              type="number"
-                              min="1"
-                              class="axa-input mt-1.5 text-base sm:text-sm"
-                            />
-                          </div>
-                          <div>
-                            <label for="adv-weight" class="block text-sm font-semibold text-axa-ink">
-                              Peso Totale (kg)
+                  <!-- Inline In-Flow Expandable Advanced Details Panel -->
+                  <div
+                    id="advanced-details-panel"
+                    data-open="false"
+                    role="region"
+                    aria-label="Dettagli avanzati carico"
+                    aria-hidden="true"
+                    class="advanced-accordion"
+                  >
+                    <div class="advanced-accordion-inner">
+                      <div class="advanced-details-panel pb-2 pt-6">
+                        <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-3">
+                          <div class="editorial-field">
+                            <label for="adv-weight" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                              Peso totale stimato (kg)
                             </label>
                             <input
                               id="adv-weight"
                               name="weight"
                               type="number"
                               min="1"
-                              class="axa-input mt-1.5 text-base sm:text-sm"
+                              step="1"
+                              placeholder="Es. 1800"
+                              aria-describedby="adv-weight-error"
+                              class="editorial-input mt-1 text-base"
                             />
+                            <p id="adv-weight-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
                           </div>
-                          <div>
-                            <label for="adv-dimensions" class="block text-sm font-semibold text-axa-ink">
-                              Dimensioni (L x P x H cm)
+
+                          <div class="editorial-field">
+                            <label for="adv-pallets" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                              Numero pallet / colli
+                            </label>
+                            <input
+                              id="adv-pallets"
+                              name="pallets"
+                              type="number"
+                              min="1"
+                              step="1"
+                              placeholder="Es. 4"
+                              aria-describedby="adv-pallets-error"
+                              class="editorial-input mt-1 text-base"
+                            />
+                            <p id="adv-pallets-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                          </div>
+
+                          <div class="editorial-field">
+                            <label for="adv-dimensions" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                              Dimensioni indicative
                             </label>
                             <input
                               id="adv-dimensions"
                               name="dimensions"
                               type="text"
-                              class="axa-input mt-1.5 text-base sm:text-sm"
-                            />
-                          </div>
-                          <div>
-                            <label for="adv-goods" class="block text-sm font-semibold text-axa-ink">
-                              Natura Merce
-                            </label>
-                            <input
-                              id="adv-goods"
-                              name="goods"
-                              type="text"
-                              class="axa-input mt-1.5 text-base sm:text-sm"
+                              maxlength="80"
+                              placeholder="120 × 80 × 150 cm"
+                              class="editorial-input mt-1 text-base"
                             />
                           </div>
                         </div>
 
                         <fieldset class="mt-6">
-                          <legend class="font-display text-xs font-bold uppercase tracking-[0.06em] text-axa-bordeaux">
-                            Dotazioni e Accessi
+                          <legend class="text-xs font-medium uppercase tracking-[0.1em] text-white/75">
+                            Dotazioni e coperture
                           </legend>
-                          <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                            <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-control border border-axa-ink/15 px-3 py-2">
+                          <div class="mt-2 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                            <label for="adv-tail-lift" class="flex min-h-[48px] cursor-pointer items-center gap-3 py-2">
                               <input
+                                id="adv-tail-lift"
                                 type="checkbox"
                                 name="equip_tail_lift"
-                                class="h-4 w-4 rounded-control border-axa-ink/30 text-axa-bordeaux"
+                                class="editorial-checkbox"
                               />
-                              <span class="text-sm font-medium text-axa-ink">Sponda idraulica</span>
+                              <span class="text-[15px] text-axa-white">Sponda idraulica (su furgone 3,5t)</span>
                             </label>
-                            <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-control border border-axa-ink/15 px-3 py-2">
+                            <label for="adv-ztl" class="flex min-h-[48px] cursor-pointer items-center gap-3 py-2">
                               <input
-                                type="checkbox"
-                                name="equip_pallet_jack"
-                                class="h-4 w-4 rounded-control border-axa-ink/30 text-axa-bordeaux"
-                              />
-                              <span class="text-sm font-medium text-axa-ink">Transpallet</span>
-                            </label>
-                            <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-control border border-axa-ink/15 px-3 py-2">
-                              <input
-                                type="checkbox"
-                                name="equip_all_risks"
-                                class="h-4 w-4 rounded-control border-axa-ink/30 text-axa-bordeaux"
-                              />
-                              <span class="text-sm font-medium text-axa-ink">All-Risks</span>
-                            </label>
-                            <label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-control border border-axa-ink/15 px-3 py-2">
-                              <input
+                                id="adv-ztl"
                                 type="checkbox"
                                 name="equip_ztl"
-                                class="h-4 w-4 rounded-control border-axa-ink/30 text-axa-bordeaux"
+                                class="editorial-checkbox"
                               />
-                              <span class="text-sm font-medium text-axa-ink">Accesso ZTL</span>
+                              <span class="text-[15px] text-axa-white">Accesso ZTL / scarico complesso</span>
+                            </label>
+                            <label for="adv-declared-value" class="flex min-h-[48px] cursor-pointer items-center gap-3 py-2 sm:col-span-2">
+                              <input
+                                id="adv-declared-value"
+                                type="checkbox"
+                                name="equip_declared_value"
+                                class="editorial-checkbox"
+                              />
+                              <span class="text-[15px] text-axa-white">Copertura integrativa sul valore dichiarato</span>
                             </label>
                           </div>
                         </fieldset>
                       </div>
-
-                      <div class="border-t border-axa-ink/15 pt-5">
-                        <button
-                          id="advanced-apply"
-                          type="button"
-                          class="axa-btn inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-axa-bordeaux px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple sm:w-auto"
-                        >
-                          Applica e torna al modulo
-                        </button>
-                      </div>
                     </div>
                   </div>
                 </div>
+
+                <!-- GDPR Consent + Primary Submit CTA -->
+                <div class="mt-7 border-t border-white/15 pt-6">
+                  <div>
+                    <label for="field-gdpr" class="flex min-h-[48px] cursor-pointer items-start gap-3 py-1">
+                      <input
+                        id="field-gdpr"
+                        name="gdpr"
+                        type="checkbox"
+                        required
+                        aria-describedby="field-gdpr-error"
+                        class="editorial-checkbox mt-0.5"
+                      />
+                      <span class="text-sm leading-relaxed text-axa-white">
+                        Acconsento al trattamento dei dati per la gestione della richiesta di preventivo secondo
+                        l’<a href="#footer-legal" class="underline underline-offset-4 hover:text-axa-cream">informativa privacy</a>.
+                        <span class="text-axa-cream">*</span>
+                      </span>
+                    </label>
+                    <p id="field-gdpr-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                  </div>
+
+                  <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <button
+                      id="quote-submit"
+                      type="submit"
+                      class="axa-btn inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-axa-cream px-8 py-4 font-display text-sm font-extrabold uppercase tracking-[0.05em] text-axa-ink hover:bg-[#FFE9A3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-cream sm:w-auto"
+                    >
+                      INVIA RICHIESTA PREVENTIVO
+                    </button>
+
+                    <p
+                      id="form-status"
+                      aria-live="polite"
+                      class="min-h-[1.25rem] font-mono text-xs text-axa-cream"
+                    ></p>
+                  </div>
+                </div>
               </form>
+
+              <!-- 3. Default Lazy-Loaded Google Maps Embed (Mobile: 3rd | Desktop: Left Bottom 5 cols) -->
+              <div class="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
+                <div class="h-[260px] w-full overflow-hidden rounded-control border border-white/[0.22]">
+                  <iframe
+                    src="https://maps.google.com/maps?q=Via%20Domenico%20Vandelli%2046%2C%2041043%20Formigine%20MO&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                    title="Mappa sede operativa AXA Trasporti, Via Domenico Vandelli 46, Formigine (MO)"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="block h-[260px] w-full border-0"
+                  ></iframe>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Institutional Footer -->
-    <footer class="border-t border-axa-cream/20 bg-axa-bordeaux text-axa-white">
-      <div class="mx-auto max-w-7xl px-6 py-14 sm:px-8">
+    <!-- Deep Bordeaux-Anthracite Institutional Footer -->
+    <footer class="relative z-10 border-t border-white/[0.14] bg-[#3E0B16] text-axa-white">
+      <div class="mx-auto max-w-7xl px-6 py-14 sm:px-8 lg:px-12">
         <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
           <div class="md:col-span-5">
             <a href="#story-track" class="inline-flex items-center gap-3">
@@ -1370,11 +1640,14 @@
                 class="h-12 w-12 shrink-0 object-contain"
               />
               <span class="font-display text-base font-extrabold tracking-[0.06em] text-axa-cream">
-                AXA TRASPORTI &amp; LOGISTICA
+                AXA TRASPORTI S.R.L.
               </span>
             </a>
-            <p class="mt-4 max-w-sm text-sm text-axa-white/80">
+            <p class="mt-4 max-w-sm text-sm text-axa-white/85">
               AXA ti porta avanti — Logistica in movimento. Trasporto merci su gomma in Italia ed Europa.
+            </p>
+            <p class="mt-4 font-mono text-xs tracking-[0.04em] text-axa-cream/90">
+              Lun–Ven 08:00–20:00 · Sab 08:00–12:00
             </p>
           </div>
 
@@ -1385,6 +1658,9 @@
             <ul class="mt-4 space-y-2.5 text-sm">
               <li>
                 <a href="#story-track" class="text-axa-white/85 hover:text-axa-cream">Trasporto</a>
+              </li>
+              <li>
+                <a href="#flotta" class="text-axa-white/85 hover:text-axa-cream">Flotta</a>
               </li>
               <li>
                 <a href="#faq" class="text-axa-white/85 hover:text-axa-cream">Domande frequenti</a>
@@ -1400,22 +1676,44 @@
             </ul>
           </div>
 
-          <!-- TODO: DATA_PENDING -->
-          <div class="md:col-span-4">
+          <div id="footer-legal" class="md:col-span-4">
             <h2 class="font-display text-xs font-bold uppercase tracking-[0.08em] text-axa-cream">
-              Dati Societari
+              Dati Societari e Recapiti
             </h2>
-            <div class="mt-4 space-y-1.5 text-sm text-axa-white/80" data-placeholder="true">
-              <p>AXA Trasporti &amp; Logistica S.r.l.</p>
-              <p>Sede Operativa: Area Industriale, Milano</p>
-              <p>Email: info@axatrasporti.example</p>
-              <p>Dati fiscali e iscrizione Albo Autotrasportatori in aggiornamento</p>
+            <div class="mt-4 space-y-1.5 text-sm text-axa-white/85">
+              <p class="font-semibold text-axa-white">AXA Trasporti S.R.L.</p>
+              <p>Via Domenico Vandelli 46, 41043 Formigine (MO)</p>
+              <p class="font-mono text-xs text-axa-white/85">P.IVA: 04186910362 · SDI: SUBM70N · REA: MO-450410</p>
+              <p class="font-mono text-xs text-axa-white/85">PEC: axatrasportisrl@pec.it</p>
+              <p>
+                Email:
+                <a href="mailto:axatrasporti@gmail.com" class="text-axa-white hover:text-axa-cream">
+                  axatrasporti@gmail.com
+                </a>
+              </p>
+              <p>
+                Tel:
+                <a href="tel:+393662576625" class="text-axa-white hover:text-axa-cream">366 2576625</a>
+                ·
+                <a href="tel:+393334722220" class="text-axa-white hover:text-axa-cream">333 4722220</a>
+              </p>
+              <p>
+                WhatsApp:
+                <a
+                  href="https://wa.me/393331154035"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-axa-white hover:text-axa-cream"
+                >
+                  +39 333 1154035
+                </a>
+              </p>
             </div>
           </div>
         </div>
 
-        <div class="mt-12 border-t border-axa-white/15 pt-6 text-xs text-axa-white/70">
-          <p>&copy; 2026 AXA Trasporti &amp; Logistica. Tutti i diritti riservati.</p>
+        <div class="mt-12 border-t border-white/[0.14] pt-6 text-xs text-axa-white/75">
+          <p>&copy; 2026 AXA Trasporti S.R.L. — Tutti i diritti riservati.</p>
         </div>
       </div>
     </footer>
