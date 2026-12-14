@@ -170,6 +170,13 @@
             FAQ
           </a>
           <a
+            href="#contatti"
+            data-nav-link
+            class="axa-nav-link whitespace-nowrap py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-axa-ink transition-colors hover:text-axa-bordeaux"
+          >
+            Contatti
+          </a>
+          <a
             href="#galleria"
             data-nav-link
             class="axa-nav-link whitespace-nowrap py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-axa-ink transition-colors hover:text-axa-bordeaux"
@@ -203,7 +210,7 @@
           </div>
 
           <a
-            href="#contatti"
+            href="#preventivo"
             data-nav-cta
             class="axa-btn inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-control bg-axa-bordeaux px-5 py-2 font-display text-xs font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple"
           >
@@ -231,93 +238,142 @@
 
     <div
       id="mobile-drawer"
-      class="mobile-drawer fixed inset-0 z-40 h-[100dvh] overflow-y-auto bg-axa-white pt-[var(--header-height)] lg:hidden"
+      class="mobile-drawer fixed inset-0 z-40 h-[100dvh] border-l-[3px] border-axa-bordeaux bg-axa-alt pt-[var(--header-height)] lg:hidden"
       aria-hidden="true"
       inert
     >
-      <nav class="flex min-h-full flex-col px-6 pb-8 pt-2" aria-label="Menu mobile">
-        <div class="flex flex-col">
+      <nav class="flex h-full min-h-0 flex-col" aria-label="Menu mobile">
+        <div class="flex flex-col px-6 pt-3">
           <a
             href="#tempi"
             data-drawer-link
-            class="drawer-item flex min-h-[52px] items-center border-b border-axa-ink/[0.12] font-display text-[20px] font-bold text-axa-ink transition-colors"
+            class="drawer-link flex min-h-[44px] items-center py-1.5 font-display font-extrabold text-axa-ink transition-colors"
           >
-            Tempi
+            <span class="drawer-link-mask"><span class="drawer-link-text">Tempi</span></span>
           </a>
+          <span class="drawer-hairline" aria-hidden="true"></span>
           <a
             href="#flotta"
             data-drawer-link
-            class="drawer-item flex min-h-[52px] items-center border-b border-axa-ink/[0.12] font-display text-[20px] font-bold text-axa-ink transition-colors"
+            class="drawer-link flex min-h-[44px] items-center py-1.5 font-display font-extrabold text-axa-ink transition-colors"
           >
-            Flotta
+            <span class="drawer-link-mask"><span class="drawer-link-text">Flotta</span></span>
           </a>
+          <span class="drawer-hairline" aria-hidden="true"></span>
           <a
             href="#azienda"
             data-drawer-link
-            class="drawer-item flex min-h-[52px] items-center border-b border-axa-ink/[0.12] font-display text-[20px] font-bold text-axa-ink transition-colors"
+            class="drawer-link flex min-h-[44px] items-center py-1.5 font-display font-extrabold text-axa-ink transition-colors"
           >
-            Azienda
+            <span class="drawer-link-mask"><span class="drawer-link-text">Azienda</span></span>
           </a>
+          <span class="drawer-hairline" aria-hidden="true"></span>
           <a
             href="#faq"
             data-drawer-link
-            class="drawer-item flex min-h-[52px] items-center border-b border-axa-ink/[0.12] font-display text-[20px] font-bold text-axa-ink transition-colors"
+            class="drawer-link flex min-h-[44px] items-center py-1.5 font-display font-extrabold text-axa-ink transition-colors"
           >
-            FAQ
+            <span class="drawer-link-mask"><span class="drawer-link-text">FAQ</span></span>
           </a>
+          <span class="drawer-hairline" aria-hidden="true"></span>
+          <a
+            href="#contatti"
+            data-drawer-link
+            class="drawer-link flex min-h-[44px] items-center py-1.5 font-display font-extrabold text-axa-ink transition-colors"
+          >
+            <span class="drawer-link-mask"><span class="drawer-link-text">Contatti</span></span>
+          </a>
+          <span class="drawer-hairline" aria-hidden="true"></span>
           <a
             href="#galleria"
             data-drawer-link
-            class="drawer-item flex min-h-[52px] items-center border-b border-axa-ink/[0.12] font-display text-[20px] font-bold text-axa-ink transition-colors"
+            class="drawer-link flex min-h-[44px] items-center py-1.5 font-display font-extrabold text-axa-ink transition-colors"
           >
-            Galleria
+            <span class="drawer-link-mask"><span class="drawer-link-text">Galleria</span></span>
           </a>
+          <span class="drawer-hairline" aria-hidden="true"></span>
         </div>
 
-        <div class="mt-auto border-t border-axa-ink/[0.12] pt-5">
-          <div
-            class="drawer-item flex items-center gap-2 font-display text-sm font-bold tracking-[0.06em]"
-            aria-label="Selezione lingua"
+        <div
+          class="drawer-watermark pointer-events-none flex min-h-[72px] w-full flex-1 select-none items-center justify-center px-6 py-4"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 280 144"
+            width="280"
+            height="144"
+            class="drawer-watermark-svg h-auto max-h-full w-full text-axa-bordeaux/[0.11]"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.25"
+            stroke-linejoin="miter"
+            stroke-miterlimit="10"
+            aria-hidden="true"
           >
-            <a
-              href="/"
-              data-lang-switch="it"
-              aria-current="page"
-              class="inline-flex min-h-[48px] min-w-[48px] items-center text-axa-bordeaux underline underline-offset-4"
+            <path vector-effect="non-scaling-stroke" d="M4 140 L37.5 56 H51.5 L85 140 H70.5 L61.7 118 H27.3 L18.5 140 Z" />
+            <path vector-effect="non-scaling-stroke" d="M44.5 75 L32.5 105 H56.5 Z" />
+            <path vector-effect="non-scaling-stroke" d="M87.5 140 L128.9 70.91 L138.4 86.76 L106.5 140 Z" />
+            <path vector-effect="non-scaling-stroke" d="M141.6 49.72 L169 4 H188 L151.1 65.57 Z" />
+            <path vector-effect="non-scaling-stroke" d="M92 4 H111 L192.5 140 H173.5 Z" />
+            <path vector-effect="non-scaling-stroke" d="M195 140 L228.5 56 H242.5 L276 140 H261.5 L252.7 118 H218.3 L209.5 140 Z" />
+            <path vector-effect="non-scaling-stroke" d="M235.5 75 L223.5 105 H247.5 Z" />
+          </svg>
+        </div>
+
+        <div class="drawer-footer border-t border-axa-ink/[0.12] bg-axa-alt px-6 pt-3">
+          <div class="flex items-center justify-between gap-3">
+            <div
+              class="flex items-center gap-2 font-display text-sm font-bold tracking-[0.06em]"
+              aria-label="Selezione lingua"
             >
-              IT
-            </a>
-            <span class="text-axa-ink/30" aria-hidden="true">|</span>
-            <a
-              href="/en/"
-              data-lang-switch="en"
-              lang="en"
-              class="inline-flex min-h-[48px] min-w-[48px] items-center justify-center text-axa-ink/75 hover:text-axa-bordeaux"
+              <a
+                href="/"
+                data-lang-switch="it"
+                aria-current="page"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center text-axa-bordeaux underline underline-offset-4"
+              >
+                IT
+              </a>
+              <span class="text-axa-ink/30" aria-hidden="true">|</span>
+              <a
+                href="/en/"
+                data-lang-switch="en"
+                lang="en"
+                class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-axa-ink/75 hover:text-axa-bordeaux"
+              >
+                EN
+              </a>
+            </div>
+
+            <p
+              data-drawer-status
+              data-open="true"
+              class="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-axa-ink/80"
             >
-              EN
-            </a>
+              <span class="drawer-status-marker" aria-hidden="true"></span>
+              <span data-drawer-status-text>APERTO ORA</span>
+            </p>
           </div>
 
-          <div class="drawer-item flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div class="mt-1 grid grid-cols-2 border-y border-axa-ink/[0.12]">
             <a
               href="tel:+393662576625"
-              class="inline-flex min-h-[48px] items-center font-mono text-sm font-medium tracking-[0.02em] text-axa-ink hover:text-axa-bordeaux"
+              class="flex min-h-[44px] items-center justify-center border-r border-axa-ink/[0.12] font-mono text-[13px] font-medium tracking-[0.02em] text-axa-ink transition-colors hover:text-axa-bordeaux"
             >
               366 2576625
             </a>
-            <span class="text-axa-ink/30" aria-hidden="true">·</span>
             <a
               href="tel:+393334722220"
-              class="inline-flex min-h-[48px] items-center font-mono text-sm font-medium tracking-[0.02em] text-axa-ink hover:text-axa-bordeaux"
+              class="flex min-h-[44px] items-center justify-center font-mono text-[13px] font-medium tracking-[0.02em] text-axa-ink transition-colors hover:text-axa-bordeaux"
             >
               333 4722220
             </a>
           </div>
 
           <a
-            href="#contatti"
+            href="#preventivo"
             data-drawer-cta
-            class="drawer-item axa-btn mt-2 inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-axa-bordeaux px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple"
+            class="axa-btn mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-[2px] bg-axa-bordeaux px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple"
           >
             RICHIEDI PREVENTIVO
           </a>
@@ -364,7 +420,7 @@
                 </p>
                 <div class="mt-6">
                   <a
-                    href="#contatti"
+                    href="#preventivo"
                     class="axa-btn pointer-events-auto inline-flex min-h-[48px] items-center justify-center rounded-control bg-axa-bordeaux px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple lg:bg-axa-cream lg:text-axa-ink lg:hover:bg-axa-white"
                   >
                     RICHIEDI PREVENTIVO
@@ -406,7 +462,7 @@
                 </p>
                 <div class="mt-4">
                   <a
-                    href="#contatti"
+                    href="#preventivo"
                     class="axa-btn pointer-events-none inline-flex min-h-[44px] items-center justify-center rounded-control bg-axa-bordeaux px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple"
                     tabindex="-1"
                   >
@@ -998,17 +1054,6 @@
                   </p>
                 </div>
               </div>
-
-              <!-- Primary Bridge CTA -->
-              <div class="mt-4 lg:mt-5">
-                <button
-                  type="button"
-                  data-fleet-bridge
-                  class="axa-btn inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-axa-bordeaux px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.04em] text-axa-cream hover:bg-axa-purple focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-axa-bordeaux lg:w-auto"
-                >
-                  Usa nel preventivo
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -1397,10 +1442,10 @@
               </div>
 
               <!-- 2. Unboxed Quote Form (Mobile: 2nd | Desktop: Right 7 cols) -->
+              <div id="preventivo" class="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
               <form
                 id="quote-form"
                 novalidate
-                class="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"
               >
                 <h3 class="mb-8 font-display text-3xl font-extrabold text-axa-white sm:text-4xl lg:text-[2.5rem]">
                   Richiedi un preventivo
@@ -1474,38 +1519,15 @@
                   </div>
 
                   <div class="editorial-field">
-                    <label for="field-service" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
-                      Tipologia trasporto <span class="text-axa-cream">*</span>
+                    <label for="field-date" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
+                      Data indicativa
                     </label>
-                    <div class="relative mt-1">
-                      <select
-                        id="field-service"
-                        name="service"
-                        required
-                        aria-describedby="field-service-error"
-                        class="editorial-input editorial-select appearance-none text-base"
-                      >
-                        <option value="">Seleziona tipologia</option>
-                        <option value="standard">Standard 3,5t</option>
-                        <option value="refrigerated">Trasporto refrigerato</option>
-                        <option value="curtainsider">Furgone centinato</option>
-                        <option value="heavy">Motrice o Bilico &gt; 1.300 kg</option>
-                        <option value="warehouse">Stoccaggio 350 mq</option>
-                      </select>
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        aria-hidden="true"
-                        class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-axa-white"
-                      >
-                        <path d="M4 6l4 4 4-4" />
-                      </svg>
-                    </div>
-                    <p id="field-service-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                    <input
+                      id="field-date"
+                      name="date"
+                      type="date"
+                      class="editorial-input mt-1 text-base"
+                    />
                   </div>
 
                   <div class="editorial-field">
@@ -1542,26 +1564,14 @@
                     <p id="field-delivery-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
                   </div>
 
-                  <div class="editorial-field">
-                    <label for="field-date" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
-                      Data indicativa
-                    </label>
-                    <input
-                      id="field-date"
-                      name="date"
-                      type="date"
-                      class="editorial-input mt-1 text-base"
-                    />
-                  </div>
-
-                  <div class="editorial-field">
+                  <div class="editorial-field sm:col-span-2">
                     <label for="field-notes" class="editorial-label block text-sm font-semibold text-axa-white transition-colors">
                       Note brevi
                     </label>
                     <textarea
                       id="field-notes"
                       name="notes"
-                      rows="2"
+                      rows="5"
                       maxlength="1000"
                       placeholder="Orari di carico, riferimenti o urgenze"
                       class="editorial-textarea mt-1 text-base"
@@ -1734,6 +1744,7 @@
                   </div>
                 </div>
               </form>
+              </div>
 
               <!-- 3. Default Lazy-Loaded Google Maps Embed (Mobile: 3rd | Desktop: Left Bottom 5 cols) -->
               <div class="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">

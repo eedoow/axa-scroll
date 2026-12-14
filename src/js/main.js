@@ -25,7 +25,7 @@ function bootstrap() {
 
   const hero = initHero({ reducedMotion, lenis });
   const transitRail = initTransitRail({ reducedMotion, lenis });
-  const fleet = initFleet({ reducedMotion, lenis });
+  const fleet = initFleet({ reducedMotion });
   const company = initCompany({ reducedMotion });
   const faq = initFaq();
   const gallery = initGallery({ reducedMotion, lenis });

@@ -3,7 +3,6 @@ import { animate } from 'motion';
 const DESKTOP_BREAKPOINT = 1024;
 const EASE_OUT = [0.23, 1, 0.32, 1];
 const TOAST_DURATION_MS = 4500;
-const VALID_SERVICES = new Set(['standard', 'refrigerated', 'curtainsider', 'heavy', 'warehouse']);
 
 const COPY = {
   it: {
@@ -168,11 +167,6 @@ export function initContact({ reducedMotion = false } = {}) {
     setAdvancedOpen(!panelOpen, { focusField: !panelOpen });
   };
 
-  const onOpenAdvancedEvent = (event) => {
-    const focusField = Boolean(event?.detail?.focus);
-    setAdvancedOpen(true, { focusField });
-  };
-
   const onAdvancedKeydown = (event) => {
     if (event.key === 'Escape' && panelOpen) {
       event.preventDefault();
@@ -182,7 +176,6 @@ export function initContact({ reducedMotion = false } = {}) {
   };
 
   advancedToggle?.addEventListener('click', onToggleClick);
-  form?.addEventListener('axa:open-advanced', onOpenAdvancedEvent);
   advancedAccordion?.addEventListener('keydown', onAdvancedKeydown);
   advancedAccordion?.querySelectorAll('input').forEach((input) => {
     input.addEventListener('input', updateAdvancedBadge);
@@ -209,9 +202,6 @@ export function initContact({ reducedMotion = false } = {}) {
     if (name === 'name' || name === 'pickup' || name === 'delivery') {
       return val.length >= 2 ? '' : copy.required;
     }
-    if (name === 'service') {
-      return VALID_SERVICES.has(val) ? '' : copy.required;
-    }
     if (name === 'email') {
       if (!val) return copy.required;
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val) ? '' : copy.email;
@@ -229,7 +219,7 @@ export function initContact({ reducedMotion = false } = {}) {
     return '';
   };
 
-  const validatedNames = ['name', 'email', 'phone', 'service', 'pickup', 'delivery', 'gdpr', 'weight', 'pallets'];
+  const validatedNames = ['name', 'email', 'phone', 'pickup', 'delivery', 'gdpr', 'weight', 'pallets'];
   const validatedFields = form
     ? validatedNames.map((n) => form.elements.namedItem(n)).filter((el) => el instanceof HTMLElement)
     : [];
@@ -355,7 +345,6 @@ export function initContact({ reducedMotion = false } = {}) {
         name: sanitizeText(form.elements.namedItem('name')?.value, 120),
         email: sanitizeText(form.elements.namedItem('email')?.value, 160),
         phone: sanitizeText(form.elements.namedItem('phone')?.value, 32),
-        service: sanitizeText(form.elements.namedItem('service')?.value, 32),
         pickup: sanitizeText(form.elements.namedItem('pickup')?.value, 120),
         delivery: sanitizeText(form.elements.namedItem('delivery')?.value, 120),
         date: sanitizeText(form.elements.namedItem('date')?.value, 32),
@@ -413,7 +402,6 @@ export function initContact({ reducedMotion = false } = {}) {
       resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       advancedToggle?.removeEventListener('click', onToggleClick);
-      form?.removeEventListener('axa:open-advanced', onOpenAdvancedEvent);
       advancedAccordion?.removeEventListener('keydown', onAdvancedKeydown);
       form?.removeEventListener('submit', onFormSubmit);
       toast?.removeEventListener('mouseenter', pauseToast);

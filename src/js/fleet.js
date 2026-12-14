@@ -1,5 +1,4 @@
 const BASE_URL = import.meta.env.BASE_URL || '/';
-const DESKTOP_BREAKPOINT = 1024;
 const MIN_WEIGHT = 100;
 const MAX_WEIGHT = 3500;
 const WEIGHT_STEP = 100;
@@ -128,19 +127,15 @@ export function resolveDispatch(activeVehicle, rawWeight, lang = 'it') {
   const vehicleCopy = locale.vehicles[vehicle];
 
   let badge;
-  let serviceValue;
 
   if (vehicle === 'motrice') {
     badge = locale.badges.motrice;
-    serviceValue = 'heavy';
   } else if (vehicle === 'centinato') {
     const tier = weight <= 1000 ? 0 : weight <= 2000 ? 1 : 2;
     badge = locale.badges.centinato[tier];
-    serviceValue = 'curtainsider';
   } else {
     const tier = weight <= 1300 ? 0 : weight <= 2600 ? 1 : 2;
     badge = locale.badges[vehicle][tier];
-    serviceValue = vehicle === 'refrigerato' ? 'refrigerated' : 'standard';
   }
 
   return {
@@ -152,11 +147,10 @@ export function resolveDispatch(activeVehicle, rawWeight, lang = 'it') {
     badge,
     phrases: [locale.cabPhrase, vehicleCopy.bodyPhrase, vehicleCopy.axlePhrase],
     anchors: VEHICLE_ANCHORS[vehicle],
-    serviceValue,
   };
 }
 
-export function initFleet({ reducedMotion = false, lenis = null } = {}) {
+export function initFleet({ reducedMotion = false } = {}) {
   const section = document.getElementById('flotta') || document.getElementById('fleet');
   if (!section) {
     return { dispose: () => {} };
@@ -175,7 +169,6 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
   const dotInnerEl = section.querySelector('[data-fleet-dot-inner]');
   const specTextEl = section.querySelector('[data-fleet-spec-text]');
   const stepButtons = Array.from(section.querySelectorAll('[data-fleet-step]'));
-  const bridgeBtn = section.querySelector('[data-fleet-bridge]');
 
   const state = {
     vehicle: 'standard',
@@ -192,7 +185,6 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
   };
 
   let cycleTimer = 0;
-  let cueTimer = 0;
   let dotAnim = null;
   let phraseAnim = null;
   let badgeAnim = null;
@@ -436,52 +428,6 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
     startCycleTimer();
   };
 
-  const onBridgeClick = () => {
-    const match = resolveDispatch(state.vehicle, state.weight, lang);
-    const contactsSection = document.getElementById('contatti') || document.getElementById('contacts');
-    const quoteForm = document.getElementById('quote-form');
-    const serviceSelect = document.getElementById('field-service');
-    const weightInput = document.getElementById('adv-weight');
-
-    if (serviceSelect instanceof HTMLSelectElement) {
-      serviceSelect.value = match.serviceValue;
-      serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-
-    if (weightInput instanceof HTMLInputElement) {
-      weightInput.value = String(match.weight);
-      weightInput.dispatchEvent(new Event('input', { bubbles: true }));
-      weightInput.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-
-    if (quoteForm) {
-      quoteForm.dispatchEvent(new CustomEvent('axa:open-advanced', { detail: { focus: false } }));
-    }
-
-    const isDesktop = window.innerWidth >= DESKTOP_BREAKPOINT;
-    const scrollTarget = isDesktop ? contactsSection || quoteForm : quoteForm || contactsSection;
-    if (scrollTarget) {
-      if (lenis) {
-        lenis.scrollTo(scrollTarget, { offset: isDesktop ? -64 : -16 });
-      } else {
-        scrollTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
-    }
-
-    const cueTargets = [serviceSelect, weightInput].filter((el) => el instanceof HTMLElement);
-    if (cueTargets.length > 0) {
-      window.clearTimeout(cueTimer);
-      cueTargets.forEach((el) => el.classList.add('quote-bridge-cue'));
-      cueTimer = window.setTimeout(() => {
-        cueTargets.forEach((el) => el.classList.remove('quote-bridge-cue'));
-      }, 1600);
-    }
-
-    if (serviceSelect instanceof HTMLElement) {
-      serviceSelect.focus({ preventScroll: true });
-    }
-  };
-
   const resizeObserver =
     typeof ResizeObserver === 'function'
       ? new ResizeObserver(() => {
@@ -516,7 +462,6 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
   stageGroup?.addEventListener('mouseleave', onStageLeave);
   stageGroup?.addEventListener('focusin', onStageEnter);
   stageGroup?.addEventListener('focusout', onStageLeave);
-  bridgeBtn?.addEventListener('click', onBridgeClick);
 
   measureStage();
   render(true, false);
@@ -525,7 +470,6 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
   return {
     dispose() {
       clearCycleTimer();
-      window.clearTimeout(cueTimer);
       dotAnim?.cancel();
       phraseAnim?.cancel();
       badgeAnim?.cancel();
@@ -540,7 +484,6 @@ export function initFleet({ reducedMotion = false, lenis = null } = {}) {
       stageGroup?.removeEventListener('mouseleave', onStageLeave);
       stageGroup?.removeEventListener('focusin', onStageEnter);
       stageGroup?.removeEventListener('focusout', onStageLeave);
-      bridgeBtn?.removeEventListener('click', onBridgeClick);
     },
   };
 }

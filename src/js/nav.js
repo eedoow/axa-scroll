@@ -1,8 +1,12 @@
 import { animate, stagger } from 'motion';
+import { evaluateOperationalStatus } from './company.js';
 
-const EASE_OUT = [0.23, 1, 0.32, 1];
+const EASE_OUT = [0.22, 1, 0.36, 1];
+const EASE_CURTAIN = [0.77, 0, 0.175, 1];
+const EASE_TAP = [0.2, 0, 0, 1];
 const DESKTOP_BREAKPOINT = 1024;
 const HEADER_OFFSET = 64;
+const STATUS_REFRESH_MS = 60_000;
 const INTERNAL_HASH_RE = /^#[A-Za-z][A-Za-z0-9_-]*$/;
 const SCROLL_BLOCK_KEYS = new Set([
   ' ',
@@ -31,7 +35,27 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
 
   const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
   const drawerLinks = Array.from(document.querySelectorAll('[data-drawer-link]'));
+  const linkTexts = drawer ? Array.from(drawer.querySelectorAll('.drawer-link-text')) : [];
+  const hairlines = drawer ? Array.from(drawer.querySelectorAll('.drawer-hairline')) : [];
+  const watermarkSvg = drawer?.querySelector('.drawer-watermark-svg') || null;
+  const drawerFooter = drawer?.querySelector('.drawer-footer') || null;
+  const drawerStatusEl = drawer?.querySelector('[data-drawer-status]') || null;
+  const drawerStatusTextEl = drawer?.querySelector('[data-drawer-status-text]') || null;
+  const isEn = document.documentElement.lang === 'en';
   const allSectionLinks = [...navLinks, ...drawerLinks];
+
+  const syncDrawerStatus = () => {
+    if (!drawerStatusEl || !drawerStatusTextEl) return;
+    const open = evaluateOperationalStatus();
+    drawerStatusEl.dataset.open = open ? 'true' : 'false';
+    drawerStatusTextEl.textContent = isEn
+      ? open
+        ? 'OPEN NOW'
+        : 'CLOSED NOW'
+      : open
+        ? 'APERTO ORA'
+        : 'CHIUSO ORA';
+  };
 
   // Resolve IT | EN links via Vite BASE_URL
   const baseUrl = resolveLocaleBase();
@@ -40,7 +64,7 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
     el.setAttribute('href', locale === 'en' ? `${baseUrl}en/` : baseUrl);
   });
 
-  // Collect tracked section IDs (5 nav sections + contact section so CTA area clears previous active state)
+  // Collect all 6 tracked section IDs (+ fallback guard for contacts section)
   const trackedIds = new Set();
   navLinks.forEach((link) => {
     const hash = link.getAttribute('href');
@@ -62,9 +86,49 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
   };
 
   let isDrawerOpen = false;
+  let isTapClosing = false;
   let savedScrollY = 0;
   let lastActiveId = null;
   let resizeTimer = 0;
+  let pendingTapTimer = 0;
+  let animGen = 0;
+  let activeAnims = [];
+  let statusInterval = 0;
+
+  const stopDrawerAnimations = () => {
+    window.clearTimeout(pendingTapTimer);
+    pendingTapTimer = 0;
+    for (const control of activeAnims) {
+      control?.stop?.();
+    }
+    activeAnims = [];
+  };
+
+  const resetDrawerStyles = () => {
+    if (!drawer) return;
+    drawer.style.clipPath = '';
+    drawer.style.pointerEvents = '';
+    drawerLinks.forEach((el) => {
+      el.style.opacity = '';
+      el.style.transform = '';
+      el.style.color = '';
+    });
+    linkTexts.forEach((el) => {
+      el.style.opacity = '';
+      el.style.transform = '';
+    });
+    hairlines.forEach((el) => {
+      el.style.transform = '';
+    });
+    if (watermarkSvg) {
+      watermarkSvg.style.opacity = '';
+      watermarkSvg.style.transform = '';
+    }
+    if (drawerFooter) {
+      drawerFooter.style.opacity = '';
+      drawerFooter.style.transform = '';
+    }
+  };
 
   const measure = () => {
     const scrollY = window.scrollY || window.pageYOffset || 0;
@@ -178,36 +242,104 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
   function setDrawerState(open, { restoreFocus = false } = {}) {
     if (!drawer || !menuToggle || isDrawerOpen === open) return;
     isDrawerOpen = open;
+    isTapClosing = false;
+    animGen += 1;
+    const gen = animGen;
+    stopDrawerAnimations();
 
     menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     const openLabel = menuToggle.dataset.labelOpen || 'Open menu';
     const closeLabel = menuToggle.dataset.labelClose || 'Close menu';
     menuToggle.setAttribute('aria-label', open ? closeLabel : openLabel);
 
-    drawer.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-
     if (open) {
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
       drawer.removeAttribute('inert');
+      drawer.style.pointerEvents = '';
       mainContent?.setAttribute('inert', '');
       siteFooter?.setAttribute('inert', '');
       applyScrollLock();
+      syncDrawerStatus();
 
-      const items = drawer.querySelectorAll('.drawer-item');
       if (reducedMotion) {
-        items.forEach((el) => {
-          el.style.opacity = '1';
-          el.style.transform = 'none';
-        });
-      } else if (items.length > 0) {
+        resetDrawerStyles();
+        drawer.style.clipPath = 'inset(0 0 0% 0)';
+        return;
+      }
+
+      drawerLinks.forEach((el) => {
+        el.style.opacity = '';
+        el.style.transform = '';
+        el.style.color = '';
+      });
+      drawer.style.clipPath = 'inset(0 0 100% 0)';
+      linkTexts.forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(105%)';
+      });
+      hairlines.forEach((el) => {
+        el.style.transform = 'scaleX(0)';
+      });
+      if (watermarkSvg) {
+        watermarkSvg.style.opacity = '0';
+        watermarkSvg.style.transform = 'scale(0.97)';
+      }
+      if (drawerFooter) {
+        drawerFooter.style.opacity = '0';
+        drawerFooter.style.transform = 'translateY(12px)';
+      }
+
+      activeAnims.push(
         animate(
-          items,
-          { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0px)'] },
-          { duration: 0.22, delay: stagger(0.03), ease: EASE_OUT }
+          drawer,
+          { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] },
+          { duration: 0.38, ease: EASE_CURTAIN }
+        )
+      );
+
+      if (linkTexts.length > 0) {
+        activeAnims.push(
+          animate(
+            linkTexts,
+            { transform: ['translateY(105%)', 'translateY(0%)'], opacity: [0, 1] },
+            { duration: 0.36, delay: stagger(0.045, { startDelay: 0.11 }), ease: EASE_OUT }
+          )
+        );
+      }
+
+      if (hairlines.length > 0) {
+        activeAnims.push(
+          animate(
+            hairlines,
+            { transform: ['scaleX(0)', 'scaleX(1)'] },
+            { duration: 0.34, delay: stagger(0.04, { startDelay: 0.12 }), ease: EASE_OUT }
+          )
+        );
+      }
+
+      if (watermarkSvg) {
+        activeAnims.push(
+          animate(
+            watermarkSvg,
+            { opacity: [0, 1], transform: ['scale(0.97)', 'scale(1)'] },
+            { duration: 0.42, delay: 0.22, ease: EASE_OUT }
+          )
+        );
+      }
+
+      if (drawerFooter) {
+        activeAnims.push(
+          animate(
+            drawerFooter,
+            { opacity: [0, 1], transform: ['translateY(12px)', 'translateY(0px)'] },
+            { duration: 0.32, delay: 0.24, ease: EASE_OUT }
+          )
         );
       }
     } else {
-      drawer.setAttribute('inert', '');
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.style.pointerEvents = 'none';
       mainContent?.removeAttribute('inert');
       siteFooter?.removeAttribute('inert');
       releaseScrollLock();
@@ -215,6 +347,29 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
       if (restoreFocus) {
         menuToggle.focus();
       }
+
+      if (reducedMotion) {
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('inert', '');
+        resetDrawerStyles();
+        return;
+      }
+
+      const closeAnim = animate(
+        drawer,
+        { clipPath: ['inset(0 0 0% 0)', 'inset(0 0 100% 0)'] },
+        { duration: 0.26, ease: EASE_CURTAIN }
+      );
+      activeAnims.push(closeAnim);
+
+      Promise.resolve(closeAnim.finished)
+        .then(() => {
+          if (gen !== animGen || isDrawerOpen) return;
+          drawer.classList.remove('is-open');
+          drawer.setAttribute('inert', '');
+          resetDrawerStyles();
+        })
+        .catch(() => {});
     }
   }
 
@@ -238,15 +393,18 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
     run();
   };
 
-  const scrollToTarget = (target, hash) => {
-    const run = () => {
+  const scrollToTarget = (target, hash, anchor = null) => {
+    const performScroll = () => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const targetTop = target.getBoundingClientRect().top + scrollY;
       if (!reducedMotion && lenis) {
         lenis.resize?.();
-        const scrollY = window.scrollY || window.pageYOffset || 0;
-        const targetTop = target.getBoundingClientRect().top + scrollY;
         lenis.scrollTo(targetTop, { offset: -HEADER_OFFSET });
       } else {
-        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        window.scrollTo({
+          top: Math.max(0, targetTop - HEADER_OFFSET),
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
       }
       if (window.location.hash !== hash) {
         history.replaceState(null, '', hash);
@@ -254,11 +412,35 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
     };
 
     if (isDrawerOpen) {
+      const isDrawerLink = Boolean(anchor && anchor.hasAttribute('data-drawer-link'));
+      if (isDrawerLink && !reducedMotion) {
+        if (isTapClosing) return;
+        isTapClosing = true;
+        const siblings = drawerLinks.filter((el) => el !== anchor);
+        if (siblings.length > 0) {
+          activeAnims.push(animate(siblings, { opacity: 0.28 }, { duration: 0.14, ease: EASE_TAP }));
+        }
+        activeAnims.push(
+          animate(
+            anchor,
+            { transform: 'translateX(8px)', color: '#6b1426' },
+            { duration: 0.14, ease: EASE_TAP }
+          )
+        );
+        pendingTapTimer = window.setTimeout(() => {
+          pendingTapTimer = 0;
+          setDrawerState(false, { restoreFocus: false });
+          window.requestAnimationFrame(performScroll);
+        }, 140);
+        return;
+      }
+
       setDrawerState(false, { restoreFocus: false });
-      window.requestAnimationFrame(run);
+      window.requestAnimationFrame(performScroll);
       return;
     }
-    run();
+
+    performScroll();
   };
 
   const onDocumentClick = (event) => {
@@ -278,7 +460,7 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
     if (!target) return;
 
     event.preventDefault();
-    scrollToTarget(target, hash);
+    scrollToTarget(target, hash, anchor);
   };
 
   const onToggleClick = () => {
@@ -316,6 +498,8 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
 
   measure();
   updateScroll();
+  syncDrawerStatus();
+  statusInterval = window.setInterval(syncDrawerStatus, STATUS_REFRESH_MS);
 
   return {
     measure,
@@ -323,7 +507,10 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
     isDrawerOpen: () => isDrawerOpen,
     closeDrawer: () => setDrawerState(false, { restoreFocus: false }),
     dispose() {
+      animGen += 1;
+      stopDrawerAnimations();
       window.clearTimeout(resizeTimer);
+      window.clearInterval(statusInterval);
       resizeObserver?.disconnect();
       if (isDrawerOpen) {
         isDrawerOpen = false;
@@ -331,6 +518,7 @@ export function initNavigation({ reducedMotion = false, lenis = null } = {}) {
         siteFooter?.removeAttribute('inert');
         releaseScrollLock();
       }
+      resetDrawerStyles();
       menuToggle?.removeEventListener('click', onToggleClick);
       document.removeEventListener('click', onDocumentClick);
       window.removeEventListener('resize', onResize);
