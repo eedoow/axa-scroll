@@ -1,0 +1,10 @@
+name = "axa-trasporti"
+compatibility_date = "2026-12-14"
+pages_build_output_dir = "dist"
+
+# Cloudflare Email Workers binding
+# Update destination_address once your domain email routing is active on Cloudflare,
+# and add TURNSTILE_SECRET_KEY as a Cloudflare Pages secret in production.
+[[send_email]]
+name = "QUOTE_MAILER"
+destination_address = "preventivi@axa-trasporti.com"

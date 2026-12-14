@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Pagina non trovata | AXA Trasporti S.R.L.</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#6B1426" />
+    <link rel="icon" type="image/webp" href="/assets/favicon-gc-bg-b.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --axa-bordeaux: #6b1426;
+        --axa-purple: #9e3b50;
+        --axa-cream: #f7e396;
+        --axa-alt: #faf8f8;
+        --axa-white: #ffffff;
+        --axa-ink: #1e1b1c;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--axa-alt);
+        color: var(--axa-ink);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        border-left: 3px solid var(--axa-bordeaux);
+      }
+
+      header {
+        height: 64px;
+        border-bottom: 1px solid rgba(30, 27, 28, 0.12);
+        background-color: var(--axa-white);
+        display: flex;
+        align-items: center;
+        padding: 0 1.5rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: var(--axa-bordeaux);
+        font-family: 'Montserrat', system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 0.9375rem;
+        letter-spacing: 0.06em;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 3rem 1.5rem;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 44rem;
+        margin: 0 auto;
+      }
+
+      .kicker {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--axa-bordeaux);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: 'Montserrat', system-ui, sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.125rem, 5vw, 3.25rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: var(--axa-bordeaux);
+      }
+
+      .copy-block {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(30, 27, 28, 0.14);
+      }
+
+      p {
+        margin: 0 0 0.875rem;
+        font-size: 1rem;
+        color: rgba(30, 27, 28, 0.86);
+      }
+
+      .copy-en {
+        color: rgba(30, 27, 28, 0.68);
+        font-size: 0.9375rem;
+      }
+
+      .actions {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        font-family: 'Montserrat', system-ui, sans-serif;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+      }
+
+      .btn-primary {
+        background-color: var(--axa-bordeaux);
+        color: var(--axa-cream);
+        border: 1px solid var(--axa-bordeaux);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--axa-purple);
+        border-color: var(--axa-purple);
+      }
+
+      .btn-secondary {
+        background-color: var(--axa-white);
+        color: var(--axa-ink);
+        border: 1px solid rgba(30, 27, 28, 0.28);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--axa-bordeaux);
+        color: var(--axa-bordeaux);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--axa-bordeaux);
+        outline-offset: 2px;
+      }
+
+      footer {
+        padding: 1.25rem 1.5rem;
+        border-top: 1px solid rgba(30, 27, 28, 0.12);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: rgba(30, 27, 28, 0.68);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand">
+        <img src="/assets/logo-bordeaux.webp" alt="AXA Trasporti S.R.L." width="40" height="40" />
+        <span>AXA TRASPORTI</span>
+      </a>
+    </header>
+
+    <main>
+      <div class="container">
+        <p class="kicker">Errore 404 · Page Not Found</p>
+        <h1>Pagina non trovata.</h1>
+
+        <div class="copy-block">
+          <p>
+            L’indirizzo richiesto non è disponibile o è stato spostato. Torna alla pagina principale di AXA Trasporti S.R.L.
+          </p>
+          <p class="copy-en" lang="en">
+            The requested route is unavailable or has been moved. Return to the main AXA Trasporti S.R.L. homepage.
+          </p>
+        </div>
+
+        <div class="actions">
+          <a href="/" class="btn-primary">Vai alla Home (IT)</a>
+          <a href="/en/" lang="en" class="btn-secondary">Go to Homepage (EN)</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>AXA Trasporti S.R.L. · Via Domenico Vandelli 46, Formigine (MO)</footer>
+  </body>
+</html>

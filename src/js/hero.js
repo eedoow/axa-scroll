@@ -179,6 +179,13 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
   let cueStartY = isMobile ? 20 : 24;
   let cueTravel = 0;
   let lastCueY = -1;
+  let lastAriaValue = -1;
+  let activePointerId = null;
+  let dragStartY = 0;
+  let dragStartProgress = 0;
+  let isDragging = false;
+  let suppressNextClick = false;
+  let suppressClickTimer = 0;
   let sourceImgW = isMobile ? 720 : 1280;
   let sourceImgH = isMobile ? 1280 : 720;
 
@@ -261,7 +268,9 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
     lastCueY = -1;
 
     syncCanvasResolution();
-    syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
+    if (!isDragging) {
+      syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
+    }
   }
 
   function setBeatVisibility(nextBeatIndex) {
@@ -386,7 +395,9 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
       drawFrameIndex(resolved);
     }
 
-    syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
+    if (!isDragging) {
+      syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
+    }
 
     if (currentFrame === targetFrame) {
       rafId = null;
@@ -404,10 +415,34 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
 
   function syncCuePosition(progress) {
     if (!scrollCue || prefersReducedMotion) return;
-    const y = cueStartY + clamp(progress, 0, 1) * cueTravel;
+    const clamped = clamp(progress, 0, 1);
+    const y = cueStartY + clamped * cueTravel;
     if (lastCueY < 0 || Math.abs(y - lastCueY) >= 0.25) {
       lastCueY = y;
       scrollCue.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+    }
+    const pct = Math.round(clamped * 100);
+    if (pct !== lastAriaValue) {
+      lastAriaValue = pct;
+      scrollCue.setAttribute('aria-valuenow', String(pct));
+    }
+  }
+
+  function scrubToProgress(progress) {
+    const clamped = clamp(progress, 0, 1);
+    const targetScrollY = Math.round(heroTop + clamped * heroScrollDistance);
+
+    if (lenis) {
+      lenis.scrollTo(targetScrollY, { immediate: true });
+    } else {
+      window.scrollTo({ top: targetScrollY, behavior: 'auto' });
+    }
+
+    targetFrame = clamped * (totalFrames - 1);
+    setBeatVisibility(resolveBeatIndex(clamped));
+    syncCuePosition(clamped);
+    if (isHeroInView) {
+      wakeLoop();
     }
   }
 
@@ -427,7 +462,93 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
     setBeatVisibility(nextBeatIndex);
   }
 
+  function onScrollCuePointerDown(event) {
+    if (disposed || prefersReducedMotion || !scrollCue) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    activePointerId = event.pointerId;
+    dragStartY = event.clientY;
+    dragStartProgress = clamp((scrollY - heroTop) / heroScrollDistance, 0, 1);
+    isDragging = false;
+    suppressNextClick = false;
+    window.clearTimeout(suppressClickTimer);
+
+    try {
+      scrollCue.setPointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore capture errors on synthetic pointers
+    }
+  }
+
+  function onScrollCuePointerMove(event) {
+    if (disposed || prefersReducedMotion || activePointerId === null) return;
+    if (event.pointerId !== activePointerId) return;
+
+    const dy = event.clientY - dragStartY;
+    if (!isDragging) {
+      if (Math.abs(dy) < 5) return;
+      isDragging = true;
+      scrollCue?.classList.add('is-dragging');
+    }
+
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+
+    const travel = Math.max(1, cueTravel);
+    scrubToProgress(dragStartProgress + dy / travel);
+  }
+
+  function finishScrollCueDrag(event) {
+    if (activePointerId === null || event.pointerId !== activePointerId) return;
+
+    try {
+      scrollCue?.releasePointerCapture?.(event.pointerId);
+    } catch {
+      // Ignore release errors when capture is inactive
+    }
+
+    const wasDragging = isDragging;
+    activePointerId = null;
+    isDragging = false;
+    scrollCue?.classList.remove('is-dragging');
+
+    if (wasDragging) {
+      suppressNextClick = true;
+      window.clearTimeout(suppressClickTimer);
+      suppressClickTimer = window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 120);
+    }
+  }
+
+  function onScrollCueKeydown(event) {
+    if (disposed || prefersReducedMotion) return;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const progress = clamp((scrollY - heroTop) / heroScrollDistance, 0, 1);
+
+    if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+      event.preventDefault();
+      scrubToProgress(progress + 0.12);
+    } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+      event.preventDefault();
+      scrubToProgress(progress - 0.12);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      scrubToProgress(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      scrubToProgress(1);
+    }
+  }
+
   function onScrollCueClick() {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      window.clearTimeout(suppressClickTimer);
+      return;
+    }
     if (disposed || prefersReducedMotion) return;
     const scrollY = window.scrollY || window.pageYOffset || 0;
     const progress = clamp((scrollY - heroTop) / heroScrollDistance, 0, 1);
@@ -703,10 +824,17 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
       rafId = null;
     }
     window.clearTimeout(resizeTimer);
+    window.clearTimeout(suppressClickTimer);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onResize);
     window.removeEventListener('pagehide', releaseFrames);
+    scrollCue?.removeEventListener('pointerdown', onScrollCuePointerDown);
+    scrollCue?.removeEventListener('pointermove', onScrollCuePointerMove);
+    scrollCue?.removeEventListener('pointerup', finishScrollCueDrag);
+    scrollCue?.removeEventListener('pointercancel', finishScrollCueDrag);
+    scrollCue?.removeEventListener('keydown', onScrollCueKeydown);
     scrollCue?.removeEventListener('click', onScrollCueClick);
+    scrollCue?.classList.remove('is-dragging');
     intersectionObserver?.disconnect();
     releaseFrames();
   }
@@ -723,6 +851,11 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
   currentFrame = targetFrame;
   syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
 
+  scrollCue?.addEventListener('pointerdown', onScrollCuePointerDown);
+  scrollCue?.addEventListener('pointermove', onScrollCuePointerMove);
+  scrollCue?.addEventListener('pointerup', finishScrollCueDrag);
+  scrollCue?.addEventListener('pointercancel', finishScrollCueDrag);
+  scrollCue?.addEventListener('keydown', onScrollCueKeydown);
   scrollCue?.addEventListener('click', onScrollCueClick);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });

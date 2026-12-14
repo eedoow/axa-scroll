@@ -1,69 +1,69 @@
 const GALLERY_ITEMS = [
   {
-    file: 'gruppo-sinistra.JPG',
+    file: 'gruppo-sinistra.webp',
     alt: {
       it: 'Flotta mezzi AXA Trasporti & Logistica schierata in piazzale',
       en: 'AXA Trasporti & Logistica fleet lined up in the yard',
     },
   },
   {
-    file: 'gruppo-destra.JPG',
+    file: 'gruppo-destra.webp',
     alt: {
       it: 'Veicoli commerciali della flotta AXA Trasporti in formazione',
       en: 'AXA Trasporti commercial fleet vehicles in formation',
     },
   },
   {
-    file: 'centinato-blu.JPG',
+    file: 'centinato-blu.webp',
     alt: {
       it: 'Furgone centinato della flotta AXA Trasporti',
       en: 'AXA Trasporti curtainsider van',
     },
   },
   {
-    file: 'lato-centinato.JPG',
+    file: 'lato-centinato.webp',
     alt: {
       it: 'Vista laterale di furgone centinato AXA Trasporti',
       en: 'Side view of AXA Trasporti curtainsider van',
     },
   },
   {
-    file: 'fiat.JPG',
+    file: 'fiat.webp',
     alt: {
       it: 'Furgone della flotta AXA Trasporti in sosta operativa',
       en: 'AXA Trasporti fleet van parked at operations base',
     },
   },
   {
-    file: 'lato-fiat.JPG',
+    file: 'lato-fiat.webp',
     alt: {
       it: 'Profilo laterale di furgone AXA Trasporti',
       en: 'Side profile of AXA Trasporti van',
     },
   },
   {
-    file: 'lato-benz.JPG',
+    file: 'lato-benz.webp',
     alt: {
       it: 'Vista laterale di veicolo commerciale AXA Trasporti',
       en: 'Side view of AXA Trasporti commercial van',
     },
   },
   {
-    file: 'renault.JPG',
+    file: 'renault.webp',
     alt: {
       it: 'Furgone operativo AXA Trasporti pronto per la partenza',
       en: 'AXA Trasporti operational van ready for dispatch',
     },
   },
   {
-    file: 'standard-pego.JPG',
+    file: 'standard-pego.webp',
     alt: {
       it: 'Furgone furgonato standard AXA Trasporti',
       en: 'AXA Trasporti standard box van',
     },
   },
   {
-    file: 'wolk.JPG',
+    file: 'wolk.webp',
     alt: {
       it: 'Mezzo della flotta AXA Trasporti sul campo',
       en: 'AXA Trasporti fleet vehicle in the field',

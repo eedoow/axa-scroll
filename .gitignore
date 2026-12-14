@@ -13,6 +13,8 @@ axa_desktop_full.mp4
 .env
 .env.*
 !.env.example
+.dev.vars
+.wrangler/
 
 # Logs & Debug
 *.log

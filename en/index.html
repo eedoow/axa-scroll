@@ -4,24 +4,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AXA Trasporti &amp; Logistica | Road Freight Transport &amp; Integrated Logistics</title>
+  <title>AXA Trasporti S.R.L. | Express Road Freight Italy &amp; Europe — Formigine (MO)</title>
   <meta name="description"
-    content="AXA Trasporti &amp; Logistica: road freight transport (FTL and LTL), integrated logistics, and freight distribution across Italy and Europe." />
+    content="AXA Trasporti S.R.L. in Formigine (MO), Emilia-Romagna: express road freight across Italy and Europe, 3.5t vans (standard, refrigerated, curtainsider) and dedicated 350 sqm warehouse." />
   <meta name="theme-color" content="#6B1426" />
-  <link rel="canonical" href="https://www.axatrasporti.example/en/" />
-  <link rel="alternate" hreflang="it" href="https://www.axatrasporti.example/" />
-  <link rel="alternate" hreflang="en" href="https://www.axatrasporti.example/en/" />
-  <link rel="alternate" hreflang="x-default" href="https://www.axatrasporti.example/" />
+  <link rel="canonical" href="https://axa-trasporti.com/en/" />
+  <link rel="alternate" hreflang="it" href="https://axa-trasporti.com/" />
+  <link rel="alternate" hreflang="en" href="https://axa-trasporti.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://axa-trasporti.com/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:site_name" content="AXA Trasporti &amp; Logistica" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:site_name" content="AXA Trasporti S.R.L." />
   <meta property="og:title"
-    content="AXA Trasporti &amp; Logistica | Road Freight Transport &amp; Integrated Logistics" />
+    content="AXA Trasporti S.R.L. | Express Road Freight Italy &amp; Europe — Formigine (MO)" />
   <meta property="og:description"
-    content="FTL and LTL road freight, secured cargo handling, and freight routes across Italy and Europe." />
-  <meta property="og:url" content="https://www.axatrasporti.example/en/" />
-  <meta property="og:image" content="https://www.axatrasporti.example/assets/logo-giallo-crema-bg-bordeaux.webp" />
+    content="Express road freight across Italy and Europe from Formigine (MO): 3.5t standard, refrigerated, and curtainsider vans, GPS tracking, and 350 sqm warehouse." />
+  <meta property="og:url" content="https://axa-trasporti.com/en/" />
+  <meta property="og:image" content="https://axa-trasporti.com/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AXA Trasporti S.R.L. — Express Road Freight Italy and Europe" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AXA Trasporti S.R.L. | Express Road Freight Italy &amp; Europe" />
+  <meta name="twitter:description"
+    content="Express road freight across Italy and Europe from Formigine (MO): 3.5t vans and dedicated 350 sqm warehouse." />
+  <meta name="twitter:image" content="https://axa-trasporti.com/assets/og-cover.png" />
+  <meta name="twitter:image:alt" content="AXA Trasporti S.R.L. — Express Road Freight Italy and Europe" />
 
   <link rel="icon" type="image/webp" href="/assets/favicon-gc-bg-b.webp" />
   <link rel="preload" as="image" href="/frames/desktop/frame_001.webp" media="(min-width: 768px)"
@@ -38,21 +49,62 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "Organization",
-            "name": "AXA Trasporti & Logistica",
-            "url": "https://www.axatrasporti.example/en/",
-            "logo": "https://www.axatrasporti.example/assets/logo-bordeaux.webp",
-            "description": "Road freight transport and integrated logistics across Italy and Europe.",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "contactType": "customer service",
-              "telephone": "+39-366-2576625",
-              "email": "axatrasporti@gmail.com",
-              "availableLanguage": ["Italian", "English"]
-            }
+            "@type": ["Organization", "LocalBusiness"],
+            "@id": "https://axa-trasporti.com/#organization",
+            "name": "AXA Trasporti S.R.L.",
+            "url": "https://axa-trasporti.com/en/",
+            "mainEntityOfPage": "https://axa-trasporti.com/en/",
+            "logo": "https://axa-trasporti.com/assets/logo-bordeaux.webp",
+            "image": "https://axa-trasporti.com/assets/og-cover.png",
+            "description": "Express road freight across Italy and Europe from Formigine (MO) with 3.5t vans and a dedicated 350 sqm warehouse.",
+            "taxID": "04186910362",
+            "vatID": "IT04186910362",
+            "telephone": "+39 366 2576625",
+            "email": "axatrasporti@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Via Domenico Vandelli 46",
+              "addressLocality": "Formigine",
+              "addressRegion": "MO",
+              "postalCode": "41043",
+              "addressCountry": "IT"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "08:00",
+                "closes": "20:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "08:00",
+                "closes": "12:00"
+              }
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "telephone": "+39 366 2576625",
+                "email": "axatrasporti@gmail.com",
+                "availableLanguage": ["Italian", "English"]
+              },
+              {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "telephone": "+39 333 4722220",
+                "email": "axatrasporti@gmail.com",
+                "availableLanguage": ["Italian", "English"]
+              }
+            ]
           },
           {
             "@type": "FAQPage",
+            "@id": "https://axa-trasporti.com/en/#faq",
+            "url": "https://axa-trasporti.com/en/#faq",
+            "mainEntityOfPage": "https://axa-trasporti.com/en/",
             "mainEntity": [
               {
                 "@type": "Question",
@@ -92,6 +144,7 @@
       }
     </script>
 
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="module" src="/src/js/main.js"></script>
 </head>
 
@@ -311,9 +364,9 @@
             </div>
           </div>
 
-          <!-- Beat 3 (0.64 - 0.96): Rural Road Cruise (Upper Sky Zone matching Beat 1 height) -->
+          <!-- Beat 3 (0.64 - 0.96): Rural Road Cruise (Upper Sky Zone) -->
           <div data-chapter="3" data-active="false"
-            class="hero-beat absolute inset-x-0 top-[35%] lg:left-12 lg:right-auto lg:max-w-xl" aria-hidden="true">
+            class="hero-beat absolute inset-x-0 top-[16%] lg:left-12 lg:right-auto lg:max-w-xl" aria-hidden="true">
             <div class="-translate-y-1/2 pl-6 pr-14 sm:pl-10 sm:pr-16 lg:px-0">
               <h2
                 class="font-display text-[clamp(1.625rem,3vw,2.5rem)] font-extrabold leading-[1.05] tracking-[0.025em] text-axa-bordeaux">
@@ -333,8 +386,13 @@
           </div>
         </div>
 
-        <!-- Right-Edge Docked Architectural Scroll Cue -->
-        <button type="button" id="scroll-cue" class="hero-scroll-cue" aria-label="Scroll to next section">
+        <!-- Right-Edge Vertical Scroll Track + Interactive Docked Scrubber -->
+        <div
+          class="hero-scroll-track pointer-events-none absolute bottom-5 right-[20px] top-5 z-[15] w-px bg-axa-ink/[0.12] md:bottom-6 md:right-[24px] md:top-6"
+          aria-hidden="true"></div>
+        <button type="button" id="scroll-cue" role="slider" aria-orientation="vertical" aria-valuemin="0"
+          aria-valuemax="100" aria-valuenow="0" class="hero-scroll-cue"
+          aria-label="Scroll or drag to scrub Hero sequence">
           <svg class="hero-scroll-cue__fillet hero-scroll-cue__fillet--top" width="12" height="13" viewBox="0 0 12 13"
             fill="none" aria-hidden="true">
             <path class="hero-scroll-cue__fillet-fill" d="M 0 13 L 0 12.5 A 12 12 0 0 0 12 0.5 L 12 13 Z" />
@@ -735,7 +793,7 @@
 
           <!-- Unified Bold Technical Editorial Manifesto -->
           <p data-company-body
-            class="font-sans text-[16px] font-normal leading-[2.05] text-axa-ink/[0.68] md:text-[22px] md:leading-[2.15]"
+            class="font-sans text-[19px] font-normal leading-[1.85] text-axa-ink/[0.68] md:text-[26px] md:leading-[1.95]"
             style="opacity: 0.45">
             Founded in
             <strong data-company-token class="company-highlight">2025</strong>
@@ -1023,7 +1081,7 @@
                 Request a quote
               </h3>
               <!-- Hidden Anti-Spam Honeypot -->
-              <div class="sr-only" aria-hidden="true">
+              <div class="pointer-events-none fixed -left-[9999px] top-0 h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
                 <label for="field-website">Website</label>
                 <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
@@ -1201,6 +1259,15 @@
                     </span>
                   </label>
                   <p id="field-gdpr-error" class="mt-1.5 min-h-[1rem] text-xs font-medium text-axa-cream"></p>
+                </div>
+
+                <div class="mt-5">
+                  <div
+                    class="cf-turnstile"
+                    data-sitekey="1x00000000000000000000AA"
+                    data-theme="dark"
+                    data-language="en"
+                  ></div>
                 </div>
 
                 <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

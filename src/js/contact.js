@@ -14,6 +14,8 @@ const COPY = {
     sending: 'Invio in corso...',
     submit: 'INVIA RICHIESTA PREVENTIVO',
     statusInvalid: 'Controlla i campi evidenziati prima di inviare.',
+    statusTurnstile: 'Completa la verifica di sicurezza prima di inviare.',
+    statusError: 'Invio non riuscito. Riprova tra qualche istante o contattaci telefonicamente.',
     statusSending: 'Invio richiesta preventivo in corso.',
     statusSent: 'Richiesta preventivo inviata con successo.',
     filledCount: (n) => (n === 1 ? '1 compilato' : `${n} compilati`),
@@ -27,6 +29,8 @@ const COPY = {
     sending: 'Sending...',
     submit: 'SEND QUOTE REQUEST',
     statusInvalid: 'Please check the highlighted fields before submitting.',
+    statusTurnstile: 'Please complete the security check before submitting.',
+    statusError: 'Submission failed. Please try again shortly or reach us by phone.',
     statusSending: 'Sending quote request.',
     statusSent: 'Quote request sent successfully.',
     filledCount: (n) => `${n} filled`,
@@ -334,6 +338,16 @@ export function initContact({ reducedMotion = false } = {}) {
       return;
     }
 
+    const turnstileInput = form.elements.namedItem('cf-turnstile-response');
+    const turnstileToken = sanitizeText(
+      turnstileInput?.value || window.turnstile?.getResponse?.() || '',
+      4096
+    );
+    if (!turnstileToken) {
+      if (formStatus) formStatus.textContent = copy.statusTurnstile;
+      return;
+    }
+
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = copy.sending;
@@ -342,6 +356,9 @@ export function initContact({ reducedMotion = false } = {}) {
 
     try {
       const sanitizedPayload = {
+        lang,
+        website: sanitizeText(honeypot?.value, 200),
+        'cf-turnstile-response': turnstileToken,
         name: sanitizeText(form.elements.namedItem('name')?.value, 120),
         email: sanitizeText(form.elements.namedItem('email')?.value, 160),
         phone: sanitizeText(form.elements.namedItem('phone')?.value, 32),
@@ -352,16 +369,45 @@ export function initContact({ reducedMotion = false } = {}) {
         weight: sanitizeText(form.elements.namedItem('weight')?.value, 16),
         pallets: sanitizeText(form.elements.namedItem('pallets')?.value, 16),
         dimensions: sanitizeText(form.elements.namedItem('dimensions')?.value, 80),
+        equip_tail_lift: Boolean(form.elements.namedItem('equip_tail_lift')?.checked),
+        equip_ztl: Boolean(form.elements.namedItem('equip_ztl')?.checked),
+        equip_declared_value: Boolean(form.elements.namedItem('equip_declared_value')?.checked),
+        equip_refrigerated: Boolean(form.elements.namedItem('equip_refrigerated')?.checked),
+        equip_fragile: Boolean(form.elements.namedItem('equip_fragile')?.checked),
+        gdpr: Boolean(form.elements.namedItem('gdpr')?.checked),
       };
-      void sanitizedPayload;
 
-      await new Promise((resolve) => window.setTimeout(resolve, 260));
+      const response = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sanitizedPayload),
+      });
+
+      let result = null;
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
+      }
+
+      if (!response.ok || !result?.ok) {
+        window.turnstile?.reset?.();
+        if (formStatus) {
+          formStatus.textContent = copy.statusError;
+        }
+        return;
+      }
+
       form.reset();
+      window.turnstile?.reset?.();
       validatedFields.forEach((field) => setFieldError(field, ''));
       updateAdvancedBadge();
       if (panelOpen) setAdvancedOpen(false, { focusField: false });
       if (formStatus) formStatus.textContent = copy.statusSent;
       showToast();
+    } catch {
+      window.turnstile?.reset?.();
+      if (formStatus) formStatus.textContent = copy.statusError;
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

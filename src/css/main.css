@@ -196,7 +196,10 @@
   border-radius: 12px 0 0 12px;
   background-color: var(--axa-alt);
   color: var(--axa-bordeaux);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   will-change: transform;
   transform: translate3d(0, 20px, 0);
   transition:
@@ -337,6 +340,22 @@
   .hero-scroll-cue:hover .hero-scroll-cue__fillet-stroke {
     stroke: transparent;
   }
+}
+
+.hero-scroll-cue.is-dragging {
+  cursor: grabbing;
+  background-color: var(--axa-bordeaux);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  color: var(--axa-white);
+}
+
+.hero-scroll-cue.is-dragging .hero-scroll-cue__fillet-fill {
+  fill: var(--axa-bordeaux);
+}
+
+.hero-scroll-cue.is-dragging .hero-scroll-cue__fillet-stroke {
+  stroke: transparent;
 }
 
 /* Minimalist industrial hairline scroll-down cue (used in #tempi / #transit) */
@@ -917,7 +936,8 @@
     transition: none !important;
   }
 
-  #scroll-cue {
+  #scroll-cue,
+  .hero-scroll-track {
     display: none !important;
   }
 
