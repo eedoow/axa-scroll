@@ -32,7 +32,6 @@ export const HERO_BEATS = [
 ];
 
 const BEAT_PROGRESSES = [0.0, 0.28, 0.38, 0.64, 0.72];
-const DARK_EDGE_RANGES = [];
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
@@ -105,16 +104,6 @@ function resolveBeatIndex(progress) {
   return -1;
 }
 
-function isEdgeDarkAtProgress(progress) {
-  for (let i = 0; i < DARK_EDGE_RANGES.length; i += 1) {
-    const [start, end] = DARK_EDGE_RANGES[i];
-    if (progress >= start && progress <= end) {
-      return true;
-    }
-  }
-  return false;
-}
-
 async function decodeImageFallback(blob, signal) {
   const objectUrl = URL.createObjectURL(blob);
   const img = new Image();
@@ -180,8 +169,6 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
 
   let isHeroInView = true;
   let canvasRevealed = false;
-  let cueHidden = false;
-  let cueLight = false;
   let currentBeatIndex = 0;
 
   let lastWindowWidth = window.innerWidth;
@@ -189,6 +176,9 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
   let heroScrollDistance = 1;
   let canvasW = 0;
   let canvasH = 0;
+  let cueStartY = isMobile ? 20 : 24;
+  let cueTravel = 0;
+  let lastCueY = -1;
   let sourceImgW = isMobile ? 720 : 1280;
   let sourceImgH = isMobile ? 1280 : 720;
 
@@ -264,7 +254,14 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
     canvasW = stageEl.clientWidth || window.innerWidth;
     canvasH = stageEl.clientHeight || window.innerHeight;
 
+    const cueHeight = isMobile ? 132 : 156;
+    const cueMargin = isMobile ? 20 : 24;
+    cueStartY = cueMargin;
+    cueTravel = Math.max(0, canvasH - cueHeight - cueMargin * 2);
+    lastCueY = -1;
+
     syncCanvasResolution();
+    syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
   }
 
   function setBeatVisibility(nextBeatIndex) {
@@ -389,6 +386,8 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
       drawFrameIndex(resolved);
     }
 
+    syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
+
     if (currentFrame === targetFrame) {
       rafId = null;
       lastTimestamp = 0;
@@ -403,25 +402,12 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
     rafId = window.requestAnimationFrame(tick);
   }
 
-  function syncScrollCue(progress) {
-    if (!scrollCue) return;
-    const shouldHide = prefersReducedMotion || (!cueHidden ? progress >= 0.88 : progress >= 0.85);
-    if (shouldHide !== cueHidden) {
-      cueHidden = shouldHide;
-      scrollCue.classList.toggle('is-hidden', shouldHide);
-      if (shouldHide) {
-        scrollCue.setAttribute('tabindex', '-1');
-        scrollCue.setAttribute('aria-hidden', 'true');
-      } else {
-        scrollCue.removeAttribute('tabindex');
-        scrollCue.removeAttribute('aria-hidden');
-      }
-    }
-
-    const shouldLight = isEdgeDarkAtProgress(progress);
-    if (shouldLight !== cueLight) {
-      cueLight = shouldLight;
-      scrollCue.classList.toggle('hero-scroll-cue--light', shouldLight);
+  function syncCuePosition(progress) {
+    if (!scrollCue || prefersReducedMotion) return;
+    const y = cueStartY + clamp(progress, 0, 1) * cueTravel;
+    if (lastCueY < 0 || Math.abs(y - lastCueY) >= 0.25) {
+      lastCueY = y;
+      scrollCue.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
     }
   }
 
@@ -433,7 +419,9 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
 
     targetFrame = progress * (totalFrames - 1);
 
-    syncScrollCue(progress);
+    if (lastCueY < 0) {
+      syncCuePosition(progress);
+    }
 
     const nextBeatIndex = prefersReducedMotion ? 0 : resolveBeatIndex(progress);
     setBeatVisibility(nextBeatIndex);
@@ -726,8 +714,6 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
   // Initialize beat state & geometry
   stageEl.dataset.activeBeat = '0';
   if (prefersReducedMotion && scrollCue) {
-    cueHidden = true;
-    scrollCue.classList.add('is-hidden');
     scrollCue.setAttribute('tabindex', '-1');
     scrollCue.setAttribute('aria-hidden', 'true');
   }
@@ -735,6 +721,7 @@ export function initHero({ reducedMotion = false, lenis = null } = {}) {
   measureGeometry();
   syncFromScroll();
   currentFrame = targetFrame;
+  syncCuePosition(totalFrames > 1 ? currentFrame / (totalFrames - 1) : 0);
 
   scrollCue?.addEventListener('click', onScrollCueClick);
   window.addEventListener('scroll', onScroll, { passive: true });

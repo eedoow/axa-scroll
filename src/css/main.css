@@ -10,6 +10,7 @@
     --axa-white: #ffffff;
     --axa-alt: #faf8f8;
     --axa-ink: #1e1b1c;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
     --header-height: 64px;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-drawer: cubic-bezier(0.16, 1, 0.3, 1);
@@ -140,13 +141,9 @@
   opacity: 1;
 }
 
-.hero-scrim-left,
-.hero-scrim-bottom {
+.hero-scrim-left {
   opacity: 0;
   transition: opacity 260ms var(--ease-out);
-}
-
-.hero-scrim-left {
   background: linear-gradient(
     90deg,
     rgba(30, 27, 28, 0.76) 0%,
@@ -155,20 +152,7 @@
   );
 }
 
-.hero-scrim-bottom {
-  background: linear-gradient(
-    0deg,
-    rgba(30, 27, 28, 0.8) 0%,
-    rgba(30, 27, 28, 0.44) 24%,
-    rgba(30, 27, 28, 0) 46%
-  );
-}
-
 .hero-stage[data-active-beat='0'] .hero-scrim-left {
-  opacity: 1;
-}
-
-.hero-stage[data-active-beat='2'] .hero-scrim-bottom {
   opacity: 1;
 }
 
@@ -185,72 +169,106 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* Right-edge vertical editorial scroll cue */
+/* Right-edge docked architectural scroll cue ("linguetta") with inverted outer fillets */
 .hero-scroll-cue {
   position: absolute;
-  right: 8px;
-  bottom: calc(28px + env(safe-area-inset-bottom));
+  top: 0;
+  right: 0;
   z-index: 20;
-  display: inline-flex;
+  box-sizing: border-box;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px 0;
-  border: none;
-  background: transparent;
+  justify-content: space-between;
+  width: 40px;
+  height: 132px;
+  padding: 14px 0 12px;
+  overflow: visible;
+  border-top: 1px solid rgba(30, 27, 28, 0.16);
+  border-bottom: 1px solid rgba(30, 27, 28, 0.16);
+  border-left: 3px solid var(--axa-bordeaux);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  background-color: var(--axa-alt);
   color: var(--axa-bordeaux);
   cursor: pointer;
+  will-change: transform;
+  transform: translate3d(0, 20px, 0);
   transition:
-    color 240ms ease,
-    opacity 260ms ease,
-    transform 260ms ease;
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
-@media (min-width: 768px) {
-  .hero-scroll-cue {
-    right: 28px;
-    bottom: 36px;
-  }
-}
-
-.hero-scroll-cue--light {
-  color: var(--axa-white);
+.hero-scroll-cue::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: -4px;
+  background: transparent;
 }
 
 .hero-scroll-cue:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--axa-bordeaux);
   outline-offset: 2px;
 }
 
-.hero-scroll-cue.is-hidden {
-  opacity: 0;
-  transform: translateY(8px);
+.hero-scroll-cue__fillet {
+  position: absolute;
+  right: 0;
+  width: 12px;
+  height: 13px;
   pointer-events: none;
 }
 
-.hero-scroll-cue-label {
+.hero-scroll-cue__fillet--top {
+  bottom: 100%;
+}
+
+.hero-scroll-cue__fillet--bottom {
+  top: 100%;
+  transform: scaleY(-1);
+}
+
+.hero-scroll-cue__fillet-fill {
+  fill: var(--axa-alt);
+  transition: fill 180ms ease;
+}
+
+.hero-scroll-cue__fillet-stroke {
+  stroke: rgba(30, 27, 28, 0.16);
+  transition: stroke 180ms ease;
+}
+
+.hero-scroll-cue__label {
   writing-mode: vertical-rl;
-  text-orientation: upright;
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 10px;
+  text-orientation: mixed;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  flex-shrink: 0;
   user-select: none;
 }
 
-@media (min-width: 768px) {
-  .hero-scroll-cue-label {
-    font-size: 11px;
-  }
+.hero-scroll-cue__track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 36px;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-@keyframes heroVerticalArrow {
+@keyframes heroTabArrow {
   0% {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
     opacity: 0.45;
   }
   50% {
@@ -258,15 +276,62 @@
     opacity: 1;
   }
   100% {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
     opacity: 0.45;
   }
 }
 
-.hero-scroll-cue-arrow {
+.hero-scroll-cue__arrow {
   display: block;
+  width: 14px;
+  height: 24px;
   flex-shrink: 0;
-  animation: heroVerticalArrow 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: heroTabArrow 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (min-width: 768px) {
+  .hero-scroll-cue {
+    width: 48px;
+    height: 156px;
+    padding: 16px 0 14px;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  .hero-scroll-cue::after {
+    display: none;
+  }
+
+  .hero-scroll-cue__label {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-scroll-cue__track {
+    width: 20px;
+    height: 44px;
+  }
+
+  .hero-scroll-cue__arrow {
+    width: 16px;
+    height: 28px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-scroll-cue:hover {
+    background-color: var(--axa-bordeaux);
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    color: var(--axa-white);
+  }
+
+  .hero-scroll-cue:hover .hero-scroll-cue__fillet-fill {
+    fill: var(--axa-bordeaux);
+  }
+
+  .hero-scroll-cue:hover .hero-scroll-cue__fillet-stroke {
+    stroke: transparent;
+  }
 }
 
 /* Minimalist industrial hairline scroll-down cue (used in #tempi / #transit) */
@@ -799,7 +864,6 @@
 
   .hero-beat,
   .hero-scrim-left,
-  .hero-scrim-bottom,
   .hero-scroll-cue {
     transition: none !important;
   }
@@ -808,10 +872,10 @@
     display: none !important;
   }
 
-  .hero-scroll-cue-arrow {
+  .hero-scroll-cue__arrow {
     animation: none !important;
     opacity: 1 !important;
-    transform: none !important;
+    transform: translateY(0) !important;
   }
 
   .scroll-cue-segment,
@@ -1219,91 +1283,18 @@
   transform: rotate(180deg);
 }
 
-.typo-token {
-  display: inline-block;
-  color: #111011;
-  line-height: 1;
-  vertical-align: baseline;
-  opacity: 0.25;
-  transform: translate3d(0, 8px, 0);
-}
-
-.typo-serif-2025,
-.typo-serif-place,
-.typo-serif-pillar,
-.typo-serif-coverage {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-variant-numeric: lining-nums;
-}
-
-.typo-serif-2025 {
-  font-size: 34px;
-  letter-spacing: -0.02em;
-}
-
-.typo-serif-place {
-  font-size: 26px;
-  letter-spacing: -0.01em;
-}
-
-.typo-serif-pillar {
-  font-size: 30px;
-  letter-spacing: -0.015em;
-}
-
-.typo-serif-coverage {
+.company-highlight {
   display: inline;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-style: normal;
+  color: #111011;
+  font-size: 0.92em;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   line-height: inherit;
-  font-size: 24px;
-  letter-spacing: -0.01em;
-}
-
-.typo-mono-area {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 500;
-  font-size: 26px;
-  letter-spacing: -0.03em;
-}
-
-.typo-mono-area .typo-unit {
-  font-size: 0.72em;
-  letter-spacing: -0.01em;
-}
-
-.typo-mono-tag {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 600;
-  font-size: 20px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-@media (min-width: 768px) {
-  .typo-serif-2025 {
-    font-size: 48px;
-  }
-
-  .typo-serif-place {
-    font-size: 37px;
-  }
-
-  .typo-serif-pillar {
-    font-size: 42px;
-  }
-
-  .typo-serif-coverage {
-    font-size: 33px;
-  }
-
-  .typo-mono-area {
-    font-size: 36px;
-  }
-
-  .typo-mono-tag {
-    font-size: 28px;
-  }
+  white-space: normal;
+  opacity: 0.25;
 }
 
 .company-status-marker {
@@ -1334,7 +1325,7 @@
   }
 
   [data-company-body],
-  .typo-token {
+  .company-highlight {
     opacity: 1 !important;
     transform: none !important;
   }
