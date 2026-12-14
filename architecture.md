@@ -6,9 +6,8 @@
   - `/en/` -> `en/index.html` (`<html lang="en">`, English mirror)
 - **Chunk Splitting:** `rollupOptions.output.manualChunks` isolates `three` into a dedicated `three-vendor` chunk so the core UI, Lenis, and Motion One choreography parse independently.
 - **Styling:** Tailwind CSS v3 (`tailwind.config.js`) + `src/css/main.css` + PostCSS (`postcss.config.js`).
-- **Smooth Scroll & Unified Loop (`src/js/main.js`):** `lenis` (`lerp: 0.085`, `smoothWheel: true`, `wheelMultiplier: 0.9`, `touchMultiplier: 1.15`) runs inside one unified `requestAnimationFrame` loop driving delta-time-independent WebGL damping, chapter choreography, scroll-cue dismissal, header progress/contrast, and post-Hero desktop CTA visibility.
-- **Animation:** Motion One (`motion`) for mobile drawer item stagger (`animate`, `stagger`).
-- **3D / Sequence Engine:** Three.js (`three`) WebGL fullscreen shader stage (`src/js/webgl-sequence.js`).
+- **Smooth Scroll & Orchestration (`src/js/main.js`):** Desktop-only `lenis` (`(pointer: fine)` and `!prefers-reduced-motion`, `lerp: 0.085`, `smoothWheel: true`) drives non-Hero scroll sections on desktop, while touch/coarse-pointer devices use 100% native OS scrolling with passive `scroll` -> one-shot `requestAnimationFrame` updates.
+- **Animation & Hero Engine:** Motion One (`motion`) for mobile drawer item stagger (`animate`, `stagger`); dedicated 2D `<canvas>` `ImageBitmap` sequence engine (`src/js/hero.js`) with static `<picture>` LCP underlay, composite isolation, beat-first + modulo-4 progressive loader, and self-sleeping 60/120Hz rAF lerp.
 
 ## 2. Directory Structure
 ```text
@@ -20,17 +19,17 @@
 ├── tailwind.config.js          # Brand color, font, and sharp radius tokens
 ├── postcss.config.js
 ├── public/
+│   ├── _headers                # Immutable Cache-Control headers for /frames/*
 │   ├── assets/                 # Brand logos/favicon, fleet renders (assets/fleet/*.webp), and gallery photos (assets/gallery/*.JPG)
 │   └── frames/
-│       ├── desktop/            # 149 16:9 WebP frames (frame_001.webp .. frame_149.webp)
-│       └── mobile/             # 149 9:16 JPEG frames (frame_001.jpg .. frame_149.jpg)
+│       ├── desktop/            # 72 16:9 WebP frames (frame_001.webp .. frame_072.webp)
+│       └── mobile/             # 72 9:16 WebP frames (frame_001.webp .. frame_072.webp)
 ├── src/
 │   ├── css/
-│   │   └── main.css            # Fixed/transparent header contrast, scroll cue, desktop CTA, scroll lock, 2-line morph
+│   │   └── main.css            # Hero stage containment/scrims/beats, fixed header contrast, scroll cue, section styles
 │   └── js/
-│       ├── main.js             # Unified Lenis + WebGL + chapter + transit rail + nav rAF orchestrator
-│       ├── webgl-sequence.js   # Dual mobile/desktop sequence engine, Frame 1 preload & sequential decoder
-│       ├── animations.js       # 3-beat scroll-synced chapter timeline & #scroll-cue dismissal
+│       ├── main.js             # Desktop-only Lenis + native scroll orchestrator for non-Hero modules
+│       ├── hero.js             # 2D Canvas Hero engine: beat-first + modulo-4 ImageBitmap loader, DPR cap, iOS resize guard, 60/120Hz lerp
 │       ├── transit-rail.js     # Scroll-Driven Transit Rail (#tempi / #transit) & step cue with cached layout reads
 │       ├── fleet.js            # Interactive Fleet & Payload selector (#flotta / #fleet) & quote-form bridge
 │       ├── company.js          # Operational Manifesto (#azienda / #company), SVG scroll scrub & Europe/Rome live hours
@@ -38,8 +37,6 @@
 │       ├── gallery.js          # 4:3 horizontal scroll-snap filmstrip (#galleria / #gallery) & 80vw/95vw lightbox modal
 │       ├── contact.js          # Solid-Bordeaux #contatti/#contacts quote form, ON/OFF switch, validation & sheet motion
 │       ├── nav.js              # Fixed 64px 5-link navbar, scroll-spy, Vite BASE_URL IT/EN switch, drawer & hash scroll
-│       ├── navigation.js       # Legacy header/drawer module (superseded by nav.js)
-│       ├── form.js             # Legacy quote module (superseded by contact.js)
 │       ├── van-3d-model.js     # Dev-only procedural 3.5t box van model + disposeGroup()
 │       └── preview-van.js      # Dev-only OrbitControls sandbox viewer for preview-van.html
 ├── docs/
@@ -49,25 +46,22 @@
 └── project.md                  # Project scope, frame pipeline & operational notes
 ```
 
-## 3. Dual Frame Pipeline & 3-Beat Choreography (`src/js/webgl-sequence.js` & `src/js/animations.js`)
-- **Dual Per-Source `FRAME_CONFIG`:**
-  - `desktop`: `frames/desktop/`, `frame_001.webp`–`frame_149.webp` (`padLength: 3`, `totalFrames: 149`, `?v=20261206-d1`).
-  - `mobile`: `frames/mobile/`, `frame_001.jpg`–`frame_149.jpg` (`padLength: 3`, `totalFrames: 149`, `?v=20261206-m1`), selected when `window.innerWidth < 768 || window.innerHeight > window.innerWidth` with safe automatic fallback to `desktop` if frame 1 fails.
-  - Orientation/resize changes crossing portrait/landscape cancel pending requests cleanly via a generation counter + `AbortController`, paint Frame 1 of the new source first, then resume strictly sequential loading starting from the active scroll frame.
-- **Frame 1 Priority & Strictly Sequential Loader:**
-  - Media-queried `<link rel="preload" as="image" fetchpriority="high">` in `index.html` and `en/index.html` preloads only Frame 1 for the active viewport (`mobile/frame_001.jpg?v=20261206-m1` or `desktop/frame_001.webp?v=20261206-d1`).
-  - Frame 1 decodes via `fetchPriority: 'high'` and renders immediately to `texA`; `requestIdleCallback` (`150ms` `setTimeout` fallback) yields before entering a single-in-flight (`concurrency = 1`) sequential loop across Frames 2–149.
-  - Stops cleanly after Frame 1 on `prefers-reduced-motion: reduce` or `navigator.connection?.saveData === true`.
-  - Fast scrolling prioritizes the current `targetIndex` in the single sequential slot while holding the nearest cached frame to avoid blank flashes.
-- **Mobile-First Stage & Directional Scrims:**
-  - `#story-track` (`380vh`) houses the sticky stage (`top-0 h-[100dvh]` mobile; `lg:top-[var(--header-height)] lg:h-[calc(100dvh-var(--header-height))]` desktop).
-  - Beat 1 (`0.00–0.22`, exit `0.18–0.24`):
-    - Mobile (`< 1024px`): Upper-middle bright warehouse facade (`top-[35%]`, inner `-translate-y-1/2 px-6`) above the doorway lintel with all dark WebGL scrims at `0.0` and light-surface polarity (`#6B1426` H1, `#1E1B1C` subtitle, `#6B1426`/`#F7E396` CTA hover `#9E3B50`).
-    - Desktop (`>= 1024px`): Lower-middle left concrete column (`lg:left-12 lg:max-w-[390px] xl:max-w-md`) over `uScrimLeft` (`~0.75` left `~48%`) with white H1/subtitle and `#F7E396`/`#1E1B1C` CTA.
-  - Industrial Scroll Cue (`#scroll-cue`): `36px` `1px` vertical track + sliding `#F7E396` segment (`1.8s cubic-bezier(0.16, 1, 0.3, 1)`) + `SCORRI`/`SCROLL`; bottom-center on mobile, bottom-right on desktop; fades permanently when `progress > 0.02`.
-  - Beat 2 (`0.28–0.56`): Centered left-aligned inside white cargo wall; all dark scrims (`uScrim`, `uScrimLeft`, `uScrimTop`, `uScrimBottom`) animated to `0.0`; `#6B1426` H2 + `#1E1B1C` spec line.
-  - Beat 3 (`0.64–0.95`): Lower-third/lower-left foreground (`bottom-10`) over `uScrimBottom` (`~0.80` lower `~42%` mobile; `~0.78` lower `~36%` desktop), keeping the truck silhouette unobstructed; soft S-curved bottom dissolve (`0.88–0.99`) confined to the lower `40%` (`vUv.y >= 0.60`) into `#FAF8F8` (`#tempi` / `#transit`) with exact sRGB-to-linear matching and no top seam border.
-- **Reduced Motion:** Collapses `#story-track` to `100dvh`, disables Lenis and `#scroll-cue`, freezes frame 1 with Beat 1 scrim, and displays Beat 1 statically.
+## 3. 2D Canvas Hero Engine & Beat-First + Modulo-4 Loader (`src/js/hero.js`)
+- **Single-Source Frame Config (`HERO_FRAME_SETS`) & Media-Scoped Preload:**
+  - `desktop`: `72` 16:9 `.webp` frames (`frames/desktop/frame_001.webp`–`frame_072.webp`), preloaded via `<link rel="preload" media="(min-width: 768px)" fetchpriority="high">` with zero query-string mismatch.
+  - `mobile` (`< 768px`): `72` 9:16 `.webp` frames (`frames/mobile/frame_001.webp`–`frame_072.webp`), preloaded via `<link rel="preload" media="(max-width: 767px)" fetchpriority="high">`.
+  - Immutable frame caching configured in `public/_headers` (`/frames/*` `Cache-Control: public, max-age=31536000, immutable`).
+- **Static LCP Underlay & Composite Isolation:**
+  - `.hero-stage` applies `contain: layout style paint;` around a static `<picture>` + `<img>` underlay (`frame_001.webp`, `fetchpriority="high"`, `decoding="sync"`) beneath `<canvas id="hero-canvas">`. Once `frames[0]` draws to `<canvas>`, `.hero-canvas.is-ready` reveals the canvas and `.hero-underlay.is-hidden` sets `opacity: 0; visibility: hidden;` without DOM removal.
+- **Beat-First + Modulo-4 `createImageBitmap` Pipeline & Mobile RAM Cap:**
+  - `buildLoadOrder()` deduplicates indices `0 .. totalFrames - 1` into `urgentQueue` (Tier 0 LCP `0`, Tier 1 beat anchors + final frame, Tier 2 Pass A `i % 4 === 0`) and `backgroundQueue` (Pass B `i % 4 === 2`, Pass C `i % 4 === 1`, Pass D `i % 4 === 3`).
+  - `urgentQueue` runs after `0` via a fixed concurrency pool (`4` mobile / `6` desktop); `backgroundQueue` slices (`4`–`6` items) run inside `requestIdleCallback(..., { timeout: 1500 })` (`setTimeout(..., 120)` fallback).
+  - Off-main-thread `fetch()` + `res.blob()` + `createImageBitmap()` decoding (`img.decode()` fallback only when unavailable); on mobile (`< 768px`), caps `resizeWidth` to `Math.min(Math.round(window.innerWidth * 1.5), 640)` (`resizeQuality: 'medium'`, plain `createImageBitmap` fallback) to protect iOS Safari RAM while deriving cover geometry from the decoded `bitmap.width`/`bitmap.height`. `releaseFrames()` aborts in-flight fetches and calls `bitmap.close()` across breakpoint switches and `pagehide`.
+- **Editorial Hero Beat Layout, Right-Edge Vertical Scroll Cue & 60/120Hz Canvas:**
+  - `2d` context (`{ alpha: false, desynchronized: true }`) with hard DPR cap (`1` mobile, `min(dpr, 1.5)` desktop), cached `coverRect` and hero bounds, `150ms`-debounced resize ignoring mobile height-only URL bar shifts (`window.innerWidth === lastWindowWidth`), dirty-flag `drawImage`, delta-time normalized lerp (`1 - Math.pow(1 - 0.16, dt / 16.667)`), nearest-loaded index lookup, self-sleeping rAF when `currentFrame === targetFrame`, and `IntersectionObserver` (`rootMargin: '100px 0px'`) viewport pause.
+  - Beats (`0.00–0.23`, `0.28–0.56`, `0.64–0.96`) preserve balanced editorial positions (`top-[35%]` `#6B1426`/`#1E1B1C` mobile/tablet, bottom-left over `.hero-scrim-left` `>= 1024px` desktop on Beat 1; centered `#6B1426`/`#1E1B1C` Beat 2; lower-left over `.hero-scrim-bottom` Beat 3) with `pr-14`/`pr-16` mobile clearance.
+  - `.hero-scroll-cue` (right-edge borderless vertical `"SCORRI"` / `"SCROLL"` label + `14×42px` animated Bordeaux `#6B1426` arrow with static `DARK_EDGE_RANGES` `.hero-scroll-cue--light` hook) remains visible until `progress >= 0.88` (restoring `< 0.85`) and advances to the next beat or `#tempi`/`#transit` on click/tap.
+- **Reduced Motion:** Collapses `#story-track` to `100dvh`, disables Lenis and `#scroll-cue`, loads only `frame_001.webp`, and displays Beat 1 statically.
 
 ## 4. Scroll-Driven Transit Rail (`#tempi` / `#transit` & `src/js/transit-rail.js`)
 - **Placement & Surface:** Inserted immediately after `#story-track` and before `#faq` on `#FAF8F8` (`bg-axa-alt`) with `1px` structural hairlines (`rgba(30, 27, 28, 0.12)`) between rows and no top seam border.
@@ -133,3 +127,5 @@
 - **5-Link Navbar, Clean Mobile Drawer, `src/js/nav.js` & `#tempi`/`#transit` Scroll Cue (`index.html`, `en/index.html`, `src/css/main.css`, `src/js/main.js`, `src/js/nav.js`, `src/js/transit-rail.js`):** Rebuilt fixed `64px` `#FFFFFF` header with 5 section links, Vite `BASE_URL` `IT | EN` switch, always-visible `"RICHIEDI PREVENTIVO"` / `"GET A QUOTE"` CTA, cached rAF scroll-spy (`aria-current="true"` + `2px` `scaleX`), borderless `44×44px` `#1E1B1C` 2-bar menu toggle, prefix-free mobile drawer with `mt-auto` locale/phone/CTA footer, drawer-aware `lenis.scrollTo(target, { offset: -64 })` + `history.replaceState` (`scroll-margin-top: 72px`), and replaced `#tempi`/`#transit`'s bottom `[data-bridge="fleet"]` link + divider with a restrained `SCORRI/FASE` (`SCROLL/STEP`) `1–4 / 4` readout + `1px` `scaleX` progress bar.
 - **Desktop-Only `SCORRI/SCROLL · 1 / 4` Indicator Placement (`index.html`, `en/index.html`):** Removed the stray duplicate `[data-rail-step-label]` / `[data-rail-step-progress]` block from `#faq` so the `SCORRI/SCROLL · 1 / 4` indicator renders strictly inside `#tempi` / `#transit`'s `.transit-desktop-rail` (`hidden lg:block`, desktop only).
 - **Vertical Desktop Scroll Cue in `#tempi` / `#transit` (`index.html`, `en/index.html`, `src/css/main.css`, `src/js/transit-rail.js`):** Replaced the `FASE/STEP · x / 4` counter and horizontal progress bar with a desktop-only (`hidden lg:flex`) vertical animated hairline + downward chevron cue (`CONTINUA A SCORRERE` / `KEEP SCROLLING`, `.transit-scroll-label`, `.transit-scroll-chevron`, disabled under `prefers-reduced-motion`) anchored to the left of `"Tempi di consegna"` / `"Transit Times"`.
+- **2D Canvas Hero Refactor, Desktop-Only Lenis & Immutable Frame Caching (`src/js/hero.js`, `src/js/main.js`, `src/css/main.css`, `index.html`, `en/index.html`, `public/_headers`):** Replaced the Three.js WebGL hero sequence (`webgl-sequence.js`, `animations.js`) with a zero-allocation 2D `<canvas>` `ImageBitmap` engine (`72` `.webp` frames desktop & mobile, beat-first + modulo-4 progressive loader, `1` / `1.5` DPR caps, iOS height-only resize guard, self-sleeping 60/120Hz lerp, `IntersectionObserver` pause), static `<picture>` LCP underlay + media-scoped preloads, desktop-only Lenis (`(pointer: fine)`), and `public/_headers` immutable `/frames/*` caching to eliminate boot lag and reduce RAM usage.
+- **Editorial Hero Restore & Right-Edge Vertical Scroll Cue (`index.html`, `en/index.html`, `src/css/main.css`, `src/js/hero.js`):** Restored balanced Hero beat positioning and frame-matched color contrast (removed the mobile bottom-docking flex spacer and heavy black gradient curtain), replaced the bottom button cue with a transparent right-edge vertical `"SCORRI"` / `"SCROLL"` + animated Bordeaux (`#6B1426`) arrow (`DARK_EDGE_RANGES` light modifier, `progress >= 0.88` fade-out, click-to-advance), and preserved the mobile `createImageBitmap` `resizeWidth` RAM cap and beat-first + modulo-4 loader.

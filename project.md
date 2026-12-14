@@ -1,17 +1,18 @@
 # Project Overview — AXA Trasporti & Logistica
 
 ## Purpose
-Bilingual (Italian root `/`, English `/en/`) scroll-driven website for **AXA Trasporti & Logistica**, built with **Three.js (WebGL)**, **Lenis**, **Motion One**, and **Tailwind CSS v3** on **Vite**.
+Bilingual (Italian root `/`, English `/en/`) scroll-driven website for **AXA Trasporti & Logistica**, built with a 2D `<canvas>` `ImageBitmap` Hero engine, desktop-only **Lenis**, **Motion One**, and **Tailwind CSS v3** on **Vite**.
 
 ## Key Deliverables
-1. **Dual 9:16 / 16:9 WebGL Sequence Engine (`src/js/main.js`, `src/js/webgl-sequence.js`)**
-   - `380vh` sticky WebGL stage driven by Lenis + exponential damping in one unified `requestAnimationFrame` loop.
-   - Dual disk-verified `FRAME_CONFIG` (`desktop`: `149` 16:9 `.webp` frames in `public/frames/desktop/`; `mobile`: `149` 9:16 `.jpg` frames in `public/frames/mobile/` with automatic fallback to `desktop` if unavailable).
-   - Media-queried Frame 1 preload + idle-yielded sequential (`concurrency = 1`) loading with Data Saver / reduced-motion guards, dynamic scrub priority, crisp `Math.round(exactFrame)` sampling, and clean portrait/landscape swap on resize/orientation change.
-2. **Mobile-First 3-Beat Choreography (`src/js/animations.js`)**
-   - Beat 1 (`0.00–0.22`): Upper-middle facade mobile (`top-[35%]` above bay doorway, `0.0` dark scrims, `#6B1426`/`#1E1B1C` polarity) / left concrete wall desktop over `uScrimLeft` (`0.75`), plus `1px` hairline `#scroll-cue` (`SCORRI` / `SCROLL`) fading out at `progress > 0.02`.
-   - Beat 2 (`0.28–0.56`): White cargo wall editorial canvas (`0.0` dark scrims, `#6B1426` H2 + `#1E1B1C` spec line).
-   - Beat 3 (`0.64–0.95`, dissolve `0.92–0.98`): Lower-third/lower-left foreground over `uScrimBottom` (`0.80` mobile / `0.78` desktop), keeping the cruising truck profile clear above the copy.
+1. **2D Canvas Hero Engine & Beat-First + Modulo-4 Loader (`src/js/hero.js`, `src/js/main.js`, `public/_headers`)**
+   - `380vh` sticky `<canvas>` stage (`.hero-stage` with `contain: layout style paint;`) over a static `<picture>`/`<img>` `frame_001.webp` LCP underlay hidden via class toggle once `frames[0]` draws.
+   - Single-source `HERO_FRAME_SETS` (`desktop`: `72` 16:9 `.webp` frames in `public/frames/desktop/`; `mobile` `< 768px`: `72` 9:16 `.webp` frames in `public/frames/mobile/`) matching `<link rel="preload" media="(min-width: 768px)|(max-width: 767px)">` character-for-character and cached immutably via `public/_headers`.
+   - Beat-first + modulo-4 progressive `fetch()` -> `blob()` -> `createImageBitmap()` loader (`4`/`6` worker concurrency for `urgentQueue`, `requestIdleCallback` slices for `backgroundQueue`), mobile `resizeWidth` RAM cap (`<= 640px`), `releaseFrames()` (`bitmap.close()`) on breakpoint swap/`pagehide`, DPR caps (`1` mobile, `1.5` desktop), iOS height-only resize guard, 60/120Hz delta-time lerp with nearest-frame lookup, self-sleeping rAF, `IntersectionObserver` viewport pause, and desktop-only Lenis (`(pointer: fine)` + `!prefers-reduced-motion`).
+2. **Editorial 3-Beat Choreography & Right-Edge Vertical Scroll Cue (`src/js/hero.js`, `src/css/main.css`)**
+   - Beat 1 (`0.00–0.23`): Upper-middle facade mobile/tablet (`top-[35%]`, `#6B1426`/`#1E1B1C`, `pr-14`) / bottom-left desktop (`>= 1024px`, `#FFFFFF` over `.hero-scrim-left`).
+   - Beat 2 (`0.28–0.56`): White cargo wall editorial canvas (`#6B1426` H2 + `#1E1B1C` subtitle, zero dark scrims).
+   - Beat 3 (`0.64–0.96`): Lower-third/lower-left foreground (`#FFFFFF` over `.hero-scrim-bottom`).
+   - Borderless right-edge vertical `"SCORRI"` / `"SCROLL"` cue + `14×42px` animated Bordeaux (`#6B1426`) arrow (`DARK_EDGE_RANGES` `.hero-scroll-cue--light` hook), visible until `progress >= 0.88` with click/tap advance to the next beat or `#tempi`/`#transit`.
 3. **Scroll-Driven Transit Rail (`#tempi` / `#transit`, `src/js/transit-rail.js`)**
    - Placed between `#story-track` and `#flotta` / `#fleet` on `#FAF8F8` (`bg-axa-alt`) with `1px` hairlines (`rgba(30, 27, 28, 0.12)`), covering the four operational tiers (`A/A`, `12–24H`, `48H`, `350 MQ`); bottom `[data-bridge="fleet"]` link and its divider removed.
    - Mobile (`< 1024px`): Non-sticky vertical flow with GPU `scaleY` Bordeaux gutter hairline activating four `6px` square nodes.

@@ -1,7 +1,6 @@
 import '../css/main.css';
 import Lenis from 'lenis';
-import { initWebGLSequence } from './webgl-sequence.js';
-import { initChapters } from './animations.js';
+import { initHero } from './hero.js';
 import { initTransitRail } from './transit-rail.js';
 import { initFleet } from './fleet.js';
 import { initCompany } from './company.js';
@@ -12,24 +11,19 @@ import { initContact } from './contact.js';
 
 function bootstrap() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const storyTrack = document.getElementById('story-track');
-  const siteHeader = document.getElementById('site-header');
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-  const lenis = reducedMotion
-    ? null
-    : new Lenis({
-        lerp: 0.085,
-        smoothWheel: true,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1.15,
-      });
+  const lenis =
+    hasFinePointer && !reducedMotion
+      ? new Lenis({
+          lerp: 0.085,
+          smoothWheel: true,
+          wheelMultiplier: 0.9,
+          touchMultiplier: 1.15,
+        })
+      : null;
 
-  const webgl = initWebGLSequence({
-    canvasSelector: '#hero-canvas',
-    reducedMotion,
-  });
-
-  const chapters = initChapters({ reducedMotion });
+  const hero = initHero({ reducedMotion, lenis });
   const transitRail = initTransitRail({ reducedMotion, lenis });
   const fleet = initFleet({ reducedMotion, lenis });
   const company = initCompany({ reducedMotion });
@@ -39,47 +33,42 @@ function bootstrap() {
   const contact = initContact({ reducedMotion });
 
   let rafId = 0;
-  let lastTime = performance.now();
+  let scrollRafId = 0;
+  let lastUpdatedScrollY = -1;
 
-  const computeStoryProgress = (scrollY) => {
-    if (!storyTrack) return 0;
-    const rect = storyTrack.getBoundingClientRect();
-    const headerOffset = siteHeader?.offsetHeight || 64;
-    const stageHeight = window.innerHeight - headerOffset;
-    const scrollable = storyTrack.offsetHeight - stageHeight;
-    if (scrollable <= 1) {
-      return scrollY > window.innerHeight * 0.24 ? 0.5 : 0;
-    }
-    return Math.min(Math.max((headerOffset - rect.top) / scrollable, 0), 1);
+  const syncScrollSections = () => {
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (scrollY === lastUpdatedScrollY) return;
+    lastUpdatedScrollY = scrollY;
+
+    transitRail.update(scrollY);
+    company.update(scrollY);
+    contact.update(scrollY);
+    nav.updateScroll({ scrollY });
   };
 
-  const tick = (now) => {
-    const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.1);
-    lastTime = now;
+  syncScrollSections();
 
-    if (!nav.isDrawerOpen() && !gallery.isLightboxOpen()) {
-      if (lenis) {
+  const onNativeScroll = () => {
+    if (scrollRafId || nav.isDrawerOpen() || gallery.isLightboxOpen()) return;
+    scrollRafId = window.requestAnimationFrame(() => {
+      scrollRafId = 0;
+      syncScrollSections();
+    });
+  };
+
+  if (lenis) {
+    const tick = (now) => {
+      if (!nav.isDrawerOpen() && !gallery.isLightboxOpen()) {
         lenis.raf(now);
+        syncScrollSections();
       }
-
-      // Batch DOM reads before DOM writes
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const rawStoryProgress = computeStoryProgress(scrollY);
-
-      webgl.update(rawStoryProgress, dt);
-      const syncedProgress = reducedMotion ? 0 : webgl.getProgress();
-
-      chapters.update(syncedProgress);
-      transitRail.update(scrollY);
-      company.update(scrollY);
-      contact.update(scrollY);
-      nav.updateScroll({ scrollY });
-    }
-
+      rafId = window.requestAnimationFrame(tick);
+    };
     rafId = window.requestAnimationFrame(tick);
-  };
-
-  rafId = window.requestAnimationFrame(tick);
+  } else {
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
+  }
 
   window.addEventListener(
     'pagehide',
@@ -88,8 +77,12 @@ function bootstrap() {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
       }
+      if (scrollRafId) {
+        window.cancelAnimationFrame(scrollRafId);
+        scrollRafId = 0;
+      }
+      window.removeEventListener('scroll', onNativeScroll);
       lenis?.destroy();
-      chapters.dispose();
       transitRail.dispose();
       fleet.dispose();
       company.dispose();
@@ -97,7 +90,7 @@ function bootstrap() {
       gallery.dispose();
       contact.dispose();
       nav.dispose();
-      webgl.dispose();
+      hero.dispose();
     },
     { once: true }
   );

@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --bypass-lock",
     "build": "vite build",
     "preview": "vite preview",
     "lint:taste": "node scripts/lint-taste.mjs"

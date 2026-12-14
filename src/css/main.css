@@ -116,7 +116,160 @@
   transform: scale(0.97);
 }
 
-/* Minimalist industrial hairline scroll-down cue */
+/* Hero Stage: Composite isolation, static LCP underlay, GPU beat & scrim transitions */
+.hero-stage {
+  contain: layout style paint;
+  height: calc(100dvh - var(--header-height));
+  height: calc(100svh - var(--header-height));
+}
+
+.hero-underlay {
+  z-index: 0;
+}
+
+.hero-underlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-canvas {
+  opacity: 0;
+}
+
+.hero-canvas.is-ready {
+  opacity: 1;
+}
+
+.hero-scrim-left,
+.hero-scrim-bottom {
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.hero-scrim-left {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 27, 28, 0.76) 0%,
+    rgba(30, 27, 28, 0.48) 34%,
+    rgba(30, 27, 28, 0) 56%
+  );
+}
+
+.hero-scrim-bottom {
+  background: linear-gradient(
+    0deg,
+    rgba(30, 27, 28, 0.8) 0%,
+    rgba(30, 27, 28, 0.44) 24%,
+    rgba(30, 27, 28, 0) 46%
+  );
+}
+
+.hero-stage[data-active-beat='0'] .hero-scrim-left {
+  opacity: 1;
+}
+
+.hero-stage[data-active-beat='2'] .hero-scrim-bottom {
+  opacity: 1;
+}
+
+.hero-beat {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+
+.hero-beat[data-active='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Right-edge vertical editorial scroll cue */
+.hero-scroll-cue {
+  position: absolute;
+  right: 8px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: var(--axa-bordeaux);
+  cursor: pointer;
+  transition:
+    color 240ms ease,
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+@media (min-width: 768px) {
+  .hero-scroll-cue {
+    right: 28px;
+    bottom: 36px;
+  }
+}
+
+.hero-scroll-cue--light {
+  color: var(--axa-white);
+}
+
+.hero-scroll-cue:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.hero-scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.hero-scroll-cue-label {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .hero-scroll-cue-label {
+    font-size: 11px;
+  }
+}
+
+@keyframes heroVerticalArrow {
+  0% {
+    transform: translateY(-3px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.45;
+  }
+}
+
+.hero-scroll-cue-arrow {
+  display: block;
+  flex-shrink: 0;
+  animation: heroVerticalArrow 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Minimalist industrial hairline scroll-down cue (used in #tempi / #transit) */
 @keyframes scrollHairlineSlide {
   0% {
     transform: translateY(-100%);
@@ -136,10 +289,6 @@
 
 .scroll-cue-segment {
   animation: scrollHairlineSlide 1.8s var(--ease-drawer) infinite;
-}
-
-.scroll-cue {
-  transition: opacity 220ms var(--ease-out);
 }
 
 @keyframes transitChevronNudge {
@@ -648,8 +797,21 @@
     display: none !important;
   }
 
+  .hero-beat,
+  .hero-scrim-left,
+  .hero-scrim-bottom,
+  .hero-scroll-cue {
+    transition: none !important;
+  }
+
   #scroll-cue {
     display: none !important;
+  }
+
+  .hero-scroll-cue-arrow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .scroll-cue-segment,

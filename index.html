@@ -35,15 +35,15 @@
     <link
       rel="preload"
       as="image"
-      href="/frames/mobile/frame_001.jpg?v=20261206-m1"
-      media="(max-width: 767px), (orientation: portrait)"
+      href="/frames/desktop/frame_001.webp"
+      media="(min-width: 768px)"
       fetchpriority="high"
     />
     <link
       rel="preload"
       as="image"
-      href="/frames/desktop/frame_001.webp?v=20261206-d1"
-      media="(min-width: 768px) and (orientation: landscape)"
+      href="/frames/mobile/frame_001.webp"
+      media="(max-width: 767px)"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -326,18 +326,37 @@
     </div>
 
     <main id="main-content" class="pt-[var(--header-height)]">
-      <!-- Scroll-Scrubbed WebGL Story Track -->
+      <!-- Scroll-Scrubbed Canvas Story Track -->
       <section id="story-track" class="relative h-[380vh] bg-axa-ink" aria-label="Presentazione AXA Trasporti">
-        <div class="sticky top-[var(--header-height)] h-[calc(100dvh-var(--header-height))] w-full overflow-hidden bg-axa-ink">
-          <canvas id="hero-canvas" class="block h-full w-full" aria-hidden="true"></canvas>
+        <div
+          class="hero-stage sticky top-[var(--header-height)] w-full overflow-hidden bg-axa-ink"
+          data-active-beat="0"
+        >
+          <picture id="hero-underlay" class="hero-underlay pointer-events-none absolute inset-0 block h-full w-full">
+            <source media="(max-width: 767px)" srcset="/frames/mobile/frame_001.webp" width="720" height="1280" />
+            <img
+              src="/frames/desktop/frame_001.webp"
+              fetchpriority="high"
+              loading="eager"
+              decoding="sync"
+              width="1280"
+              height="720"
+              alt="Furgone AXA Trasporti alla banchina di carico"
+              class="h-full w-full object-cover object-center"
+            />
+          </picture>
+          <canvas id="hero-canvas" class="hero-canvas relative z-[1] block h-full w-full" aria-hidden="true"></canvas>
+          <div class="hero-scrim-left pointer-events-none absolute inset-0 z-[2] hidden lg:block" aria-hidden="true"></div>
+          <div class="hero-scrim-bottom pointer-events-none absolute inset-0 z-[2]" aria-hidden="true"></div>
 
           <div class="pointer-events-none absolute inset-0 z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-            <!-- Beat 1 (0.00 - 0.22, exit 0.18 - 0.24): Outdoor Bay -->
+            <!-- Beat 1 (0.00 - 0.23): Outdoor Bay -->
             <div
               data-chapter="1"
-              class="absolute inset-x-0 top-[35%] lg:inset-y-0 lg:left-12 lg:right-auto lg:top-auto lg:flex lg:flex-col lg:justify-end lg:pb-20 xl:pb-24"
+              data-active="true"
+              class="hero-beat absolute inset-x-0 top-[35%] lg:inset-y-0 lg:left-12 lg:right-auto lg:top-auto lg:flex lg:flex-col lg:justify-end lg:pb-20 xl:pb-24"
             >
-              <div class="-translate-y-1/2 px-6 sm:px-10 lg:max-w-[390px] lg:translate-y-0 lg:px-0 xl:max-w-md">
+              <div class="-translate-y-1/2 pl-6 pr-14 sm:pl-10 sm:pr-16 lg:max-w-[390px] lg:translate-y-0 lg:px-0 xl:max-w-md">
                 <h1 class="font-display text-[clamp(2.15rem,4.4vw,3.75rem)] font-extrabold leading-[1.05] tracking-[0.025em] text-axa-bordeaux lg:text-axa-white">
                   AXA ti porta avanti.
                 </h1>
@@ -358,7 +377,8 @@
             <!-- Beat 2 (0.28 - 0.56): White Cargo Box Pass -->
             <div
               data-chapter="2"
-              class="absolute inset-y-0 left-0 flex w-full items-center px-6 opacity-0 sm:px-10 lg:w-1/2 lg:pl-12 lg:pr-6"
+              data-active="false"
+              class="hero-beat absolute inset-y-0 left-0 flex w-full items-center pl-6 pr-14 sm:pl-10 sm:pr-16 lg:w-1/2 lg:pl-12 lg:pr-6"
               aria-hidden="true"
             >
               <div class="max-w-lg">
@@ -371,10 +391,11 @@
               </div>
             </div>
 
-            <!-- Beat 3 (0.64 - 0.95): Rural Road Cruise (Lower-Third / Lower-Left Foreground) -->
+            <!-- Beat 3 (0.64 - 0.96): Rural Road Cruise (Lower-Third / Lower-Left Foreground) -->
             <div
               data-chapter="3"
-              class="absolute bottom-10 left-6 right-6 opacity-0 sm:left-10 sm:right-10 lg:left-12 lg:right-auto lg:max-w-xl"
+              data-active="false"
+              class="hero-beat absolute bottom-10 left-6 right-14 sm:left-10 sm:right-16 lg:left-12 lg:right-auto lg:max-w-xl"
               aria-hidden="true"
             >
               <h2 class="font-display text-[clamp(1.625rem,3vw,2.5rem)] font-extrabold leading-[1.05] tracking-[0.025em] text-axa-white">
@@ -393,20 +414,32 @@
                 </a>
               </div>
             </div>
-
-            <!-- Minimalist Industrial Scroll Cue -->
-            <div
-              id="scroll-cue"
-              class="scroll-cue absolute bottom-5 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 lg:bottom-8 lg:left-auto lg:right-12 lg:translate-x-0"
-            >
-              <span class="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-axa-white/75">
-                SCORRI
-              </span>
-              <div class="relative h-9 w-px overflow-hidden bg-axa-white/25" aria-hidden="true">
-                <span class="scroll-cue-segment absolute inset-x-0 top-0 h-3 w-px bg-axa-cream"></span>
-              </div>
-            </div>
           </div>
+
+          <!-- Right-Edge Vertical Editorial Scroll Cue -->
+          <button
+            type="button"
+            id="scroll-cue"
+            class="hero-scroll-cue"
+            aria-label="Scorri alla sezione successiva"
+          >
+            <span class="hero-scroll-cue-label">SCORRI</span>
+            <svg
+              class="hero-scroll-cue-arrow"
+              width="14"
+              height="42"
+              viewBox="0 0 14 42"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"
+              stroke-linejoin="miter"
+              aria-hidden="true"
+            >
+              <line x1="7" y1="2" x2="7" y2="38" />
+              <polyline points="2.5 33.5 7 39 11.5 33.5" />
+            </svg>
+          </button>
         </div>
       </section>
 
